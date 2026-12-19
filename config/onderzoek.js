@@ -33,7 +33,7 @@ const ONDERZOEK = [
     vraag: 'Hoe geven we onze principes samen een concrete invulling die meegroeit met de input van mensen?',
     beschrijving: 'Ons programma vertrekt van principes. De tastbare invulling komt van wie meedenkt: ideeën en ervaringen worden gegroepeerd, getoetst aan de principes en teruggekoppeld. Hoe meer mensen meedoen, hoe rijker de invulling, zonder dat de principes verschuiven. Minderheidsstemmen blijven zichtbaar.',
     principes: ['verbinding', 'samenwerking', 'vrijheid', 'wijsheid'], status: 'prototype',
-    experiment: 'collectief', statusNoot: 'Werkend prototype met fictieve bijdragen. Echte bijdragen volgen zodra er een veilige opslag en privacyverklaring zijn.' },
+    experiment: 'collectief', visie: 'collectieve-intelligentie', statusNoot: 'Werkend prototype met fictieve bijdragen. Echte bijdragen volgen zodra er een veilige opslag en privacyverklaring zijn.' },
   { id: 'publieke-geldstromen', titel: 'Publieke geldstromen', programma: 'publiek-geld',
     rol: 'Volgende stap',
     vraag: 'Waar gaat het publieke geld vandaag naartoe, en wat nemen we over van het huidige beleid?',

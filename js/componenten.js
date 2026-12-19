@@ -80,6 +80,7 @@ function ResearchCard(o) {
     <p class="klein">Hoort bij programmapunt: ${pp ? `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>` : 'nog geen'}</p>
     <div class="chips">${o.principes.map(PrincipleChip).join('')}</div>
     ${o.experiment ? `<a class="btn klein-btn" href="#experiment-${esc(o.experiment)}">${icoon('kolf')}${o.status === 'prototype' ? 'Probeer het experiment' : 'Bekijk de demonstratie'}</a>` : ''}
+    ${o.visie ? `<a class="visielink" href="#${esc(o.visie)}">Lees onze visie op ${esc(o.titel.toLowerCase())} ${icoon('pijl')}</a>` : ''}
   </article>`;
 }
 

@@ -12,12 +12,14 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `config/onderzoek.js` | Onderzoekslijnen, statussen en kennisniveaus van het laboratorium |
 | | `config/verkiezingen.js` | Drempels, vereisten, deadlines, geverifieerde tellingen, Martine-links, steunvormen |
 | | `config/bronnen.js` | Officiële bronnen met raadplegingsdatum |
+| | `config/collectief.js` | Visiepagina collectieve intelligentie: spanningsveld, schalen, registers, spelregels, open vragen |
 | Data | `data/gemeenten-kieskringen.js` | 565 gemeenten met kieskring en kaartvormen (gegenereerd) |
 | | `data/fictief-bijdragen.js` | Fictieve bijdragen voor het experiment collectieve intelligentie |
 | | `data/fictief-geldstromen.js` | Fictieve gegevens voor de demonstratie geldstromen |
 | Presentatie | `css/site.css` | Eén visuele basis; het laboratorium krijgt een eigen kleur |
 | Gedrag | `js/iconen.js` | Eén lijnstijl voor alle iconen |
 | | `js/componenten.js` | `PrincipleCard`, `ProgrammeCard`, `ResearchCard`, `ProgressIndicator`, `EvidenceReference`, `StatusIndicator` |
+| | `js/lab/*.js` | Subpagina's van het laboratorium (niet in het hoofdmenu) |
 | | `js/experimenten/*.js` | De experimenten van het laboratorium, elk in een eigen bestand |
 | | `js/app.js` | Identiteit toepassen, de vier pijlers tekenen, routing |
 | Structuur | `index.html` | De vier pijlers als secties; vaste teksten |
@@ -34,7 +36,7 @@ De ids zijn ook ankers in de pagina: `#principe-waarheid`, `#punt-open-bestuur`,
 
 ## Routing
 
-Elke hash is een pijler (`#programma`, `#teken`, `#opvolging`, `#laboratorium`) of een anker binnen een pijler. `app.js` zoekt het element, toont de pijler waartoe het behoort en scrolt ernaar. `#teken-itsme` is een eigen sectie die onder de pijler Teken valt.
+Elke hash is een pijler (`#programma`, `#teken`, `#opvolging`, `#laboratorium`) of een anker binnen een pijler. `app.js` zoekt het element, toont de pijler waartoe het behoort en scrolt ernaar. `#teken-itsme` is een eigen sectie die onder de pijler Teken valt. Zo hangt ook `#collectieve-intelligentie` onder de pijler Laboratorium: een subpagina, alleen bereikbaar via de link bij de onderzoekslijn. Het hoofdmenu blijft vier items.
 
 ## Eerlijkheidsregels in de code
 

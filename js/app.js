@@ -88,7 +88,7 @@ const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n)
 /* ---------- 3. Programma ---------- */
 let gekozenPrincipe = PRINCIPES[0].id;
 function tekenPrincipes() {
-  $('principesRooster').innerHTML = PRINCIPES.map((p, i) => PrincipleCard(p, i + 1, p.id === gekozenPrincipe)).join('');
+  $('principesRooster').innerHTML = PRINCIPES.map(p => PrincipleCard(p, p.id === gekozenPrincipe)).join('');
   const p = principe(gekozenPrincipe);
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
   $('principeDetail').innerHTML = `${icoon(p.icoon)}<h3>${esc(p.naam)}</h3><p>${esc(p.betekenis)}</p>

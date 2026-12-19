@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261220n">
+<link rel="stylesheet" href="css/site.css?v=20261220t">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -152,11 +152,9 @@
   <div class="band hero aihero"><div class="wrap held">
     <div>
       <nav class="kruimel" aria-label="Kruimelpad"><a href="#programma">Programma</a> <span aria-hidden="true">›</span> <span>Onze AI-visie</span></nav>
-      <p class="badge licht">AI is een capaciteit, geen identiteit</p>
       <h1 id="aiTitel"></h1>
       <p class="lead aivraag" id="aiVraag"></p>
-      <p id="aiIntro"></p>
-      <div class="rij"><a class="btn vol" href="#ai-chaos">Ontdek chaOS</a><a class="btn" href="#ai-pijnen">Wat er op ons afkomt</a></div>
+      <div class="rij"><a class="btn vol" href="#ai-chaos">Ontdek chaOS</a></div>
     </div>
     <svg class="aiveld" id="aiVeld" viewBox="-200 -200 400 400" role="img" aria-labelledby="aiVeldTitel"><title id="aiVeldTitel">Een gedeeld veld: warme punten voor menselijke intelligentie en blauwe voor artificiële, die rond één kern samen groeien</title></svg>
   </div></div>
@@ -167,8 +165,8 @@
 
   <div class="band" id="ai-identiteit"><div class="wrap">
     <div class="twee">
-      <div><h2>Wat blijft, terwijl AI verandert</h2></div>
-      <div><p>AI-technologie zal evolueren. De maatschappelijke uitdagingen zullen veranderen. Onze identiteit blijft overeind. Ze vertrekt van ons gedachtegoed, <q data-motto></q>, en van <a href="#principes">onze dertien principes</a>.</p><p class="klein" id="aiGrens"></p></div>
+      <div><p class="deel">AI is een capaciteit, geen identiteit</p><h2>Wat blijft, terwijl AI verandert</h2></div>
+      <div><p id="aiIntro"></p><p>AI-technologie zal evolueren. De maatschappelijke uitdagingen zullen veranderen. Onze identiteit blijft overeind. Ze vertrekt van ons gedachtegoed, <q data-motto></q>, en van <a href="#principes">onze dertien principes</a>.</p><p class="klein" id="aiGrens"></p></div>
     </div>
     <ul class="identiteit">
       <li><span data-icoon="mensen"></span><b>De mens</b><span>als uitgangspunt</span></li>
@@ -198,7 +196,6 @@
       <svg class="constellatie" id="aiConstellatie" viewBox="-230 -215 460 440" role="img" aria-labelledby="aiConTitel"><title id="aiConTitel">Vijf gelijkwaardige systemen in één veld, onderling verbonden: Fountain of Love, The Lantern Library, The Trust Spine, Bee Hive en Vioras</title></svg>
       <ul class="chaoslijst" id="aiSystemen" aria-label="De vijf systemen van chaOS"></ul>
     </div>
-    <p class="werkwoorden" id="aiWerkwoorden"></p>
     <details class="verder"><summary>Wie is waarvoor verantwoordelijk?</summary>
       <table class="verantwoordelijk"><thead><tr><th scope="col">Wat</th><th scope="col">Primair bij</th></tr></thead><tbody id="aiVerantwoordelijk"></tbody></table>
       <p class="klein" id="aiVerantwoordelijkNoot"></p>
@@ -489,15 +486,10 @@
     <div class="groei">
       <svg class="groeimodel" viewBox="0 -26 320 350" role="img" aria-labelledby="groeiTitel"><title id="groeiTitel">Drie ringen: in het midden de dertien principes, daarrond zes richtingen, buitenaan de concrete invulling die groeit met bijdragen</title><g id="groeiRingen"></g></svg>
       <div>
+        <p id="cIntro"></p>
         <p>Ons programma is gebouwd op principes. Mensen willen ook weten wat dat concreet betekent, en daar mogen ze zelf aan bijdragen. Zo werkt het:</p>
-        <ol class="mechanisme">
-          <li><b>Bijdragen.</b> Iedereen deelt ideeën, ervaringen en bezorgdheden bij een programmapunt.</li>
-          <li><b>Groeperen.</b> Verwante bijdragen worden samengebracht, zodat zichtbaar wordt wat veel mensen bezighoudt.</li>
-          <li><b>Relateren.</b> Welke principes zijn relevant voor deze groep?</li>
-          <li><b>Toetsen.</b> In welke mate respecteert de groep die principes? Steunt ze ze, of ontstaat er spanning?</li>
-          <li><b>Medieren.</b> Leiden principes tot uiteenlopende verwachtingen, dan zoeken we een voorstel dat de spanning erkent in plaats van één principe te laten winnen. Daar toont ons spanningskompas zijn waarde.</li>
-          <li><b>Terugkoppelen.</b> Wat het haalt, wordt een voorstel. Mensen beslissen, niet het systeem. Minderheidsstemmen blijven zichtbaar.</li>
-        </ol>
+        <ol class="mechanisme" id="cStappen"></ol>
+        <details class="verder"><summary>Hoe de vijf systemen hier samenwerken</summary><ul class="cvijf" id="cSystemen"></ul></details>
       </div>
     </div>
     <div class="proef">
@@ -510,7 +502,13 @@
       </form>
       <p class="melding" id="cMelding" hidden></p>
     </div>
+    <p class="voorbehoud" id="cGrens"></p>
     <div class="clusters" id="cClusters"></div>
+    <div class="lus">
+      <h3>Na de beslissing: de lus sluit</h3>
+      <ol class="cvijf" id="cLus"></ol>
+      <p id="cLusSlot"></p>
+    </div>
     <div class="twee x-uitleg">
       <div><h3>Wat dit toont</h3><p>Hoe losse bijdragen samen een concrete invulling krijgen. Relateren, toetsen en medieren zijn drie verschillende stappen: een idee kan het ene principe versterken en tegelijk spanning geven met een ander. Afwijkende stemmen verdwijnen niet.</p></div>
       <div><h3>Wat nog nodig is</h3><p>Een veilige opslag, een privacyverklaring en duidelijke regels voor moderatie. Daarna kan een AI-model helpen groeperen, met mensen die de groepen nalezen en verantwoorden.</p></div>
@@ -606,29 +604,29 @@
 
 <datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261220n"></script>
-<script src="config/principes.js?v=20261220n"></script>
-<script src="config/chaos.js?v=20261220n"></script>
-<script src="config/systemen.js?v=20261220n"></script>
-<script src="config/programma.js?v=20261220n"></script>
-<script src="config/onderzoek.js?v=20261220n"></script>
-<script src="config/verkiezingen.js?v=20261220n"></script>
-<script src="config/bronnen.js?v=20261220n"></script>
-<script src="config/collectief.js?v=20261220n"></script>
-<script src="config/governance.js?v=20261220n"></script>
-<script src="config/beleidsdomeinen.js?v=20261220n"></script>
-<script src="data/gemeenten-kieskringen.js?v=20261220n"></script>
-<script src="data/fictief-geldstromen.js?v=20261220n"></script>
-<script src="data/publieke-geldstromen.js?v=20261220n"></script>
-<script src="data/fictief-bijdragen.js?v=20261220n"></script>
-<script src="js/iconen.js?v=20261220n"></script>
-<script src="js/componenten.js?v=20261220n"></script>
-<script src="js/experimenten/collectief.js?v=20261220n"></script>
-<script src="js/experimenten/geldstromen.js?v=20261220n"></script>
-<script src="js/lab/collectieve-intelligentie.js?v=20261220n"></script>
-<script src="js/opvolging/statuten.js?v=20261220n"></script>
-<script src="js/programma/beleidsmatrix.js?v=20261220n"></script>
-<script src="js/ai/chaos.js?v=20261220n"></script>
-<script src="js/app.js?v=20261220n"></script>
+<script src="config.js?v=20261220t"></script>
+<script src="config/principes.js?v=20261220t"></script>
+<script src="config/chaos.js?v=20261220t"></script>
+<script src="config/systemen.js?v=20261220t"></script>
+<script src="config/programma.js?v=20261220t"></script>
+<script src="config/onderzoek.js?v=20261220t"></script>
+<script src="config/verkiezingen.js?v=20261220t"></script>
+<script src="config/bronnen.js?v=20261220t"></script>
+<script src="config/collectief.js?v=20261220t"></script>
+<script src="config/governance.js?v=20261220t"></script>
+<script src="config/beleidsdomeinen.js?v=20261220t"></script>
+<script src="data/gemeenten-kieskringen.js?v=20261220t"></script>
+<script src="data/fictief-geldstromen.js?v=20261220t"></script>
+<script src="data/publieke-geldstromen.js?v=20261220t"></script>
+<script src="data/fictief-bijdragen.js?v=20261220t"></script>
+<script src="js/iconen.js?v=20261220t"></script>
+<script src="js/componenten.js?v=20261220t"></script>
+<script src="js/experimenten/collectief.js?v=20261220t"></script>
+<script src="js/experimenten/geldstromen.js?v=20261220t"></script>
+<script src="js/lab/collectieve-intelligentie.js?v=20261220t"></script>
+<script src="js/opvolging/statuten.js?v=20261220t"></script>
+<script src="js/programma/beleidsmatrix.js?v=20261220t"></script>
+<script src="js/ai/chaos.js?v=20261220t"></script>
+<script src="js/app.js?v=20261220t"></script>
 </body>
 </html>

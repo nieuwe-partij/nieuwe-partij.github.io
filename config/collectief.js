@@ -69,5 +69,37 @@ const COLLECTIEF = {
     { titel: 'Concordia', rol: 'Signalen van vandaag', uitleg: 'Burgeronderzoek naar beslissingen waarbij de betrokken mens niet gehoord wordt.', url: 'https://github.com/orgs/concordia-field/' },
     { titel: 'Fountain of Love', rol: 'Waar we naartoe willen', uitleg: 'De visie op vier schalen en de werkprincipes waaruit deze richting vertrekt.', url: 'https://github.com/fountain-of-love/' },
     { titel: 'knowledge-engineering chaOS', rol: 'Werkwijze', uitleg: 'De zeven registers en spelregels voor herleidbare kennis, één bevinding tegelijk.', url: 'https://github.com/concordia-field/knowledge-engineering-chaOS' }
-  ]
+  ],
+
+  /*
+   * Het experiment op de laboratoriumpagina: een eerste demonstratie van chaOS als ecosysteem.
+   * `stappen`: [naam, korte omschrijving, uitleg bij selectie]. `systemen` en `lus`: [systeem-id, rol hier].
+   */
+  demonstratie: {
+    intro: 'Een eerste demonstratie van chaOS: de vijf systemen werken hier samen, elk vanuit hun eigen verantwoordelijkheid. Nog met fictieve bijdragen en vooraf uitgewerkte toetsingen.',
+    stappen: [
+      ['Bijdragen', 'Iedereen deelt ideeën.', 'Ideeën, ervaringen en bezorgdheden bij een programmapunt, in eigen woorden.'],
+      ['Groeperen', 'Verwante bijdragen samenbrengen.', 'Zo wordt zichtbaar wat veel mensen bezighoudt. In deze demonstratie gebeurt dat met trefwoorden: groeperen is nog geen begrijpen.'],
+      ['Relateren', 'Welke principes zijn relevant?', 'Per groep bekijken we welke van de dertien principes ze raakt.'],
+      ['Toetsen', 'Steunt de groep de principes, of schuurt het?', 'Een idee kan het ene principe versterken en tegelijk spanning geven met een ander.'],
+      ['Medieren', 'Spanning erkennen, niet wegstemmen.', 'Leiden principes tot uiteenlopende verwachtingen, dan zoeken we een voorstel dat de spanning erkent in plaats van één principe te laten winnen. Daar toont ons spanningskompas zijn waarde.'],
+      ['Terugkoppelen', 'Mensen beslissen, niet het systeem.', 'Wat het haalt, wordt een voorstel. Minderheidsstemmen blijven zichtbaar. En de beslissing is geen eindpunt: de lus sluit zich.']
+    ],
+    systemen: [
+      ['fountain-of-love', 'De dertien principes als richtinggevend kompas.'],
+      ['lantern-library', 'Het structureren, relateren en ontwikkelen van kennis vanuit bijdragen.'],
+      ['trust-spine', 'De beoogde herleidbaarheid van voorstellen tot oorspronkelijke bijdragen en beslissingen.'],
+      ['bee-hive', 'Mensen die vanuit hun eigen inzichten bijdragen aan een gedeelde intentie.'],
+      ['vioras', 'Het operationaliseren van het proces: groeperen, toetsen, mediëren en terugkoppelen.']
+    ],
+    grens: 'Zo kwamen deze resultaten tot stand. Groeperen is nog geen begrijpen: de groepen ontstaan uit een vergelijking van trefwoorden. De toetsing en mediatie zijn vooraf door mensen geschreven.',
+    lus: [
+      ['bee-hive', 'Mensen ervaren de gevolgen.'],
+      ['trust-spine', 'Gebeurtenissen en resultaten worden geregistreerd.'],
+      ['lantern-library', 'Nieuwe inzichten en geleerde lessen verrijken de kennis.'],
+      ['vioras', 'De aangepaste werking wordt geoperationaliseerd.']
+    ],
+    lusKompas: 'De principes blijven het kompas, ook tijdens de nieuwe cyclus.',
+    lusSlot: 'Zo wordt collectieve intelligentie meer dan een inspraakmechanisme. Het wordt de basis van een zelfreflecterende en lerende democratie.'
+  }
 };

@@ -45,9 +45,10 @@ function PrincipleChip(id) {
   return p ? `<button type="button" class="chip" data-principe="${esc(p.id)}">${icoon(p.icoon)}${esc(p.naam)}</button>` : '';
 }
 
-function PrincipleCard(p, nr, gekozen) {
-  return `<button type="button" class="principe ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}">
-    <span class="pnr">${nr}</span>${icoon(p.icoon)}<b>${esc(p.naam)}</b><span>${esc(p.betekenis)}</span></button>`;
+/* Icoon en naam; de betekenis staat in het detailpaneel ernaast. */
+function PrincipleCard(p, gekozen) {
+  return `<button type="button" class="principe kort ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}" title="${esc(p.betekenis)}">
+    ${icoon(p.icoon)}<b>${esc(p.naam)}</b></button>`;
 }
 
 const STAND_VOORSTEL = { ontwerp: 'Ontwerpvoorstel', goedgekeurd: 'Partijstandpunt' };
@@ -81,6 +82,7 @@ function VerderDanDeWet(v, open) {
     <p class="klein">Een eerste interpretatie, geen bewijs van wettelijke conformiteit. <a href="#ai-ontplooiing">Waarom verder dan de wet?</a></p></details>`;
 }
 
+/* Standaard titel, kernzin en intentie; de rest klapt open. */
 function ProgrammeCard(pp, nr) {
   const lijn = onderzoekslijn(pp.onderzoek);
   const voorstellen = pp.voorstellen.length
@@ -88,13 +90,12 @@ function ProgrammeCard(pp, nr) {
     : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
   return `<article class="programma" id="punt-${esc(pp.id)}">
     <header><span class="pnr">${nr}</span><div><h3>${esc(pp.titel)}</h3><p class="kop">${esc(pp.kop)}</p></div></header>
-    <dl>
+    <p class="intentie">${esc(pp.intentie)}</p>
+    <details><summary>Uitdaging, technologie en waarborgen</summary><dl>
       <dt>De uitdaging</dt><dd>${esc(pp.uitdaging)}</dd>
-      <dt>Onze intentie</dt><dd>${esc(pp.intentie)}</dd>
       <dt>Wat technologie en AI kunnen doen</dt><dd>${esc(pp.technologie)}</dd>
       <dt>Menselijke waarborgen</dt><dd>${esc(pp.waarborgen)}</dd>
-    </dl>
-    <div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div>
+    </dl><div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div></details>
     <details><summary>Eerste ontwerpvoorstel${pp.voorstellen.length ? `: ${esc(pp.voorstellen[0].titel)}` : ''}</summary>${voorstellen}</details>
     ${lijn ? `<a class="lablink" href="#lijn-${esc(lijn.id)}">${icoon('kolf')}Onderzoekslijn in het laboratorium: ${esc(lijn.titel)} ${StatusIndicator(lijn.status)}</a>` : ''}
   </article>`;

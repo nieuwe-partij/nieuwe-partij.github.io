@@ -177,7 +177,6 @@ function tekenPortaal() {
   $('aiChaosIntro').textContent = C.chaos.intro;
   $('aiChaosNaam').textContent = C.chaos.naam;
   $('aiFuncties').textContent = C.chaos.functies;
-  $('aiWerkwoorden').innerHTML = C.systemen.map(s => `<a href="${adres(s)}" style="--sys:${s.kleur}"><b>${esc(s.naam)}</b> ${esc(s.werkwoord)}.</a>`).join(' ');
   $('aiVerantwoordelijk').innerHTML = C.verantwoordelijkheden.map(([wat, id]) => { const s = systeem(id); return `<tr><td>${esc(wat)}</td><td><a href="${adres(s)}" style="--sys:${s.kleur}">${esc(s.naam)}</a></td></tr>`; }).join('');
   $('aiVerantwoordelijkNoot').textContent = C.verantwoordelijkhedenNoot;
   tekenConstellatie();
@@ -185,11 +184,11 @@ function tekenPortaal() {
     <span class="sysic">${icoon(s.icoon)}</span><span><b>${esc(s.naam)}</b><span class="kern">${esc(s.kern)}</span><span>${esc(s.zin)}</span></span>${icoon('pijl')}</a></li>`).join('');
 
   $('aiSamenVraag').textContent = C.samen.vraag;
-  $('aiSamenSlot').innerHTML = `${esc(C.samen.intro)}</p><p class="pijnslot">${esc(C.samen.slot)}</p><p class="klein">${esc(C.samen.wijsheid)}` + tekenSamen();
+  $('aiSamenSlot').innerHTML = `${esc(C.samen.intro)}</p><p class="pijnslot">${esc(C.samen.slot)}</p><p class="klein">${esc(C.samen.wijsheid)}</p><p class="klein">${esc(C.samen.demonstratie[0])} <a href="${esc(C.samen.demonstratie[2])}">${esc(C.samen.demonstratie[1])}</a>.` + tekenSamen();
   $('aiSamen').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><span class="sysic">${icoon(s.icoon)}</span><span><a href="${adres(s)}"><b>${esc(s.naam)}</b></a> ${esc(C.samen.rollen[s.id])}</span></li>`).join('');
 
   tekenOntplooiing();
-  $('aiLagen').innerHTML = C.lagen.map(l => `<li${l.volgende ? ' class="volgende"' : ''}><b>${esc(l.titel)}</b>${l.volgende ? '' : maturiteitLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
+  $('aiLagen').innerHTML = C.lagen.map(l => `<li${l.volgende ? ' class="volgende"' : ''}><b>${esc(l.titel)}</b>${l.volgende || CHAOS_MATURITEIT[l.niveau] === l.titel ? '' : maturiteitLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
   $('aiRelatie').innerHTML = `${esc(C.relatieNoot)} <a href="#st-mandaat">Een mandaat als brug</a>.`;
 }
 

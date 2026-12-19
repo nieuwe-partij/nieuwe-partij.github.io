@@ -44,7 +44,7 @@ const CHAOS_INVENTARIS = [
   { systeem: 'bee-hive', naam: 'Samenwerking in het operating model', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model/blob/main/FOUNDATION_draft.md',
     wat: 'Een netwerk van zelfstandige entiteiten, open werkgroepen op gelijke voet, elkaar aanspreken zonder hiërarchie, en samenwerkingen met vastgelegde rollen.' },
   { systeem: 'bee-hive', naam: 'Collective Organisation Laboratory', maturiteit: 'concept', url: '#experiment-collectief',
-    wat: 'Een laboratorium voor nieuwe vormen van samenwerking. Het experiment collectieve intelligentie op deze site is een eerste, kleine stap.' },
+    wat: 'Een laboratorium voor nieuwe vormen van samenwerking. Het experiment collectieve intelligentie op deze site is een eerste demonstratie van de vijf systemen samen.' },
   { systeem: 'vioras', naam: 'chaOS-runtime', maturiteit: 'prototype',
     wat: 'YAML-gedreven operationalisatie: werkstromen bouwen in de Workflow Builder, plannen, orchestreren en uitvoeren.', beperking: 'Nog niet publiek.' },
   { systeem: 'vioras', naam: 'Eigen werkstromen, met een volledig spoor', maturiteit: 'prototype', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7532097590159675392/',
@@ -312,7 +312,8 @@ const CHAOS = {
       'vioras': 'operationaliseert de nieuwe werking.'
     },
     slot: 'Continuïteit zonder rigiditeit. Verandering zonder geheugenverlies.',
-    wijsheid: 'Dat menselijke wijsheid niet telkens opnieuw verdwijnt, doet geen enkel systeem alleen. Het ontstaat uit hun samenwerking.'
+    wijsheid: 'Dat menselijke wijsheid niet telkens opnieuw verdwijnt, doet geen enkel systeem alleen. Het ontstaat uit hun samenwerking.',
+    demonstratie: ['Een eerste demonstratie van die samenwerking, met fictieve bijdragen:', 'het experiment collectieve intelligentie', '#experiment-collectief']
   },
 
   /*

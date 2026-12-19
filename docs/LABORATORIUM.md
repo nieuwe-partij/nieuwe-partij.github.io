@@ -16,15 +16,17 @@ De kern: **onze principes blijven overeind, de concrete invulling van het progra
 | Stap | Wat | Wanneer |
 |---|---|---|
 | 1 | Landingspagina, zes onderzoekslijnen, prototype collectieve intelligentie en demonstratie geldstromen (fictieve gegevens) | Nu |
+| 1b | De labo-omgeving (`/lab`): beleidslab met twee scenario's, budgetverkenner, observatorium, principes, governance; deterministische demo-adapter achter AI-contracten | Gedaan |
 | 2 | Collectieve intelligentie met echte bijdragen: veilige opslag, privacyverklaring, moderatieregels, menselijke controle op de groepering | Eerst |
 | 3 | Analyse van de huidige publieke geldstromen met echte, openbare begrotingsdata | Daarna |
 | 3b | Per onderzoekslijn een eigen pagina met vraag, aanpak, bronnen en open vragen | Zodra iemand een lijn opneemt |
 | 4 | Een publiek logboek per experiment: hypothese, wat we deden, wat we zagen | Bij het eerste echte experiment |
-| 5 | Een eigen repository en domein voor het laboratorium, met dezelfde visuele basis | Als er meer dan een paar experimenten lopen |
+| 5 | Het labo (`/lab`) naar een eigen repository en domein, met dezelfde visuele basis | Als er meer dan een paar experimenten lopen |
 | 6 | Bijdragen van buitenaf (issues, voorstellen, datasets) met duidelijke regels | Na stap 5 |
 
 ## Technisch
 
+- De labo-omgeving staat in `lab/`, met eigen documentatie in `lab/docs/`. Ze deelt principes, identiteit en iconen met de partijsite.
 - Onderzoekslijnen staan in `config/onderzoek.js`. Een nieuwe lijn krijgt een vaste `id`, een `programma`-verwijzing en een eerlijke `status`.
 - Een experiment met interface krijgt een eigen sectie in `index.html` en een eigen bestand onder `js/experimenten/`.
 - Fictieve gegevens staan altijd in een bestand met `fictief` in de naam en worden op de pagina als fictief gelabeld.

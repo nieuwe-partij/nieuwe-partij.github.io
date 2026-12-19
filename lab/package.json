@@ -1,0 +1,7 @@
+{
+  "name": "levende-democratie-labo",
+  "private": true,
+  "type": "module",
+  "description": "Labo-omgeving van Een levende democratie. Geen afhankelijkheden; alleen voor de tests.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

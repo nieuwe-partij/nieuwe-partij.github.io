@@ -22,6 +22,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `js/componenten.js` | `PrincipleCard`, `ProgrammeCard`, `ResearchCard`, `ProgressIndicator`, `EvidenceReference`, `StatusIndicator` |
 | | `js/lab/*.js` | Subpagina's van het laboratorium (niet in het hoofdmenu) |
 | | `js/opvolging/*.js` | Subpagina's van de opvolging (niet in het hoofdmenu) |
+| | `lab/` | De labo-omgeving: een aparte app met eigen navigatie, zie `lab/docs/architecture.md` |
 | | `js/experimenten/*.js` | De experimenten van het laboratorium, elk in een eigen bestand |
 | | `js/app.js` | Identiteit toepassen, de vier pijlers tekenen, routing |
 | Structuur | `index.html` | De vier pijlers als secties; vaste teksten |

@@ -211,9 +211,9 @@ svg.kaart text.s{font-size:5.5px}
 .lab .labhero{background:var(--labblend);color:#fff}
 .labhero .kop-ic .ic{color:#fff}
 .ladder{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.ladder li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:rgb(255 255 255/.1);border-radius:10px;padding:9px 14px}
-.ladder li b{font-family:Figtree,sans-serif}.ladder li span{color:rgb(255 255 255/.8);font-size:14px}
-.ladder li:last-child{background:rgb(255 255 255/.22)}
+.ladder li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--zacht);border-left:4px solid color-mix(in srgb,var(--lab-tekst) 35%,transparent);border-radius:0 10px 10px 0;padding:9px 14px}
+.ladder li b{font-family:Figtree,sans-serif}.ladder li span{color:var(--mute);font-size:14px}
+.ladder li:last-child{border-left-color:var(--lab-tekst)}
 .onderzoeken.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:4px 2px 14px;overscroll-behavior-x:contain}
 .onderzoeken.carousel>*{scroll-snap-align:start}
 @media(max-width:900px){.onderzoeken.carousel{grid-auto-columns:minmax(260px,calc((100% - 16px)/2))}}
@@ -361,3 +361,17 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .oordeel{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
 .o-steunt .oordeel{color:var(--kleur-tekst)}.o-spanning .oordeel{color:var(--accent-tekst);border-style:dashed}
 .mediatie{margin:0;font-size:14.5px;background:var(--zacht);border-left:3px solid var(--lab-tekst);border-radius:0 10px 10px 0;padding:8px 12px}
+
+/* ---------- Laboratorium: portaal naar de labo-omgeving (/lab) ---------- */
+.btn.licht-btn{color:#fff;border-color:rgb(255 255 255/.7)}
+.portaal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 28px 30px;border-radius:200px 200px var(--r) var(--r);background:rgb(255 255 255/.1);border:1.5px solid rgb(255 255 255/.35);color:#fff;text-decoration:none;max-width:380px;justify-self:center;transition:background .2s,transform .2s}
+.portaal:hover,.portaal:focus-visible{background:rgb(255 255 255/.18);transform:translateY(-2px)}
+.portaal b{font:800 24px Figtree,sans-serif}.portaal span{color:#e3eefa}.portaal .klein{color:#c8dbef}
+.portaal-boog{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.14)}
+.portaal-boog .ic{width:64px;height:64px}
+.kamers{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.kamers a{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:14px;border-radius:14px;background:var(--kaart);border:1.5px solid var(--lijn);text-decoration:none;min-height:44px}
+.kamers a:hover{border-color:var(--lab-tekst)}
+.kamers a>span:first-child{grid-row:span 2}.kamers .ic{width:26px;height:26px;color:var(--lab-tekst);margin-top:2px}
+.kamers b{font-family:Figtree,sans-serif}.kamers a>span:last-child{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.portaal{transition:none}.portaal:hover{transform:none}}

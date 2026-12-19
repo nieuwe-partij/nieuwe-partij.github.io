@@ -32,7 +32,13 @@ const ICOON_PADEN = {
   ringen: '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
   vonk: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2L12 8.5Z"/>',
   stenen: '<ellipse cx="12" cy="18" rx="7" ry="2.5"/><ellipse cx="12" cy="12.2" rx="5" ry="2.2"/><ellipse cx="12" cy="7" rx="3" ry="1.8"/>',
-  cirkels: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+  cirkels: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  /* visuele grammatica van de Blueprint (labo) */
+  cirkel: '<circle cx="12" cy="12" r="7.5"/>',
+  veld: '<rect x="3.5" y="5" width="17" height="14" rx="3" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="2.5"/>',
+  vectoren: '<path d="M11 12H3.5M6.5 9 3.5 12l3 3M13 12h7.5M17.5 9l3 3-3 3"/>',
+  vijf: '<circle cx="12" cy="4.5" r="2"/><circle cx="19" cy="9.5" r="2"/><circle cx="16.5" cy="18" r="2"/><circle cx="7.5" cy="18" r="2"/><circle cx="5" cy="9.5" r="2"/><path d="M13.7 5.6 17.3 8.4M18.4 11.5l-1.2 4.5M14.5 18h-5M6.8 16l-1.2-4.5M6.7 8.4l3.6-2.8"/>',
+  terugkoppeling: '<path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M17.5 3.5V7h-3.5"/>'
 };
 
 /* Geeft een inline SVG; decoratief tenzij er een label is. */

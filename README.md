@@ -9,7 +9,7 @@ De site heeft vier pijlers:
 1. **Programma**: waarom we bestaan, onze dertien principes, zes programmapunten en hoe we blijven leren.
 2. **Teken**: waarom een nieuwe partij steun nodig heeft, de vormen van steun, een steunbelofte (demonstratie) en een itsme-route (demonstratie) die naar de officiële toepassing Martine leidt.
 3. **Opvolging**: de oprichting van de partij in alle openheid: voortgang per kieskring, vereisten, deadlines, wat er al is en wat nog niet, met officiële bronnen.
-4. **Open Laboratorium**: onderzoek naar hoe technologie, AI en samenwerking de democratie kunnen versterken, met één demonstratie over publieke geldstromen op fictieve gegevens.
+4. **Open Laboratorium**: onderzoek naar hoe technologie, AI en samenwerking de democratie kunnen versterken. De pagina is een portaal naar het **labo** (`/lab`): een werkende demonstratie met een beleidslab, een budgetverkenner, een democratisch observatorium, de dertien principes en een governancepagina. Fictieve gegevens en gesimuleerde AI, telkens gelabeld. Zie [lab/docs/architecture.md](lab/docs/architecture.md).
 
 Gebouwd op de [Partij-starterkit](https://github.com/nieuwe-partij/template).
 
@@ -26,7 +26,13 @@ Gebouwd op de [Partij-starterkit](https://github.com/nieuwe-partij/template).
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000. Het labo staat op http://localhost:8000/lab/ (ES-modules: werkt niet via `file://`).
+
+Tests van het labo (Node 20 of nieuwer):
+
+```bash
+cd lab && npm test
+```
 
 ## Aanpassen
 

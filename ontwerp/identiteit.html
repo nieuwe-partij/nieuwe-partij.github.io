@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkenning visuele identiteit · Een levende democratie</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+/* Alleen voor deze verkenning: geen deel van de site. */
+.merken{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.merk{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px;display:grid;gap:14px;align-content:start}
+.merk .groot{display:grid;place-items:center;height:190px;border-radius:12px;background:var(--zacht)}
+.merk .groot svg{width:150px;height:150px}
+.proeven{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.proef-vlak{border-radius:10px;height:64px;display:grid;place-items:center}
+.proef-vlak svg{width:40px;height:40px}
+.proef-vlak.licht{background:#fcfbf8;border:1px solid var(--lijn)}.proef-vlak.donker{background:#0f1917}.proef-vlak.blend{background:var(--blend)}
+.kopbalk{display:flex;align-items:center;gap:10px;font:800 17px Figtree,sans-serif;padding:10px 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg)}
+.kopbalk svg{width:30px;height:30px;flex:none}
+.merk h3{margin:0}.merk p{margin:0}
+.letter{font:800 13px Figtree,sans-serif;color:var(--accent-tekst);letter-spacing:.06em}
+.mock{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--lijn)}
+.mock .hero{padding:44px clamp(20px,4vw,48px);position:relative}
+.veld-bg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(56vw,560px);height:auto;pointer-events:none}
+.mock .held{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;position:relative}
+@media(max-width:820px){.mock .held{grid-template-columns:minmax(0,1fr)}}
+.mini-kaart{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.3);border-radius:12px;padding:10px 14px;font-size:14px;display:inline-flex;gap:8px;align-items:center;margin-top:16px}
+.ringmodel{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.ringmodel{overflow:visible}.ringmodel text{font-family:Figtree,Inter,sans-serif;text-anchor:middle}
+.vergelijk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.vergelijk>div{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px}
+.motieven{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.motieven figure{margin:0;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:14px;display:grid;gap:8px}
+.motieven svg{width:100%;height:120px;background:var(--zacht);border-radius:10px}
+.motieven figcaption{font-size:14.5px}
+</style>
+</head>
+<body>
+<main>
+<div class="band hero"><div class="wrap">
+  <p class="badge licht">Verkenning, geen deel van de site</p>
+  <h1>Een eigen beeld: de kern en het veld</h1>
+  <p class="lead">Kleuren en vormgeving blijven. Wat we zoeken, is één motief dat overal terugkeert en ons gedachtegoed draagt, zonder dat iemand de Blueprint moet kennen.</p>
+  <div class="rij"><a class="btn" href="../#stand">Terug naar waar we staan</a></div>
+</div></div>
+
+<div class="band"><div class="wrap twee">
+  <div><h2>Het idee in één zin</h2></div>
+  <div>
+    <p><b>Een vaste kern in een groeiend veld.</b> De kern zijn onze principes: die blijven. Het veld is de samenleving, de mensen en hun ideeën: dat groeit. De spiraal verbindt beide en toont dat we blijven leren.</p>
+    <p>Wie de Blueprint kent, herkent de cirkel, het veld en de spiraal (1 · 1 · 2 · 3 · 5 · 8 · 13). Wie hem niet kent, ziet gewoon iets dat rustig groeit vanuit een midden. Het motief bestaat al op de site, in de hero en in het groeimodel van het laboratorium. Deze verkenning maakt het tot de identiteit zelf.</p>
+  </div>
+</div></div>
+
+<div class="band zacht"><div class="wrap">
+  <h2>Drie richtingen voor het beeldmerk</h2>
+  <p>Elk getoond op groot formaat, op de drie achtergronden van de site en op headerformaat naast de naam.</p>
+  <div class="merken" id="merken"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Het motief als achtergrond</h2>
+  <p>Subtiel genoeg om te verdwijnen achter tekst, eigen genoeg om de site herkenbaar te maken. Elke pijler kan dezelfde vorm in een eigen schaal gebruiken.</p>
+  <div class="motieven" id="motieven"></div>
+</div></div>
+
+<div class="band zacht"><div class="wrap">
+  <h2>Toepassing: de startpagina vertelt het gedachtegoed</h2>
+  <p>Vandaag draagt de kaart de hero: die vertelt de oprichting. In deze versie draagt het veld de hero, en wordt de kaart een kleine statuskaart die naar de opvolging leidt.</p>
+  <div class="mock">
+    <div class="hero"><svg class="veld-bg" id="heroVeld" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+      <div class="held">
+        <div>
+          <p class="badge licht">Partij in oprichting. Nog geen kandidaten, nog niet geregistreerd.</p>
+          <h2 style="font-size:clamp(30px,4vw,46px)">Een democratie die blijft luisteren.</h2>
+          <p>Een samenleving waarin vrijheid, verantwoordelijkheid en transparantie elkaar versterken.</p>
+          <div class="rij"><span class="btn vol">Ontdek ons programma</span><span class="btn">Help ons op het stembiljet</span></div>
+          <span class="mini-kaart"><b>0 van 11</b> kieskringen boven de drempel · Bekijk de stand →</span>
+        </div>
+        <svg class="ringmodel" id="heroRing" viewBox="-210 -210 420 420" role="img" aria-label="Dertien principes in de kern, zes pijlers daarrond, en een veld dat groeit"></svg>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Toepassing: het programma minder tekstintensief</h2>
+  <p>Hetzelfde ringmodel wordt de navigatie van het programma. Een pijler kiezen opent de uitleg; de tekst staat er pas als je erom vraagt.</p>
+  <div class="vergelijk">
+    <div><h3>Vandaag</h3><p class="klein">Zes kaarten onder elkaar, elk met uitdaging, intentie, technologie en waarborgen voluit. Volledig, en zwaar om te scannen.</p></div>
+    <div><h3>Voorstel</h3><p class="klein">Bovenaan het ringmodel: kern, zes pijlers, veld. Per pijler één kop en één zin; de vier blokken klappen open. De principes in de kern zijn dezelfde tegels als nu.</p></div>
+  </div>
+</div></div>
+
+<div class="band donker"><div class="wrap twee">
+  <div><h2>Hoe we kiezen</h2></div>
+  <div>
+    <p><b>Voorlopig gekozen: richting B, de spiraal van dertien.</b> Ze staat vanaf nu in de header, de footer en als favicon. Richting C (de fijne spiraallijn) blijft een sterk alternatief. Dit is een voorlopige keuze, zodat de site een herkenbaar gezicht krijgt. De definitieve keuze maken we samen met de leden, zodra de partij er is: ook het beeld van de partij moet gedragen zijn. Het veld wordt het achtergrondmotief; het ringmodel het vaste schema voor programma en laboratorium.</p>
+    <p class="klein">Volgorde: eerst het beeldmerk in header, footer en favicon. Daarna het motief in de hero. Het ringmodel op de startpagina en in het programma als laatste stap, omdat dat ook de inhoud herschikt.</p>
+  </div>
+</div></div>
+</main>
+
+<script>
+/* Alle tekeningen in deze verkenning: één spiraal-, veld- en ringgrammatica. */
+const KLEUR = '#1f5a52', BLAUW = '#2D85C3', ACCENT = '#e07a4a', LAB = '#1d4f86';
+const GOUD = 137.508 * Math.PI / 180, B = 0.30635;
+const f = n => n.toFixed(2);
+
+/* Een gulden spiraal vanuit (0,0), zo geschaald dat ze eindigt op straal `r`. */
+function spiraal(r, toeren = 3.4) {
+  const tMax = toeren * Math.PI, a = r / Math.exp(B * tMax), p = [];
+  for (let t = 0; t <= tMax; t += 0.06) { const s = a * Math.exp(B * t); p.push([s * Math.cos(t), s * Math.sin(t)]); }
+  return 'M' + p.map(([x, y]) => f(x) + ' ' + f(y)).join('L');
+}
+/* Zonnebloempatroon: n punten op de gulden hoek, van binnen naar buiten. */
+function veld(n, r) {
+  return Array.from({ length: n }, (_, i) => { const s = r * Math.sqrt((i + .6) / n), h = i * GOUD; return [s * Math.cos(h), s * Math.sin(h), i]; });
+}
+const mengel = (t) => `color-mix(in srgb, ${BLAUW} ${Math.round(t * 100)}%, ${KLEUR})`;
+/*
+ * Dertien punten op een groeiende spiraal: elke stap een vaste hoek verder. Afstand tot de kern
+ * en grootte groeien allebei met een vaste factor, zodat de kleinste punten dicht bij de kern blijven.
+ * Geeft [x, y, i, straal].
+ */
+const spiraalPunten = (k = 1) => Array.from({ length: 13 }, (_, i) => {
+  const g = Math.pow(19 / 2.6, i / 12), h = 0.8 + i * 0.47, s = 2.6 * g * k, r = 0.42 * g * k;
+  return [s * Math.cos(h), s * Math.sin(h), i, r];
+});
+/* Een gulden spiraallijn die van dun naar dik groeit, rond haar eigen midden gecentreerd, met een kern in de oorsprong. */
+function spiraalLijn(r, toeren, wMin, wMax, kleur, groei = 0.13) {
+  const tMax = toeren * Math.PI, a = r / Math.exp(groei * tMax), p = [];
+  for (let t = 0; t <= tMax; t += 0.05) { const s = a * Math.exp(groei * t); p.push([s * Math.cos(t), s * Math.sin(t)]); }
+  const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const stukken = p.slice(1).map((q, i) => `<line x1="${f(p[i][0])}" y1="${f(p[i][1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke-width="${f(wMin + (wMax - wMin) * Math.pow(i / (p.length - 2), 1.6))}"/>`).join('');
+  return `<g transform="translate(${f(-cx)} ${f(-cy)})"><g stroke="${kleur}" stroke-linecap="round">${stukken}</g><circle r="${f(wMax * .85)}" fill="${ACCENT}"/></g>`;
+}
+/* Beeldmerk B: de spiraal van dertien, gecentreerd op haar eigen omtrek. */
+function spiraalMerk(licht) {
+  const punten = spiraalPunten(1.3);
+  const rand = punten.map(([x, y, , r]) => [x - r, y - r, x + r, y + r]);
+  const cx = (Math.min(...rand.map(b => b[0])) + Math.max(...rand.map(b => b[2]))) / 2;
+  const cy = (Math.min(...rand.map(b => b[1])) + Math.max(...rand.map(b => b[3]))) / 2;
+  return `<g transform="translate(${f(-cx)} ${f(-cy)})">${punten.map(([x, y, i, r]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${licht ? '#fff' : mengel(i / 12)}" opacity="${licht ? f(.6 + i * .03) : 1}"/>`).join('')}<circle r="2.2" fill="${ACCENT}"/></g>`;
+}
+
+const MERKEN = [
+  { letter: 'A', naam: 'Kern in het veld', svg: (licht) => `<svg viewBox="-24 -24 48 48" aria-hidden="true">
+      <circle r="20.5" fill="none" stroke="${licht ? '#fff' : KLEUR}" stroke-width="2" stroke-dasharray="3.2 2.6" opacity=".85"/>
+      <path d="${spiraal(16)}" fill="none" stroke="${licht ? '#fff' : BLAUW}" stroke-width="2.4" stroke-linecap="round"/>
+      <circle r="3.6" fill="${ACCENT}"/></svg>`,
+    uitleg: 'De letterlijke vertaling: een kern (de principes), een spiraal (leren) en een gestippeld veld dat open blijft. Sterk als symbool, druk op klein formaat.' },
+  { letter: 'B', naam: 'Spiraal van dertien', svg: (licht) => `<svg viewBox="-24 -24 48 48" aria-hidden="true">
+      ${spiraalMerk(licht)}</svg>`,
+    uitleg: 'Dertien punten die vanuit een oranje kern naar buiten groeien: de binnenste klein, elke volgende iets groter. Ze tellen de dertien principes, zonder dat je dat moet weten. Eigen, rustig, en leesbaar tot favicongrootte.' },
+  { letter: 'C', naam: 'Spiraal in de vertrouwde vorm', svg: () => `<svg viewBox="-24 -24 48 48" aria-hidden="true">
+      <defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset=".1" stop-color="${KLEUR}"/><stop offset=".95" stop-color="#1e5a80"/></linearGradient></defs>
+      <circle r="23" fill="url(#gC)"/>
+      ${spiraalLijn(16.5, 5.2, .3, 1.9, '#fff')}</svg>`,
+    uitleg: 'De ronde blend van vandaag blijft. De L wordt een fijne gulden spiraal die vanuit een oranje kern uitdijt en dikker wordt: dezelfde lijn als in de hero. Elegant en vertrouwd.' }
+];
+document.getElementById('merken').innerHTML = MERKEN.map(m => `<article class="merk">
+  <span class="letter">RICHTING ${m.letter}</span>
+  <div class="groot">${m.svg(false)}</div>
+  <h3>${m.naam}</h3><p class="klein">${m.uitleg}</p>
+  <div class="proeven"><div class="proef-vlak licht">${m.svg(false)}</div><div class="proef-vlak donker">${m.svg(false)}</div><div class="proef-vlak blend">${m.svg(true)}</div></div>
+  <div class="kopbalk">${m.svg(false)}<span>Een levende democratie</span></div>
+</article>`).join('');
+
+/* Achtergrondmotieven, telkens dezelfde grammatica op een andere schaal. */
+const vlak = (inhoud) => `<svg viewBox="-160 -60 320 120" aria-hidden="true">${inhoud}</svg>`;
+const MOTIEVEN = [
+  ['Veld van punten', 'Hero van de partij: honderden punten, zichtbaar als textuur.', vlak(veld(260, 150).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="${KLEUR}" opacity=".35"/>`).join(''))],
+  ['Ringen', 'Scheiding tussen secties: een kern met gestippelde ringen.', vlak([18, 38, 62, 90].map((r, i) => `<circle r="${r}" fill="none" stroke="${BLAUW}" stroke-width="1.2" stroke-dasharray="${i ? '3 4' : ''}" opacity=".5"/>`).join('') + `<circle r="5" fill="${ACCENT}"/>`)],
+  ['Spiraallijn', 'Wat er nu al staat in de hero: behouden als tweede laag.', vlak(`<path d="${spiraal(140, 4.2)}" fill="none" stroke="${KLEUR}" stroke-width="1.2" opacity=".5"/>`)],
+  ['Laboratorium', 'Hetzelfde veld, in de diepblauwe kleur van het labo.', vlak(veld(200, 150).map(([x, y, i]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + i / 140)}" fill="${LAB}" opacity=".4"/>`).join(''))]
+];
+document.getElementById('motieven').innerHTML = MOTIEVEN.map(([t, u, s]) => `<figure>${s}<figcaption><b>${t}.</b> ${u}</figcaption></figure>`).join('');
+
+/* Hero: veld als achtergrond, ringmodel als beeld. */
+document.getElementById('heroVeld').innerHTML = veld(320, 195).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.7" fill="#fff" opacity=".16"/>`).join('');
+const PIJLERS = ['Eerlijke besluitvorming', 'Open bestuur', 'Publiek geld', 'Inspraak', 'Slagkrachtige overheid', 'Lerende democratie'];
+const ring = document.getElementById('heroRing');
+/* Label naast de pijler, naar buiten gericht, zodat het de ringen niet kruist. */
+function pijlerLabel(tekst, x, y) {
+  const kant = Math.abs(x) < 20 ? 'middle' : x > 0 ? 'start' : 'end';
+  const lx = kant === 'middle' ? x : x + Math.sign(x) * 16, ly = kant === 'middle' ? y + Math.sign(y) * 24 + 4 : y + 4;
+  return `<text x="${f(lx)}" y="${f(ly)}" text-anchor="${kant}" fill="#fff" font-size="12.5" font-weight="600" paint-order="stroke" stroke="#235a6e" stroke-width="4" stroke-linejoin="round">${tekst}</text>`;
+}
+const buiten = veld(90, 200).filter(([x, y]) => Math.hypot(x, y) > 150);
+ring.innerHTML = `<circle r="182" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 6"/>
+  ${buiten.map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="#fff" opacity=".6"/>`).join('')}
+  <circle r="112" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+  ${PIJLERS.map((p, i) => { const h = -Math.PI / 2 + i * Math.PI / 3, x = 112 * Math.cos(h), y = 112 * Math.sin(h);
+    return `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${BLAUW}" stroke="#fff" stroke-width="2"/>${pijlerLabel(p, x, y)}`; }).join('')}
+  ${spiraalPunten(3).map(([x, y, , r]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff"/>`).join('')}
+  <circle r="6" fill="${ACCENT}"/>
+  <text y="90" fill="#fff" font-size="13" font-weight="700">13 principes blijven</text>
+  <text y="-196" fill="#fff" font-size="12.5" opacity=".85">het veld groeit met jouw ideeën</text>`;
+</script>
+</body>
+</html>

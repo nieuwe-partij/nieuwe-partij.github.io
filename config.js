@@ -14,7 +14,7 @@ const PARTIJ = {
   naam: 'Een levende democratie',   // werktitel; definitieve naam nog niet gekozen
   letterwoord: null,                // max. 18 tekens op het stembiljet; nog niet gekozen
   initiaal: 'L',                    // letter in het logo zolang er geen logo is
-  logo: null,                       // pad naar een logobestand (svg/png), of null
+  logo: 'img/logo.svg',             // voorlopig beeldmerk (richting B), gegenereerd door scripts/logo.mjs; null = initiaal
   kleur: '#1f5a52',                 // groen: groei, zorg, natuur
   blauw: '#2D85C3',                 // blauw: vertrouwen, openheid; samen met groen de blend
   accent: '#e07a4a',                // accentkleur voor wat aandacht vraagt
@@ -39,7 +39,7 @@ const TECHNIEK = {
 
 /*
  * Zelfreflectie: wat we willen, wat er al is, en wat nog niet.
- * Elk item: [tekst, status] met status 'gedaan' | 'bezig' | 'open'.
+ * Elk item: [tekst, status, link?] met status 'gedaan' | 'bezig' | 'open'; `link` is optioneel.
  */
 const TRANSPARANTIE = [
   { id: 'intenties', titel: 'Onze intenties', items: [
@@ -55,7 +55,8 @@ const TRANSPARANTIE = [
     ['Eerste kerncijfers over publieke geldstromen, telkens met bron, en een demonstratie van de keten met fictieve gegevens.', 'gedaan'],
     ['Een contactadres waarop je ons echt bereikt.', 'gedaan']]},
   { id: 'open-vragen', titel: 'Wat nog openstaat', items: [
-    ['Definitieve naam, letterwoord en logo.', 'open'],
+    ['Definitieve naam en letterwoord.', 'open'],
+    ['Logo en visuele identiteit: voorlopig gekozen voor de spiraal van dertien. De definitieve keuze maken we samen met de leden.', 'bezig', 'ontwerp/identiteit.html'],
     ['Juridische structuur (vzw of feitelijke vereniging) en statuten, vertrekkend van het soevereiniteitskompas.', 'bezig'],
     ['Kandidaten en lijsttrekkers per kieskring.', 'open'],
     ['Concrete beleidsvoorstellen per programmapunt.', 'open'],

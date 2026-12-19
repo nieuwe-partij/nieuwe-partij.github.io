@@ -65,6 +65,14 @@ git pull template main
 python3 scripts/build_data.py
 ```
 
+## Logo opnieuw genereren
+
+Het voorlopige beeldmerk (de spiraal van dertien) wordt berekend, niet getekend. De verkenning staat in `ontwerp/identiteit.html`.
+
+```bash
+node scripts/logo.mjs
+```
+
 ## Bronnen en licenties
 
 - Code: MIT, zie `LICENSE`.

@@ -239,7 +239,7 @@ $('oDeadlines').innerHTML = DEADLINES.map(d => `<li class="${d.onzeker ? 'onzeke
 const STAND_ICOON = { gedaan: 'vink', bezig: 'spiraal', open: 'klok' };
 const STAND_LEGENDE = { gedaan: 'Gedaan', bezig: 'Loopt', open: 'Wacht nog' };
 $('oStandLegende').innerHTML = Object.keys(STAND_ICOON).map(s => `<span class="t-${s}">${icoon(STAND_ICOON[s])}${STAND_LEGENDE[s]}</span>`).join('');
-$('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND_LEGENDE[s])}<span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('');
+$('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s, link]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND_LEGENDE[s])}<span>${esc(t)}${link ? ` <a href="${esc(link)}">Bekijk de verkenning</a>` : ''}</span></li>`).join('')}</ul></section>`).join('');
 $('oBronnen').innerHTML = Object.keys(BRONNEN).map(EvidenceReference).join('');
 
 /* ---------- 6. Laboratorium ---------- */

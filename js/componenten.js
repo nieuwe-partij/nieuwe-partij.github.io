@@ -50,10 +50,30 @@ function PrincipleCard(p, nr, gekozen) {
     <span class="pnr">${nr}</span>${icoon(p.icoon)}<b>${esc(p.naam)}</b><span>${esc(p.betekenis)}</span></button>`;
 }
 
+const STAND_VOORSTEL = { ontwerp: 'Ontwerpvoorstel', goedgekeurd: 'Partijstandpunt' };
+const systeem = id => SYSTEMEN.find(s => s.id === id);
+
+/* Een van de vijf ondersteunende systemen, als label met zijn rol. */
+function SystemChip(id) {
+  const s = systeem(id);
+  return s ? `<span class="systeem" title="${esc(s.wat)}">${icoon(s.icoon)}${esc(s.naam)}<small>${esc(s.rol)}</small></span>` : '';
+}
+
+/* Een concreet voorstel binnen een programmapunt: wat het is, waaruit het bestaat, hoe we het evalueren. */
+function ProposalItem(v) {
+  return `<div class="voorstel" id="voorstel-${esc(v.id)}">
+    <div class="rij">${StatusIndicator(v.status, 'stand', STAND_VOORSTEL[v.status])}<b>${esc(v.titel)}</b></div>
+    <p>${esc(v.samenvatting)}</p>
+    ${v.onderdelen.length ? `<ul>${v.onderdelen.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+    <p><span class="klein">Evaluatie:</span> ${esc(v.evaluatie)}</p>
+    <div class="chips" aria-label="Ondersteunende systemen">${v.systemen.map(SystemChip).join('')}</div>
+  </div>`;
+}
+
 function ProgrammeCard(pp, nr) {
   const lijn = onderzoekslijn(pp.onderzoek);
   const voorstellen = pp.voorstellen.length
-    ? `<ul>${pp.voorstellen.map(v => `<li><b>${esc(v.titel)}</b> ${esc(v.samenvatting)} ${StatusIndicator(v.status, 'stand')}</li>`).join('')}</ul>`
+    ? pp.voorstellen.map(ProposalItem).join('') + '<p class="klein">Een ontwerpvoorstel, nog geen partijstandpunt. Juridische haalbaarheid, kostprijs en maatschappelijke impact moeten nog onderzocht worden.</p>'
     : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
   return `<article class="programma" id="punt-${esc(pp.id)}">
     <header><span class="pnr">${nr}</span><div><h3>${esc(pp.titel)}</h3><p class="kop">${esc(pp.kop)}</p></div></header>
@@ -64,7 +84,7 @@ function ProgrammeCard(pp, nr) {
       <dt>Menselijke waarborgen</dt><dd>${esc(pp.waarborgen)}</dd>
     </dl>
     <div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div>
-    <details><summary>Concrete voorstellen</summary>${voorstellen}</details>
+    <details><summary>Eerste ontwerpvoorstel${pp.voorstellen.length ? `: ${esc(pp.voorstellen[0].titel)}` : ''}</summary>${voorstellen}</details>
     ${lijn ? `<a class="lablink" href="#lijn-${esc(lijn.id)}">${icoon('kolf')}Onderzoekslijn in het laboratorium: ${esc(lijn.titel)} ${StatusIndicator(lijn.status)}</a>` : ''}
   </article>`;
 }

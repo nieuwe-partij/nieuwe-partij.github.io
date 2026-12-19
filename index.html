@@ -42,7 +42,7 @@
   </div></div>
 
   <nav class="band sub scroll" aria-label="Op deze pagina"><div class="wrap rij">
-    <a href="#waarom">Waarom we bestaan</a><a href="#principes">Onze principes</a><a href="#verdedigen">Wat we verdedigen</a><a href="#programmapunten">Concrete pijlers</a><a href="#leren">Hoe we blijven leren</a>
+    <a href="#waarom">Waarom we bestaan</a><a href="#principes">Onze principes</a><a href="#verdedigen">Wat we verdedigen</a><a href="#programmapunten">Concrete pijlers</a><a href="#beleidsdomeinen">Beleidsdomeinen</a><a href="#leren">Hoe we blijven leren</a>
   </div></nav>
 
   <div class="band" id="waarom"><div class="wrap twee">
@@ -101,6 +101,7 @@
     </div>
     <p class="groeizin">Dit zijn richtingen vanuit onze principes, nog geen afgewerkte maatregelen. <b>De concrete invulling bouwen we samen met jou</b>, in het <a href="#experiment-collectief">Open Laboratorium</a>. De principes blijven; de invulling groeit mee.</p>
     <div class="programmas" id="programmaLijst"></div>
+    <a class="domeinlink" href="#beleidsdomeinen"><span data-icoon="venster"></span><span><b>Van richting naar beleidsdomein</b>Hoe zien deze zes richtingen eruit in onderwijs, gezondheidszorg, economie, veiligheid en mobiliteit? Verken de beleidsmatrix.</span><span data-icoon="pijl"></span></a>
     <div class="spanningen">
       <div class="kop-ic"><span data-icoon="driehoek"></span><h3>Spanningen die we niet wegmoffelen</h3></div>
       <p>Goede politiek kiest hier niet één kant. Ze zoekt telkens opnieuw het evenwicht, door te luisteren, af te wegen en terug te koppelen.</p>
@@ -116,6 +117,33 @@
       <a class="leerkaart" href="#experiment-collectief"><span data-icoon="kolf"></span><h3>Jij geeft mee vorm</h3><p>Onze principes liggen vast. Wat ze concreet betekenen, groeit met de ideeën en ervaringen van wie meedenkt. Een experiment is nog geen standpunt.</p><span class="meer">Naar het laboratorium</span></a>
       <a class="leerkaart" href="#teken"><span data-icoon="handtekening"></span><h3>We bouwen het samen</h3><p>Een nieuwe partij komt pas op het stembiljet met de steun van kiezers in elke kieskring.</p><span class="meer">Help ons op het stembiljet</span></a>
     </div>
+  </div></div>
+</section>
+
+<!-- ============ PROGRAMMA › BELEIDSDOMEINEN (subpagina, niet in het hoofdmenu) ============ -->
+<section class="view" id="beleidsdomeinen" data-pijler="programma">
+  <div class="band hero"><div class="wrap">
+    <nav class="kruimel" aria-label="Kruimelpad"><a href="#programma">Programma</a> <span aria-hidden="true">›</span> <a href="#programmapunten">Concrete pijlers</a> <span aria-hidden="true">›</span> <span>Beleidsdomeinen</span></nav>
+    <div class="kop-ic"><span data-icoon="venster"></span><p class="badge licht">Verdieping</p></div>
+    <h1>Dezelfde richting, in elk beleidsdomein.</h1>
+    <p class="lead">Onze zes programmarichtingen gaan over hoe er beslist wordt. Ze gelden voor onderwijs net zo goed als voor mobiliteit. Elk kruispunt is een mogelijke onderzoekslijn, nog geen standpunt.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Interactieve beleidsmatrix</h2>
+    <p>Selecteer een kruispunt om een mogelijke toepassing te bekijken. Een kruispunt met een stip is uitgewerkt als voorbeeld.</p>
+    <div class="matrix-scroll" id="bmMatrix" role="group" aria-label="Beleidsmatrix: programmarichtingen maal beleidsdomeinen"></div>
+    <div class="matrix-detail" id="bmDetail" aria-live="polite"></div>
+  </div></div>
+
+  <div class="band zacht"><div class="wrap twee">
+    <div><h2>Vijf ondersteunende systemen</h2><p>Een beleidsexperiment beweegt door vijf systemen, van intentie tot geheugen. Ze komen terug in <a href="#ai-visie">onze AI-visie</a>.</p></div>
+    <ul class="systemen" id="bmSystemen"></ul>
+  </div></div>
+
+  <div class="band donker"><div class="wrap rij" style="justify-content:space-between">
+    <div><h2>Werk een kruispunt mee uit</h2><p>Ken je een domein van binnenuit, als leraar, zorgverlener, ondernemer of ambtenaar? Je ervaring is precies wat een kruispunt concreet maakt.</p></div>
+    <div class="rij"><a class="btn vol" href="lab/#denk-mee">Deel een idee in het labo</a><a class="btn licht-btn" href="#programmapunten">Terug naar de pijlers</a></div>
   </div></div>
 </section>
 
@@ -503,12 +531,14 @@
 
 <script src="config.js?v=20261219u"></script>
 <script src="config/principes.js?v=20261219u"></script>
+<script src="config/systemen.js?v=20261219u"></script>
 <script src="config/programma.js?v=20261219u"></script>
 <script src="config/onderzoek.js?v=20261219u"></script>
 <script src="config/verkiezingen.js?v=20261219u"></script>
 <script src="config/bronnen.js?v=20261219u"></script>
 <script src="config/collectief.js?v=20261219u"></script>
 <script src="config/governance.js?v=20261219u"></script>
+<script src="config/beleidsdomeinen.js?v=20261219u"></script>
 <script src="data/gemeenten-kieskringen.js?v=20261219u"></script>
 <script src="data/fictief-geldstromen.js?v=20261219u"></script>
 <script src="data/publieke-geldstromen.js?v=20261219u"></script>
@@ -519,6 +549,7 @@
 <script src="js/experimenten/geldstromen.js?v=20261219u"></script>
 <script src="js/lab/collectieve-intelligentie.js?v=20261219u"></script>
 <script src="js/opvolging/statuten.js?v=20261219u"></script>
+<script src="js/programma/beleidsmatrix.js?v=20261219u"></script>
 <script src="js/app.js?v=20261219u"></script>
 </body>
 </html>

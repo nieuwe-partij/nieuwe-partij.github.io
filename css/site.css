@@ -409,3 +409,44 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .kamers a>span:first-child{grid-row:span 2}.kamers .ic{width:26px;height:26px;color:var(--lab-tekst);margin-top:2px}
 .kamers b{font-family:Figtree,sans-serif}.kamers a>span:last-child{font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.portaal{transition:none}.portaal:hover{transform:none}}
+
+/* ---------- Programma: ontwerpvoorstellen en ondersteunende systemen ---------- */
+.programma .voorstel{display:grid;gap:8px;margin-top:8px}.programma .voorstel p{margin:0}
+.programma .voorstel ul{margin:0;padding-left:1.1em;font-size:15px}
+.s-ontwerp{color:var(--blauw-tekst)}
+.systeem{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--lijn);background:var(--zacht)}
+.systeem .ic{width:17px;height:17px;color:var(--blauw-tekst)}
+.systeem small{font-weight:400;color:var(--mute);font-size:12.5px}
+.domeinlink{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:20px;padding:18px 20px;border-radius:var(--r);background:var(--kaart);border:1.5px solid var(--lijn);text-decoration:none}
+.domeinlink:hover{border-color:var(--blauw-tekst)}
+.domeinlink b{display:block;font:700 18px Figtree,sans-serif}.domeinlink>span:nth-child(2){color:var(--mute)}
+.domeinlink .ic{width:28px;height:28px;color:var(--blauw-tekst)}
+
+/* ---------- Programma › Beleidsdomeinen: de matrix ---------- */
+.matrix-scroll{overflow-x:auto;margin:16px 0 18px;padding-bottom:6px}
+.matrix{width:100%;min-width:640px;border-collapse:collapse}
+.matrix thead th{font:500 15px Inter,sans-serif;padding:0 6px 12px;text-align:center;vertical-align:bottom}
+.matrix thead th .ic{display:block;margin:0 auto 6px;width:26px;height:26px}
+.matrix tbody th{text-align:left;font-weight:600;padding:10px 12px 10px 0;width:20%;position:sticky;left:0;background:var(--bg)}
+.matrix tbody th a{text-decoration:none}.matrix tbody th a:hover{text-decoration:underline}
+.matrix tbody tr{border-top:1px solid var(--lijn)}
+.matrix td{text-align:center;padding:8px 4px}
+.cel{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--lijn);background:var(--kaart);color:inherit;cursor:pointer;display:inline-grid;place-items:center;position:relative;transition:background .15s,border-color .15s}
+.cel:hover{border-color:var(--blauw-tekst)}
+.cel.aan{background:var(--kleur);border-color:var(--kleur);color:#fff}
+.cel.uitgewerkt::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.matrix-detail{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.matrix-detail .kruis{margin:0;color:var(--mute)}.matrix-detail h3{font-size:clamp(22px,2.4vw,28px);margin:4px 0 6px}
+.lead-klein{font-size:18px}
+.systeemstappen{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.systeemstappen li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--zacht);border-radius:12px}
+.systeemstappen p{margin:6px 0 0}
+.snr{width:32px;height:32px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.experiment .resultaat h4{margin:0 0 4px}.experiment .resultaat p{margin:0}
+.voorbehoud{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--zacht);border-radius:0 12px 12px 0}
+.voorbehoud .ic{color:var(--accent-tekst);margin-top:2px}
+.systemen{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.systemen li{display:grid;gap:6px;justify-items:start;padding:12px 14px;background:var(--kaart);border-radius:12px}
+.systemen li>span:last-child{font-size:15px}
+@media(prefers-reduced-motion:reduce){.cel{transition:none}}
+.chip.stil{cursor:default}

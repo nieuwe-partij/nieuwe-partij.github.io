@@ -60,8 +60,8 @@ const TRANSPARANTIE = [
     ['Logo en visuele identiteit: voorlopig gekozen voor de spiraal van dertien. De definitieve keuze maken we samen met de leden.', 'bezig', 'ontwerp/identiteit.html'],
     ['Juridische structuur (vzw of feitelijke vereniging) en statuten, vertrekkend van het soevereiniteitskompas.', 'bezig'],
     ['Kandidaten en lijsttrekkers per kieskring.', 'open'],
-    ['Concrete beleidsvoorstellen per programmapunt.', 'open'],
-    ['Klassieke beleidsdomeinen (onderwijs, gezondheidszorg, economie, veiligheid, mobiliteit) vanuit hetzelfde gedachtegoed.', 'open'],
+    ['Concrete beleidsvoorstellen per programmapunt: een eerste ontwerpvoorstel per richting, nog te toetsen op haalbaarheid, kostprijs en impact.', 'bezig'],
+    ['Klassieke beleidsdomeinen (onderwijs, gezondheidszorg, economie, veiligheid, mobiliteit) vanuit hetzelfde gedachtegoed: een beleidsmatrix met één uitgewerkt voorbeeld.', 'bezig'],
     ['De precieze verkiezingsregels en datum voor 2029.', 'open']]},
   { id: 'beperkingen', titel: 'Wat deze website nog niet kan', items: [
     ['Er is geen backend: formulieren verzamelen niets en tellen niets. Contact verloopt voorlopig per e-mail.', 'open'],

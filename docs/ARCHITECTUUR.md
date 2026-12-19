@@ -12,6 +12,8 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `config/onderzoek.js` | Onderzoekslijnen, statussen en kennisniveaus van het laboratorium |
 | | `config/verkiezingen.js` | Drempels, vereisten, deadlines, geverifieerde tellingen, Martine-links, steunvormen |
 | | `config/bronnen.js` | Officiële bronnen met raadplegingsdatum |
+| | `config/systemen.js` | De vijf ondersteunende systemen (Fountain of Love tot Vioras) |
+| | `config/beleidsdomeinen.js` | Beleidsmatrix: vijf domeinen, dertig kruispunten, uitgewerkte beleidsexperimenten |
 | | `config/collectief.js` | Visiepagina collectieve intelligentie: spanningsveld, schalen, registers, spelregels, open vragen |
 | | `config/governance.js` | Groeiend observatorium (Opvolging) en het soevereiniteitskompas achter de statuten |
 | Data | `data/gemeenten-kieskringen.js` | 565 gemeenten met kieskring en kaartvormen (gegenereerd) |
@@ -24,6 +26,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | Gedrag | `js/iconen.js` | Eén lijnstijl voor alle iconen |
 | | `js/componenten.js` | `PrincipleCard`, `ProgrammeCard`, `ResearchCard`, `ProgressIndicator`, `EvidenceReference`, `StatusIndicator` |
 | | `js/lab/*.js` | Subpagina's van het laboratorium (niet in het hoofdmenu) |
+| | `js/programma/*.js` | Subpagina's van het programma, zoals de beleidsmatrix (`#beleidsdomeinen`) |
 | | `js/opvolging/*.js` | Subpagina's van de opvolging (niet in het hoofdmenu) |
 | | `lab/` | De labo-omgeving: een aparte app met eigen navigatie, zie `lab/docs/architecture.md` |
 | | `js/experimenten/*.js` | De experimenten van het laboratorium, elk in een eigen bestand |

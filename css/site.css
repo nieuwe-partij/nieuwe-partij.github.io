@@ -305,6 +305,10 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 
 /* laboratorium › collectieve intelligentie */
 .kruimel{font-size:14px;margin-bottom:18px;color:rgb(255 255 255/.85)}.kruimel a{color:#fff}
+.identiteit{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.identiteit li{display:grid;gap:4px;justify-items:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:22px}
+.identiteit .ic{width:32px;height:32px;color:var(--kleur-tekst);margin-bottom:6px}
+.identiteit b{font:800 24px/1.1 Figtree,sans-serif}.identiteit span:last-child{color:var(--mute);font-size:17px}
 .visielink{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--lab-tekst);margin-top:4px;min-height:44px}
 .visielink .ic{width:18px;height:18px}
 .veld-kop{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;font:700 15px Figtree,sans-serif;margin:18px 0 8px}

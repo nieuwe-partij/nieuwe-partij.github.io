@@ -8,7 +8,7 @@
 <meta name="description" content="Een partij in oprichting voor een democratie die blijft luisteren. Programma, principes, ondersteuning en een open laboratorium.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261219j">
+<link rel="stylesheet" href="css/site.css?v=20261219m">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -40,13 +40,13 @@
   </div></div>
 
   <nav class="band sub scroll" aria-label="Op deze pagina"><div class="wrap rij">
-    <a href="#waarom">Waarom we bestaan</a><a href="#principes">Onze principes</a><a href="#programmapunten">Wat we willen veranderen</a><a href="#leren">Hoe we blijven leren</a>
+    <a href="#waarom">Waarom we bestaan</a><a href="#principes">Onze principes</a><a href="#verdedigen">Wat we verdedigen</a><a href="#programmapunten">Concrete pijlers</a><a href="#leren">Hoe we blijven leren</a>
   </div></nav>
 
   <div class="band" id="waarom"><div class="wrap twee">
     <div>
       <h2>Waarom bestaan we?</h2>
-      <blockquote class="motto" data-motto>I am I, and I want you to be you.</blockquote>
+      <blockquote class="motto" data-motto>Ik mag zijn wie ik ben, en ik gun jou hetzelfde.</blockquote>
     </div>
     <div>
       <p>We bouwen aan een samenleving waarin ieder mens zichzelf mag zijn, en waarin waarheid, vrijheid en verbinding samen een veld van veiligheid vormen.</p>
@@ -56,13 +56,14 @@
         <li><b>Eenheid</b> betekent niet uniformiteit.</li>
         <li><b>Veiligheid</b> betekent niet controle over ieder individu.</li>
       </ul>
-      <p class="klein">Onze identiteit komt niet uit verzet tegen andere partijen, maar uit de samenleving waaraan we willen bijdragen.</p>
+      <p class="klein">Onze identiteit komt uit de samenleving waaraan we willen bijdragen, niet uit verzet tegen andere partijen.</p>
     </div>
   </div></div>
 
   <div class="band zacht" id="principes"><div class="wrap">
     <div class="kop-ic"><span data-icoon="kompas"></span><h2>Vanuit welke principes handelen we?</h2></div>
     <p>Dertien principes vormen ons ethisch kompas. Kies er een om te zien wat het betekent en waar het in ons programma terugkomt.</p>
+    <p class="statutenzin"><span data-icoon="zuil"></span><span>Deze principes staan in <a href="#statuten">onze statuten</a>. Zo beschermen we onszelf en onze leden tegen wangedrag, en stellen we ons kwetsbaar op voor controle van buitenaf. Wie ons eraan houdt, helpt ons integer te blijven.</span></p>
     <div class="principes-wrap">
       <div class="principes" id="principesRooster" role="group" aria-label="De dertien principes"></div>
       <aside class="principe-detail" id="principeDetail" aria-live="polite"></aside>
@@ -75,8 +76,19 @@
     <p class="klein inspiratie">Ze zijn onder meer geïnspireerd door de oud-Egyptische Ma'at, het idee van waarheid en evenwicht, en de Griekse eudaimonia, het streven naar deugd en welzijn. Dat is een filosofisch fundament, geen geloofsovertuiging en geen voorwaarde om mee te doen. De principes vervangen geen wetgeving, mensenrechten of democratische procedures.</p>
   </div></div>
 
-  <div class="band" id="programmapunten"><div class="wrap">
-    <div class="kop-ic"><span data-icoon="boek"></span><h2>Wat willen we veranderen?</h2></div>
+  <div class="band" id="verdedigen"><div class="wrap twee">
+    <div>
+      <p class="deel">Programma · deel 1</p>
+      <div class="kop-ic"><span data-icoon="vink"></span><h2>Wat we vandaag al verdedigen</h2></div>
+      <p>Een programma is meer dan beloftes voor later. Deze engagementen gelden nu al, voor onszelf. Je kan ze nagaan en ons erop aanspreken.</p>
+    </div>
+    <ul class="afvink" id="verdedigLijst"></ul>
+  </div></div>
+
+  <div class="band zacht" id="programmapunten"><div class="wrap">
+    <p class="deel">Programma · deel 2</p>
+    <div class="kop-ic"><span data-icoon="boek"></span><h2>Zes concrete pijlers: wat willen we veranderen?</h2></div>
+    <p>Principes zijn abstract. Deze pijlers maken tastbaar waar we naartoe willen.</p>
     <div class="ai-kader">
       <div><h3>Wat als we AI inzetten voor onze democratie?</h3><p>AI is een instrument. De mens behoudt zijn autonomie, verantwoordelijkheid en democratische zeggenschap.</p></div>
       <ul class="welniet">
@@ -191,7 +203,8 @@
       <div class="legende"><span><i class="l0"></i>nog geen steun</span><span><i class="l1"></i>op weg</span><span><i class="l2"></i>drempel gehaald</span><span><i class="l3"></i>niet van toepassing</span></div>
     </div>
     <div>
-      <div class="seg" role="group" aria-label="Verkiezing"><button type="button" data-el="kamer" aria-pressed="true">Kamer</button><button type="button" data-el="vlaams" aria-pressed="false">Vlaams Parlement</button></div>
+      <div class="seg" role="group" aria-label="Verkiezing"><button type="button" data-el="kamer" aria-pressed="true">Kamer</button><button type="button" data-el="vlaams" aria-pressed="false">Vlaams Parlement</button><button type="button" data-el="senaat" aria-pressed="false">Senaat</button></div>
+      <p class="melding" id="oSenaat" hidden></p>
       <h3 id="oSelNaam">Alle kieskringen</h3>
       <p class="klein" id="oSelTekst"></p>
       <div id="oRijen"></div>
@@ -215,6 +228,7 @@
   <div class="band" id="stand"><div class="wrap">
     <div class="kop-ic"><span data-icoon="oog"></span><h2>Waar we staan</h2></div>
     <p>Wat we willen bereiken, wat er vandaag al is en wat nog niet. We passen hier dezelfde transparantie toe die we van anderen vragen.</p>
+    <p class="legende standlegende" id="oStandLegende" aria-label="Legende"></p>
     <div class="transparantie" id="oTransparantie"></div>
   </div></div>
 
@@ -228,23 +242,38 @@
 <section class="view" id="statuten" data-pijler="opvolging">
   <div class="band hero"><div class="wrap">
     <nav class="kruimel" aria-label="Kruimelpad"><a href="#opvolging">Opvolging</a> <span aria-hidden="true">›</span> <a href="#vereisten">Vereisten</a> <span aria-hidden="true">›</span> <span>Onze statuten</span></nav>
-    <div class="kop-ic"><span data-icoon="kompas"></span><p class="badge">Het soevereiniteitskompas</p></div>
+    <div class="kop-ic"><span data-icoon="kompas"></span><p class="badge">Onze statuten</p></div>
     <h1 id="stKop"></h1>
     <p class="lead" id="stIntro"></p>
+    <p id="stAmbitie"></p>
+    <p class="klein licht" id="stVertrek"></p>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <nav class="band sub scroll" aria-label="Op deze pagina"><div class="wrap rij">
+    <a href="#st-artikels">Dertien artikels</a><a href="#st-dimensies">Vijf dimensies</a><a href="#st-stand">Wat dit vandaag is</a><a href="#st-bronnen">Bronnen</a>
+  </div></nav>
+
+  <div class="band zacht" id="st-artikels"><div class="wrap">
+    <h2>Dertien artikels</h2>
+    <p>De statuten tellen dertien artikels. Kies er een om te zien wat het regelt en welke dimensie het ondersteunt.</p>
+    <div class="principes-wrap">
+      <div class="principes" id="stArtikels" role="group" aria-label="De dertien artikels"></div>
+      <aside class="principe-detail" id="stArtikel" aria-live="polite"></aside>
+    </div>
+  </div></div>
+
+  <div class="band" id="st-dimensies"><div class="wrap">
     <h2>Vijf dimensies</h2>
-    <p>Elke dimensie combineert iets wat elders al werkt, en legt het vast in een artikel van de statuten.</p>
+    <p>Wat de artikels samen bewaken. Elke dimensie combineert iets wat elders al werkt.</p>
     <div class="dimensies" id="stDimensies"></div>
   </div></div>
 
-  <div class="band zacht"><div class="wrap twee">
+  <div class="band zacht" id="st-stand"><div class="wrap twee">
     <div><h2>Wat dit vandaag is, en wat nog niet</h2><p>Ook hier: alleen wat werkelijk zo is.</p></div>
     <ul class="openvragen" id="stStand"></ul>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <div class="band" id="st-bronnen"><div class="wrap">
     <h2>Bronnen</h2>
     <div class="bronkaarten" id="stBronnen"></div>
   </div></div>
@@ -259,11 +288,12 @@
 <section class="view lab" id="laboratorium" data-pijler="laboratorium">
   <div class="band labhero"><div class="wrap held">
     <div>
-      <div class="kop-ic"><span data-icoon="kolf"></span><p class="badge licht">Open Laboratorium</p></div>
+      <div class="kop-ic"><span data-icoon="kolf"></span><p class="badge licht">Portaal naar het Open Laboratorium</p></div>
       <h1>Van maatschappelijke vraag naar nieuwe mogelijkheid.</h1>
       <p class="lead">Een ruimte voor onderzoek, experiment en reflectie over hoe technologie, AI en menselijke samenwerking kunnen bijdragen aan een betere democratie.</p>
       <p><b>Onze principes blijven overeind; de concrete invulling groeit met jouw input.</b> Hoe meer mensen meedenken, hoe tastbaarder het programma wordt.</p>
-      <p>Het laboratorium staat naast de partij. Het ondersteunt haar, maar een experiment is nooit vanzelf een partijstandpunt.</p>
+      <p>Deze pagina is de toegangspoort. Het laboratorium zelf is nog in opbouw: wat je hier en in de labo-omgeving ziet, zijn demonstraties met fictieve gegevens. Echte bijdragen verzamelen we pas als er een veilige opslag en duidelijke spelregels zijn.</p>
+      <p>Het laboratorium staat naast de partij. Het ondersteunt haar. Een experiment is nooit vanzelf een partijstandpunt.</p>
       <div class="rij"><a class="btn vol" href="lab/">Stap binnen in het labo</a><a class="btn licht-btn" href="lab/#beleidslab">Probeer het beleidslab</a></div>
     </div>
     <a class="portaal" href="lab/" aria-label="Open de labo-omgeving">
@@ -279,7 +309,7 @@
     <ul class="kamers">
       <li><a href="lab/#ontdek"><span data-icoon="spiraal"></span><b>Ontdek</b><span>Hoe een idee kan groeien</span></a></li>
       <li><a href="lab/#uitdagingen"><span data-icoon="ster"></span><b>De uitdagingen</b><span>Zes structurele problemen</span></a></li>
-      <li><a href="lab/#denk-mee"><span data-icoon="mensen"></span><b>Denk mee</b><span>Deel een probleem of idee</span></a></li>
+      <li><a href="lab/#denk-mee"><span data-icoon="mensen"></span><b>Denk mee</b><span>Hoe meedenken zal werken</span></a></li>
       <li><a href="lab/#beleidslab"><span data-icoon="kolf"></span><b>Beleidslab</b><span>Van vraag naar voorstel</span></a></li>
       <li><a href="lab/#publiek-geld"><span data-icoon="grafiek"></span><b>Publiek geld</b><span>Volg het geld</span></a></li>
       <li><a href="lab/#observatorium"><span data-icoon="oog"></span><b>Observatorium</b><span>Van belofte tot resultaat</span></a></li>
@@ -307,7 +337,7 @@
   </div></div>
 
   <div class="band" id="experiment-collectief"><div class="wrap">
-    <div class="rij"><p class="badge labbadge">Eerste experiment</p><p class="badge fictief">Fictieve bijdragen</p></div>
+    <div class="rij"><p class="badge labbadge">Demonstratie</p><p class="badge fictief">Fictieve bijdragen</p></div>
     <h2>Collectieve intelligentie: principes vast, invulling groeit</h2>
     <div class="groei">
       <svg class="groeimodel" viewBox="0 -26 320 350" role="img" aria-labelledby="groeiTitel"><title id="groeiTitel">Drie ringen: in het midden de dertien principes, daarrond zes richtingen, buitenaan de concrete invulling die groeit met bijdragen</title><g id="groeiRingen"></g></svg>
@@ -323,14 +353,16 @@
         </ol>
       </div>
     </div>
-    <h3 id="cVraag"></h3>
-    <div class="seg" id="cPunten" role="group" aria-label="Kies een programmapunt"></div>
-    <form class="idee" id="cForm" novalidate>
-      <label for="cIdee">Probeer het: jouw idee bij dit programmapunt</label>
-      <div class="rij"><input id="cIdee" maxlength="240" placeholder="Bijvoorbeeld: ik moet telkens opnieuw dezelfde attesten opsturen"><button class="btn vol" type="submit">Plaats je idee</button></div>
-      <p class="klein">Je idee blijft enkel op deze pagina staan tot je ze herlaadt. Er wordt niets verstuurd of bewaard. Het groeperen gebeurt hier met een eenvoudige woordvergelijking, niet met AI.</p>
-    </form>
-    <p class="melding" id="cMelding" hidden></p>
+    <div class="proef">
+      <div class="seg" id="cPunten" role="group" aria-label="Kies een programmapunt"></div>
+      <h3 id="cVraag"></h3>
+      <form class="idee" id="cForm" novalidate>
+        <label for="cIdee">Probeer het mechanisme met een eigen voorbeeld</label>
+        <div class="rij"><input id="cIdee" maxlength="240" placeholder="Bijvoorbeeld: ik moet telkens opnieuw dezelfde attesten opsturen"><button class="btn vol" type="submit">Toon waar het landt</button></div>
+        <p class="klein">Een simulatie: je tekst blijft enkel op deze pagina tot je herlaadt, er wordt niets verstuurd of bewaard. Het groeperen gebeurt met een eenvoudige woordvergelijking, niet met AI.</p>
+      </form>
+      <p class="melding" id="cMelding" hidden></p>
+    </div>
     <div class="clusters" id="cClusters"></div>
     <div class="twee x-uitleg">
       <div><h3>Wat dit toont</h3><p>Hoe losse bijdragen samen een concrete invulling krijgen. Relateren, toetsen en medieren zijn drie verschillende stappen: een idee kan het ene principe versterken en tegelijk spanning geven met een ander. Afwijkende stemmen verdwijnen niet.</p></div>
@@ -339,15 +371,29 @@
   </div></div>
 
   <div class="band zacht" id="experiment-geldstromen"><div class="wrap">
-    <div class="rij"><p class="badge labbadge">Volgende stap</p><p class="badge fictief">Fictieve gegevens</p></div>
+    <div class="rij"><p class="badge labbadge">Onderzoek</p><p class="badge">Echte, openbare cijfers</p></div>
     <h2>Publieke geldstromen: wat nemen we over?</h2>
-    <p>Voor we zeggen wat anders moet, willen we begrijpen hoe het publieke geld vandaag stroomt: welke engagementen, schulden en verplichtingen een nieuwe partij zou erven. Die analyse van echte, openbare begrotingsdata is onze volgende stap.</p>
-    <p>Deze demonstratie toont hoe we de keten willen volgen, met een verzonnen gemeente: doel, begroting, uitgaven, uitvoering en resultaat. Waar gegevens ontbreken, tonen we dat in plaats van het op te vullen.</p>
+    <p>Voor we zeggen wat anders moet, willen we begrijpen hoe het publieke geld vandaag stroomt: welke engagementen, schulden en verplichtingen een nieuwe partij zou erven. Veel daarvan is al openbaar. We bouwen op wat overheden, controleurs en journalisten al publiceerden, telkens met bron.</p>
+    <div class="geldcijfers" id="gCijfers"></div>
+    <div class="twee geldfuncties">
+      <div><h3>Waar gaat het geld naartoe?</h3><p id="gFunctiesUitleg"></p></div>
+      <ol class="functies" id="gFuncties"></ol>
+    </div>
+    <h3>Openbare bronnen</h3>
+    <p class="klein">Datasets en rapporten van overheden en hun controleurs. Hier begint onze analyse.</p>
+    <div class="bronkaarten" id="gBronnenData"></div>
+    <h3>Analyses door anderen</h3>
+    <p class="klein">Duiding door media. Ken je een degelijke analyse, ook van een burger of onderzoeker? <span data-contact-noot hidden><a data-contact-link href="#">Laat het ons weten</a>.</span></p>
+    <div class="bronkaarten" id="gBronnenAnalyse"></div>
+
+    <div class="rij" style="margin-top:34px"><p class="badge labbadge">Demonstratie</p><p class="badge fictief">Fictieve gegevens</p></div>
+    <h3>Van doel tot resultaat: de keten volgen</h3>
+    <p>De kerncijfers tonen hoeveel geld er stroomt, niet wat het oplevert. Deze demonstratie toont hoe we de hele keten willen volgen, met een verzonnen gemeente: doel, begroting, uitgaven, uitvoering en resultaat. Waar gegevens ontbreken, tonen we dat in plaats van het op te vullen.</p>
     <div class="seg" id="xDoelen" role="group" aria-label="Kies een beleidsdoel"></div>
     <ol class="keten" id="xKeten"></ol>
     <div class="twee x-uitleg">
       <div><h3>Wat dit toont</h3><p>Dat je een beleidsdoel pas kan beoordelen als alle schakels zichtbaar zijn, en dat een ontbrekende schakel zelf informatie is.</p></div>
-      <div><h3>Wat dit niet is</h3><p>Geen echte gegevens, geen live koppeling en geen AI. De volgende stap gebruikt echte, openbare begrotingsdata.</p></div>
+      <div><h3>Wat dit niet is</h3><p>De keten zelf gebruikt verzonnen gegevens, zonder live koppeling en zonder AI. De volgende stap legt ze op echte data, zoals de meerjarenplannen van gemeenten bij het Agentschap Binnenlands Bestuur.</p></div>
     </div>
   </div></div>
 </section>
@@ -413,23 +459,24 @@
 
 <datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261219j"></script>
-<script src="config/principes.js?v=20261219j"></script>
-<script src="config/programma.js?v=20261219j"></script>
-<script src="config/onderzoek.js?v=20261219j"></script>
-<script src="config/verkiezingen.js?v=20261219j"></script>
-<script src="config/bronnen.js?v=20261219j"></script>
-<script src="config/collectief.js?v=20261219j"></script>
-<script src="config/governance.js?v=20261219j"></script>
-<script src="data/gemeenten-kieskringen.js?v=20261219j"></script>
-<script src="data/fictief-geldstromen.js?v=20261219j"></script>
-<script src="data/fictief-bijdragen.js?v=20261219j"></script>
-<script src="js/iconen.js?v=20261219j"></script>
-<script src="js/componenten.js?v=20261219j"></script>
-<script src="js/experimenten/collectief.js?v=20261219j"></script>
-<script src="js/experimenten/geldstromen.js?v=20261219j"></script>
-<script src="js/lab/collectieve-intelligentie.js?v=20261219j"></script>
-<script src="js/opvolging/statuten.js?v=20261219j"></script>
-<script src="js/app.js?v=20261219j"></script>
+<script src="config.js?v=20261219m"></script>
+<script src="config/principes.js?v=20261219m"></script>
+<script src="config/programma.js?v=20261219m"></script>
+<script src="config/onderzoek.js?v=20261219m"></script>
+<script src="config/verkiezingen.js?v=20261219m"></script>
+<script src="config/bronnen.js?v=20261219m"></script>
+<script src="config/collectief.js?v=20261219m"></script>
+<script src="config/governance.js?v=20261219m"></script>
+<script src="data/gemeenten-kieskringen.js?v=20261219m"></script>
+<script src="data/fictief-geldstromen.js?v=20261219m"></script>
+<script src="data/publieke-geldstromen.js?v=20261219m"></script>
+<script src="data/fictief-bijdragen.js?v=20261219m"></script>
+<script src="js/iconen.js?v=20261219m"></script>
+<script src="js/componenten.js?v=20261219m"></script>
+<script src="js/experimenten/collectief.js?v=20261219m"></script>
+<script src="js/experimenten/geldstromen.js?v=20261219m"></script>
+<script src="js/lab/collectieve-intelligentie.js?v=20261219m"></script>
+<script src="js/opvolging/statuten.js?v=20261219m"></script>
+<script src="js/app.js?v=20261219m"></script>
 </body>
 </html>

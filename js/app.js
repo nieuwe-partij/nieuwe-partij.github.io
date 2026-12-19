@@ -107,6 +107,7 @@ $('principesRooster').addEventListener('click', e => { const b = e.target.closes
 document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
 tekenPrincipes();
 $('praktijkTabel').innerHTML = PRINCIPES.map(p => `<tr><th scope="row">${PrincipleChip(p.id)}</th><td>${esc(p.praktijk)}</td></tr>`).join('');
+$('verdedigLijst').innerHTML = VERDEDIGEN.map(v => `<li>${icoon('vink')}<a href="${esc(v.waar)}">${esc(v.tekst)}</a></li>`).join('');
 $('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
 $('spanningen').innerHTML = SPANNINGEN.map(([a, b, t]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}</p></div>`).join('');
 
@@ -143,7 +144,7 @@ tGem.addEventListener('input', () => {
   $('tGemInfo').textContent = k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.';
 });
 
-/* Demonstratie: valideert, maar verstuurt en bewaart niets zolang er geen backend is. */
+/* Demonstratie: valideert, en verstuurt en bewaart niets zolang er geen backend is. */
 $('fTeken').addEventListener('submit', e => {
   e.preventDefault();
   const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim() };
@@ -198,7 +199,7 @@ function tekenOpvolging() {
   $('oCijfers').innerHTML = [
     [fmt(n), 'geverifieerde handtekeningen'],
     [`${gehaald()} / ${ks.length}`, 'kieskringen boven de drempel'],
-    [fmt(nodig), `handtekeningen nodig (${verkiezing === 'kamer' ? 'Kamer' : 'Vlaams Parlement'})`],
+    [fmt(nodig), `handtekeningen nodig (${VERKIEZING_NAAM[verkiezing]})`],
     [`${alleItems.filter(v => v.status === 'gedaan').length} / ${alleItems.length}`, 'vereisten afgerond']
   ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $('oActueel').textContent = `Inhoud laatst nagekeken op ${datum(PARTIJ.laatsteActualisatie)}. Wettelijke regels zoals ze golden voor ${REGELS_GELDIG_VOOR}.`;
@@ -216,6 +217,8 @@ function tekenOpvolging() {
   $('oTelNoot').textContent = GEVERIFIEERD.bijgewerkt
     ? `Geverifieerde steun volgens ${GEVERIFIEERD.bron}, bijgewerkt op ${datum(GEVERIFIEERD.bijgewerkt)}.`
     : 'We tonen alleen geverifieerde handtekeningen: geteld in Martine of door de gemeente gecontroleerd. Er zijn er nog geen.';
+  $('oSenaat').hidden = verkiezing !== 'senaat';
+  $('oSenaat').textContent = SENAAT_NOOT;
   $('oDrempelBron').innerHTML = EvidenceReference(DREMPEL_BRON[verkiezing]);
 }
 const kiesKK = k => { gekozenKK = gekozenKK === k ? null : k; tekenOpvolging(); };
@@ -231,9 +234,12 @@ $('oRegelsNoot').textContent = `De vereisten zoals ze golden voor ${REGELS_GELDI
 $('oSoorten').innerHTML = Object.keys(SOORTEN).map(k => `<p>${SoortLabel(k)} ${esc(SOORTEN[k].uitleg)}</p>`).join('');
 $('oVereisten').innerHTML = VEREISTEN.map(g => `<section class="${g.statuten ? 'eigen' : ''}"><div class="kop-ic">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3></div><ul>${g.items.map(VereisteItem).join('')}</ul>${g.statuten ? `<a class="visielink" href="#statuten">Lees het gedachtegoed achter onze statuten ${icoon('pijl')}</a>` : ''}</section>`).join('');
 $('oFasen').innerHTML = OBSERVATORIUM.map((f, i) => `<li class="${f.nu ? 'nu' : ''}"><span class="pnr">${i + 1}</span><div><b>${esc(f.titel)}</b>${f.nu ? ' <span class="rol">Vandaag</span>' : ''}<span>${esc(f.wat)}</span>${f.link ? `<a href="${esc(f.link)}">Meer ${icoon('pijl')}</a>` : ''}</div></li>`).join('');
-$('oDeadlines').innerHTML = DEADLINES.map(d => `<li><b>${esc(d.wat)}</b>${esc(d.wanneer)}${d.bron ? '<br>' + EvidenceReference(d.bron) : ''}</li>`).join('');
-const STAND_ICOON = { gedaan: 'vink', bezig: 'klok', open: 'spiraal' };
-$('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND[s])}<span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('');
+$('oDeadlines').innerHTML = DEADLINES.map(d => `<li class="${d.onzeker ? 'onzeker' : ''}"><b>${esc(d.wat)}</b>${esc(d.wanneer)}${d.uitleg ? `<p class="klein">${esc(d.uitleg)}</p>` : ''}${d.bron ? '<br>' + EvidenceReference(d.bron) : ''}</li>`).join('');
+/* Vinkje = gedaan, spiraal = loopt, klokje = wacht nog. */
+const STAND_ICOON = { gedaan: 'vink', bezig: 'spiraal', open: 'klok' };
+const STAND_LEGENDE = { gedaan: 'Gedaan', bezig: 'Loopt', open: 'Wacht nog' };
+$('oStandLegende').innerHTML = Object.keys(STAND_ICOON).map(s => `<span class="t-${s}">${icoon(STAND_ICOON[s])}${STAND_LEGENDE[s]}</span>`).join('');
+$('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND_LEGENDE[s])}<span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('');
 $('oBronnen').innerHTML = Object.keys(BRONNEN).map(EvidenceReference).join('');
 
 /* ---------- 6. Laboratorium ---------- */

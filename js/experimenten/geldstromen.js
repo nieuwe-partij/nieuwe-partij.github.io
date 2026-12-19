@@ -1,9 +1,19 @@
 /*
- * Laboratorium: demonstratie publieke geldstromen (fictieve gegevens).
+ * Laboratorium: publieke geldstromen. Echte kerncijfers met bron (data/publieke-geldstromen.js)
+ * en een demonstratie van de keten met fictieve gegevens (data/fictief-geldstromen.js).
  * Los van de partijfunctionaliteit; leest enkel config, data en componenten.
  */
 {
 const $ = id => document.getElementById(id);
+
+/* Echte cijfers: elk getal met zijn bron. */
+const bronLink = id => { const b = GELD_BRONNEN[id]; return `<a class="klein" href="${esc(b.url)}" rel="noopener">${esc(b.uitgever)}</a>`; };
+$('gCijfers').innerHTML = GELD_KERNCIJFERS.map(c => `<div><b>${esc(c.waarde)}</b><span>${esc(c.label)}</span><p class="klein">${esc(c.detail)} Bron: ${bronLink(c.bron)}</p></div>`).join('');
+$('gFunctiesUitleg').innerHTML = `Alle Belgische overheden samen gaven in ${GELD_FUNCTIES.jaar} ${esc(fmt(GELD_FUNCTIES.totaal))}% van het bbp uit. De grootste posten, in % van het bbp. Bron: ${bronLink(GELD_FUNCTIES.bron)}.`;
+$('gFuncties').innerHTML = GELD_FUNCTIES.posten.map(([n, p]) => `<li><span>${esc(n)}</span><span class="balk"><i style="width:${(p / GELD_FUNCTIES.posten[0][1]) * 100}%"></i></span><b>${esc(fmt(p))}%</b></li>`).join('');
+const kaarten = soort => Object.values(GELD_BRONNEN).filter(b => b.soort === soort).map(b => SourceCard({ ...b, rol: b.uitgever })).join('');
+$('gBronnenData').innerHTML = kaarten('data');
+$('gBronnenAnalyse').innerHTML = kaarten('analyse');
 
 let gekozenDoel = GELDSTROMEN.doelen[0].id;
 const ontbreekt = (titel, uitleg) => `<li class="schakel ontbreekt"><h3>${esc(titel)}</h3><span class="waarde">Gegevens ontbreken</span><p>${esc(uitleg)}</p></li>`;

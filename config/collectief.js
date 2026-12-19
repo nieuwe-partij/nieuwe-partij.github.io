@@ -20,7 +20,7 @@ const COLLECTIEF = {
       richting: 'Vragen gaat voor invullen: wie het betreft, krijgt het woord.', principe: 'waarheid' },
     { vandaag: 'De bewijslast ligt bij wie het minst toegang heeft tot de informatie.',
       richting: 'Veiligheid dragen we samen; informatie is toegankelijk voor wie ze nodig heeft.', principe: 'rechtvaardigheid' },
-    { vandaag: 'Regels zijn formeel correct, maar werken scheef uit in een concrete situatie.',
+    { vandaag: 'Regels zijn formeel correct en werken toch scheef uit in een concrete situatie.',
       richting: 'Rechtvaardigheid als afstemming tussen mensen, niet alleen als procedure.', principe: 'evenwicht' },
     { vandaag: 'Vermoedens lenen de zekerheid van feiten, en feiten verliezen geloofwaardigheid door vermoedens.',
       richting: 'Waarheid die verbindt: elke uitspraak zegt wat voor soort waarheid ze is.', principe: 'integriteit' },

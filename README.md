@@ -2,7 +2,7 @@
 
 Website van een Belgische politieke partij **in oprichting**. "Een levende democratie" is een werktitel.
 
-> I am I, and I want you to be you.
+> Ik mag zijn wie ik ben, en ik gun jou hetzelfde.
 
 De site heeft vier pijlers:
 

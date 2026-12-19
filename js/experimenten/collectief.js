@@ -55,14 +55,14 @@ function tekenCollectief() {
       ${g.minderheid ? '<p class="minder">Minderheidsstandpunt: blijft zichtbaar, ook als weinig mensen het delen.</p>' : ''}
       ${isNieuw ? '<p class="minder">Past bij geen bestaande groep. Een mens bekijkt of dit een nieuwe groep wordt.</p>' : ''}
       <ul>${eigenItems.map(t => `<li class="eigen"><b>Jouw idee:</b> ${esc(t)}</li>`).join('')}${g.bijdragen.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${toets.length ? `<div class="toets">
+      ${toets.length ? `<details class="toets"><summary>Toetsing aan de principes <span class="klein">${toets.length - spanningen.length} steunt, ${spanningen.length} spanning</span></summary>
         <p class="stap-kop"><b>1. Relateren</b> <span class="klein">Welke principes zijn relevant?</span></p>
         <div class="chips">${toets.map(([id]) => PrincipleChip(id)).join('')}</div>
         <p class="stap-kop"><b>2. Toetsen</b> <span class="klein">Respecteert de groep die principes?</span></p>
         <ul class="oordelen">${toets.map(([id, oordeel, uitleg]) => `<li class="o-${esc(oordeel)}"><span class="oordeel">${oordeel === 'steunt' ? 'Steunt' : 'Spanning'}</span><span><b>${esc(principe(id)?.naam)}:</b> ${esc(uitleg)}</span></li>`).join('')}</ul>
         ${spanningen.length && g.mediatie ? `<p class="stap-kop"><b>3. Medieren</b> <span class="klein">Wat doen we met de spanning?</span></p><p class="mediatie">${esc(g.mediatie)}</p>` : ''}
         ${eigenItems.length ? '<p class="klein">De toetsing geldt voor de groep, niet automatisch voor jouw idee.</p>' : ''}
-      </div>` : ''}
+      </details>` : ''}
     </article>`;
   };
   $('cClusters').innerHTML = groepen.map(g => kaart(g, g.eigen, false)).join('') +
@@ -78,7 +78,7 @@ $('cForm').addEventListener('submit', e => {
   (eigenIdeeen[cPunt] ||= []).push({ tekst, cluster });
   const groep = BIJDRAGEN[cPunt].clusters.find(c => c.id === cluster);
   $('cMelding').hidden = false;
-  $('cMelding').textContent = groep ? `Je idee is bij de groep "${groep.titel}" geplaatst.` : 'Je idee past nog bij geen groep; het staat apart tot een mens het bekijkt.';
+  $('cMelding').textContent = groep ? `Je voorbeeld landt bij de groep "${groep.titel}" geplaatst.` : 'Je voorbeeld past nog bij geen groep; het staat apart tot een mens het bekijkt.';
   $('cIdee').value = '';
   tekenCollectief();
 });

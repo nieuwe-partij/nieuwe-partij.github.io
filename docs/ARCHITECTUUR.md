@@ -17,6 +17,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | Data | `data/gemeenten-kieskringen.js` | 565 gemeenten met kieskring en kaartvormen (gegenereerd) |
 | | `data/fictief-bijdragen.js` | Fictieve bijdragen voor het experiment collectieve intelligentie |
 | | `data/fictief-geldstromen.js` | Fictieve gegevens voor de demonstratie geldstromen |
+| | `data/publieke-geldstromen.js` | Echte, openbare kerncijfers over publieke geldstromen, elk met bron en raadplegingsdatum |
 | Presentatie | `css/site.css` | Eén visuele basis; het laboratorium krijgt een eigen kleur |
 | Gedrag | `js/iconen.js` | Eén lijnstijl voor alle iconen |
 | | `js/componenten.js` | `PrincipleCard`, `ProgrammeCard`, `ResearchCard`, `ProgressIndicator`, `EvidenceReference`, `StatusIndicator` |

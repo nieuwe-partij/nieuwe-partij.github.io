@@ -16,7 +16,7 @@ const BIJDRAGEN = {
   'slagkrachtige-overheid': {
     vraag: 'Waar verlies jij tijd aan de overheid, en wat zou het eenvoudiger maken?',
     clusters: [
-      { id: 'eenmalig', titel: 'Gegevens maar één keer opgeven',
+      { id: 'eenmalig', titel: 'Gegevens één keer opgeven',
         toets: [['samenwerking', 'steunt', 'Diensten werken samen in plaats van de burger te laten pendelen.'],
                 ['zorg', 'steunt', 'Minder administratieve last, vooral voor wie het al moeilijk heeft.'],
                 ['vrijheid', 'spanning', 'Automatisch delen kan gebeuren zonder dat je het weet of wil.']],
@@ -29,7 +29,7 @@ const BIJDRAGEN = {
                 ['evenwicht', 'spanning', 'Loketten openhouden vraagt mensen en middelen die ook elders nodig zijn.']],
         mediatie: 'Digitaal als standaard voor wie dat wil, met een gegarandeerde menselijke route en een maximale wachttijd.',
         trefwoorden: ['loket', 'telefoon', 'mens', 'persoon', 'digitaal', 'computer', 'ouderen', 'hulp'],
-        bijdragen: ['Mijn moeder kan niet met itsme werken; aan het loket moet ze weken wachten.', 'Bij een probleem wil ik iemand kunnen bellen die het dossier kent.', 'Digitaal is fijn, maar het mag geen verplichting zijn.'] },
+        bijdragen: ['Mijn moeder kan niet met itsme werken; aan het loket moet ze weken wachten.', 'Bij een probleem wil ik iemand kunnen bellen die het dossier kent.', 'Digitaal is fijn, zolang het geen verplichting wordt.'] },
       { id: 'termijnen', titel: 'Duidelijke termijnen',
         toets: [['transparantie', 'steunt', 'Je ziet waar je aanvraag zit.'],
                 ['verantwoordelijkheid', 'steunt', 'Een termijn maakt iemand aanspreekbaar.']],
@@ -41,7 +41,7 @@ const BIJDRAGEN = {
                 ['rechtvaardigheid', 'spanning', 'Sommige regels beschermen net wie kwetsbaar is.']],
         mediatie: 'Een regel verdwijnt pas na een toets op wie ze beschermt, en die toets is openbaar.',
         trefwoorden: ['regels', 'schrappen', 'afschaffen', 'minder'],
-        bijdragen: ['Automatiseren is goed, maar waarom bestaan sommige procedures überhaupt nog?'] }
+        bijdragen: ['Automatiseren is goed. Waarom bestaan sommige procedures überhaupt nog?'] }
     ]
   },
   'publiek-geld': {
@@ -95,7 +95,7 @@ const BIJDRAGEN = {
                 ['transparantie', 'spanning', 'Te veel afscherming kan verbergen wat publiek hoort te zijn.']],
         mediatie: 'Openheid over beslissingen, bescherming van individuen; en de afweging per soort gegeven is zelf openbaar.',
         trefwoorden: ['privacy', 'persoonlijk', 'gegevens', 'bescherm'],
-        bijdragen: ['Openheid over beleid, maar niet over individuele ambtenaren of burgers.'] }
+        bijdragen: ['Openheid over beleid, niet over individuele ambtenaren of burgers.'] }
     ]
   }
 };

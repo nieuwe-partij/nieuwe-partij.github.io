@@ -12,7 +12,7 @@ const PROGRAMMA = [
     waarborgen: 'Een signaal van een systeem is geen beschuldiging. Menselijke controle, het recht op wederwoord en een onafhankelijke beoordeling blijven nodig.',
     principes: ['integriteit', 'waarheid', 'rechtvaardigheid'], onderzoek: 'eerlijke-besluitvorming', voorstellen: [] },
   { id: 'open-bestuur', titel: 'Open bestuur', kop: 'Meer transparantie.',
-    uitdaging: 'Beleidskeuzes, belangenconflicten, uitgaven en resultaten zijn vaak wel ergens openbaar, maar verspreid en moeilijk te begrijpen.',
+    uitdaging: 'Beleidskeuzes, belangenconflicten, uitgaven en resultaten zijn vaak wel ergens openbaar. Ze staan alleen verspreid en zijn moeilijk te begrijpen.',
     intentie: 'Burgers inzicht geven in beleidskeuzes, relevante belangenconflicten, publieke uitgaven en wat beleid werkelijk opleverde.',
     technologie: 'AI kan complexe documenten begrijpelijk samenvatten, informatie uit verschillende bronnen verbinden en zichtbaar maken welke informatie ontbreekt.',
     waarborgen: 'Transparantie respecteert privacy en wettelijke grenzen. Samenvattingen verwijzen altijd naar de oorspronkelijke bron.',
@@ -41,6 +41,20 @@ const PROGRAMMA = [
     technologie: 'AI kan deze informatie verzamelen, structureren en vergelijken.',
     waarborgen: 'We maken onderscheid tussen feiten, interpretaties, verwachtingen en onzekerheden. Dezelfde transparantie geldt voor onszelf.',
     principes: ['waarheid', 'verantwoordelijkheid', 'wijsheid', 'eenheid'], onderzoek: 'democratische-observatie', voorstellen: [] }
+];
+
+/*
+ * Deel 1 van het programma: wat we vandaag al verdedigen. Elk item is een engagement dat
+ * nu al geldt en te controleren is; `waar` verwijst naar de plek op de site waar je het nagaat.
+ */
+const VERDEDIGEN = [
+  { tekst: 'Dertien principes als ethisch kompas, vastgelegd in onze statuten.', waar: '#principes' },
+  { tekst: 'Geld geeft geen macht: lidgeld en giften kopen nooit extra stemrecht of invloed.', waar: '#dimensie-economisch' },
+  { tekst: 'Geen orgaan controleert zichzelf: drie rollen houden elkaar in evenwicht.', waar: '#dimensie-rollen' },
+  { tekst: 'AI is een instrument. Mensen beslissen, niet het systeem.', waar: '#programmapunten' },
+  { tekst: 'Transparantie begint bij onszelf: onze oprichting is publiek te volgen.', waar: '#stand' },
+  { tekst: 'Elke bewering heeft een bron; wat ontbreekt, tonen we als ontbrekend.', waar: '#bronnen' },
+  { tekst: 'Minderheidsstemmen blijven zichtbaar, ook als ze het niet halen.', waar: '#experiment-collectief' }
 ];
 
 /* Spanningen die we erkennen. Geen tegenstellingen waarbij één kant moet winnen. */

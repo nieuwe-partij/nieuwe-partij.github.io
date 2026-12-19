@@ -6,19 +6,26 @@ const REGELS_GELDIG_VOOR = 'de verkiezingen van 2024';
 
 /* Kieskringen met het aantal vereiste kiezershandtekeningen. null = niet van toepassing. */
 const KK = {
-  ANT: { n: 'Antwerpen', kamer: 500, vlaams: 500 },
-  OVL: { n: 'Oost-Vlaanderen', kamer: 500, vlaams: 500 },
-  WVL: { n: 'West-Vlaanderen', kamer: 500, vlaams: 500 },
-  VBR: { n: 'Vlaams-Brabant', kamer: 500, vlaams: 500 },
-  LIM: { n: 'Limburg', kamer: 400, vlaams: 400 },
-  BRU: { n: 'Brussel-Hoofdstad', kamer: 500, vlaams: null },
-  HEN: { n: 'Henegouwen', kamer: 500, vlaams: null },
-  LUI: { n: 'Luik', kamer: 500, vlaams: null },
-  NAM: { n: 'Namen', kamer: 400, vlaams: null },
-  WBR: { n: 'Waals-Brabant', kamer: 200, vlaams: null },
-  LUX: { n: 'Luxemburg', kamer: 200, vlaams: null }
+  ANT: { n: 'Antwerpen', kamer: 500, vlaams: 500, senaat: null },
+  OVL: { n: 'Oost-Vlaanderen', kamer: 500, vlaams: 500, senaat: null },
+  WVL: { n: 'West-Vlaanderen', kamer: 500, vlaams: 500, senaat: null },
+  VBR: { n: 'Vlaams-Brabant', kamer: 500, vlaams: 500, senaat: null },
+  LIM: { n: 'Limburg', kamer: 400, vlaams: 400, senaat: null },
+  BRU: { n: 'Brussel-Hoofdstad', kamer: 500, vlaams: null, senaat: null },
+  HEN: { n: 'Henegouwen', kamer: 500, vlaams: null, senaat: null },
+  LUI: { n: 'Luik', kamer: 500, vlaams: null, senaat: null },
+  NAM: { n: 'Namen', kamer: 400, vlaams: null, senaat: null },
+  WBR: { n: 'Waals-Brabant', kamer: 200, vlaams: null, senaat: null },
+  LUX: { n: 'Luxemburg', kamer: 200, vlaams: null, senaat: null }
 };
-const DREMPEL_BRON = { kamer: 'fod-kamer', vlaams: 'fod-vlaams' };
+const DREMPEL_BRON = { kamer: 'fod-kamer', vlaams: 'fod-vlaams', senaat: 'senaat-afschaffing' };
+const VERKIEZING_NAAM = { kamer: 'Kamer', vlaams: 'Vlaams Parlement', senaat: 'Senaat' };
+
+/*
+ * De Senaat wordt sinds 2014 niet meer rechtstreeks verkozen: er zijn geen lijsten en geen
+ * handtekeningen. De zetels volgen uit de uitslag van de deelstaatparlementen en de Kamer.
+ */
+const SENAAT_NOOT = 'De Senaat wordt sinds 2014 niet meer rechtstreeks verkozen. Er zijn geen lijsten en geen handtekeningen nodig: deelstaatparlementen duiden senatoren aan, en de overige zetels volgen uit de uitslag van de Kamer. Bovendien zette de Senaat in april 2026 de eerste stap naar zijn eigen afschaffing. We doen hier dus geen verloren moeite: wie de Kamer en het Vlaams Parlement haalt, krijgt vanzelf een plaats in de Senaat zolang die bestaat.';
 
 /*
  * Geverifieerde steun: alleen handtekeningen die werkelijk geldig zijn
@@ -64,13 +71,15 @@ const VEREISTEN = [
   { id: 'eigen', titel: 'Wat we onszelf opleggen', icoon: 'kompas', statuten: true, items: [
     { id: 'statuten', soort: 'eigen', tekst: 'Statuten volgens het soevereiniteitskompas', detail: 'We vertrekken van een bestaand en uitgewerkt statutenmodel, en passen het aan voor een partij.', status: 'bezig' },
     { id: 'rollen', soort: 'eigen', tekst: 'Drie rollen, één evenwicht', detail: 'Een Algemene Vergadering, een onafhankelijk Steering Committee en een Raad van Bestuur. Geen orgaan controleert of legitimeert zichzelf.', status: 'open' },
-    { id: 'geld', soort: 'eigen', tekst: 'Geld geeft geen macht', detail: 'Lidgeld en giften maken de werking mogelijk, maar geven nooit extra stemrecht of invloed. Lid worden kan ongeacht je financiële draagkracht.', status: 'open' },
+    { id: 'geld', soort: 'eigen', tekst: 'Geld geeft geen macht', detail: 'Lidgeld en giften maken de werking mogelijk en geven nooit extra stemrecht of invloed. Lid worden kan ongeacht je financiële draagkracht.', status: 'open' },
     { id: 'zelfcorrectie', soort: 'eigen', tekst: 'Zelfcorrectie en noodrem', detail: 'Bij structurele afwijking van onze principes volgt een herijking door de leden; faalt die, dan een vooraf vastgelegde onafhankelijke gerechtelijke toets.', status: 'open' },
     { id: 'openbaar', soort: 'eigen', tekst: 'Openbare opvolging', detail: 'Wat we beloven en hoe ver we staan, is publiek te volgen op deze pagina.', status: 'bezig' }]}
 ];
 
-/* Deadlines. `datum` alleen als ze vastligt; anders een omschrijving. */
+/* Deadlines. `datum` alleen als ze vastligt; anders een omschrijving. `onzeker`: een scenario, geen vastgelegde datum. */
 const DEADLINES = [
+  { wat: 'Vervroegde verkiezingen?', wanneer: '2027?', onzeker: true,
+    uitleg: 'Niets wijst er officieel op, en toch sluiten we het niet uit. Een nieuwe partij op twee jaar tijd op het stembiljet krijgen leek lang onhaalbaar. Met AI willen we aantonen dat het vandaag plots wel realistisch is. We zetten ons klaar in de startblokken.' },
   { wat: 'Verkiezingen voor Kamer, Vlaams en Europees Parlement', wanneer: '2029, datum nog niet officieel bekend', vast: false },
   { wat: 'Lijsten indienen', wanneer: 'Uiterlijk de 56e dag voor de verkiezingen, om 12 uur (in 2024: zaterdag 13 april)', bron: 'fod-kamer', vast: false },
   { wat: 'Verkiezingsuitgaven aangeven', wanneer: 'Binnen 45 dagen na de verkiezingen; giften vanaf 125 euro registreren', bron: 'fod-kamer', vast: false }

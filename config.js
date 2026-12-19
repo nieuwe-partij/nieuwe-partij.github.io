@@ -21,7 +21,7 @@ const PARTIJ = {
   labKleur: '#1d4f86',              // diepblauw: eigen karakter van het Open Laboratorium
   contact: 'yves@impute.be',        // e-mailadres; null = nog niet beschikbaar
   status: 'in oprichting',          // werkelijke juridische status
-  motto: 'I am I, and I want you to be you.',
+  motto: 'Ik mag zijn wie ik ben, en ik gun jou hetzelfde.',
   laatsteActualisatie: '2026-12-19' // datum waarop deze site inhoudelijk werd nagekeken
 };
 
@@ -46,13 +46,13 @@ const TRANSPARANTIE = [
     ['Een partij oprichten die opkomt bij de federale, Vlaamse en Europese verkiezingen van 2029.', 'open'],
     ['Een programma rond eerlijke besluitvorming, open bestuur en een lerende democratie.', 'bezig'],
     ['Een Open Laboratorium waar de concrete invulling van ons programma samen met burgers groeit.', 'bezig'],
-    ['De huidige publieke geldstromen analyseren: wat zouden we overnemen?', 'open']]},
+    ['De huidige publieke geldstromen analyseren: wat zouden we overnemen?', 'bezig']]},
   { id: 'gerealiseerd', titel: 'Wat er vandaag al is', items: [
     ['Een gedachtegoed en dertien principes.', 'gedaan'],
     ['Zes programmarichtingen, nog geen uitgewerkte beleidsvoorstellen.', 'gedaan'],
     ['Deze website, als open broncode.', 'gedaan'],
     ['Een werkend prototype voor collectieve intelligentie, met fictieve bijdragen.', 'gedaan'],
-    ['Een demonstratie over publieke geldstromen, met fictieve gegevens.', 'gedaan'],
+    ['Eerste kerncijfers over publieke geldstromen, telkens met bron, en een demonstratie van de keten met fictieve gegevens.', 'gedaan'],
     ['Een contactadres waarop je ons echt bereikt.', 'gedaan']]},
   { id: 'open-vragen', titel: 'Wat nog openstaat', items: [
     ['Definitieve naam, letterwoord en logo.', 'open'],

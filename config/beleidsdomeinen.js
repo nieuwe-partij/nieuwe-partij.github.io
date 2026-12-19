@@ -47,7 +47,7 @@ const KRUISPUNTEN = {
 };
 
 /*
- * Uitgewerkte beleidsexperimenten: één vraag die door de vijf systemen beweegt (config/systemen.js).
+ * Uitgewerkte beleidsexperimenten: de vijf systemen ondersteunen samen één vraag, elk vanuit hun eigen verantwoordelijkheid (config/systemen.js).
  * Hypothetisch: nog niet uitgevoerd.
  */
 const BELEIDSEXPERIMENTEN = {

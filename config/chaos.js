@@ -19,32 +19,38 @@ const CHAOS_MATURITEIT = {
 };
 
 /*
- * Waar elk systeem vandaag staat: hooguit twee bouwstenen per systeem, de rest blijft weg (less is more).
+ * Waar elk systeem vandaag staat: hooguit drie bouwstenen per systeem, de sterkste eerst.
  * Regels: claim alleen wat een concrete basis heeft. 'geteste-capability' alleen als we de tests zelf
  * lieten slagen. `url` = publiek beschikbaar. Interne merk- of klantnamen, paden en servers blijven weg.
  */
 const CHAOS_INVENTARIS_DATUM = '2026-12-20';
 const CHAOS_INVENTARIS = [
-  { systeem: 'fountain-of-love', naam: 'Dertien principes', maturiteit: 'gedachtegoed', url: '#principes',
-    wat: 'Het ethisch kompas achter onze statuten.' },
-  { systeem: 'fountain-of-love', naam: 'Operating model en statutenmodel', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model',
-    wat: 'Doel, werkingsprincipes en statuten in dertien artikels, juridisch getoetst.' },
-  { systeem: 'lantern-library', naam: 'Repositories die kennis delen', maturiteit: 'prototype', url: 'https://github.com/fountain-of-love',
-    wat: 'Enkele repositories delen al open kennis per domein, zoals wiskunde, edelstenen en waargenomen universele wetten.' },
+  { systeem: 'fountain-of-love', naam: 'Dertien principes en soevereiniteitskompas', maturiteit: 'gedachtegoed', url: '#principes',
+    wat: 'Het ethisch kompas achter onze statuten, met vijf dimensies van soevereiniteit.' },
+  { systeem: 'fountain-of-love', naam: 'Operating model, statutenmodel en governance-architectuur', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model',
+    wat: 'Doel en werkingsprincipes, juridisch getoetste statuten in dertien artikels, en een governance met mandaten, toetsing en een noodrem.' },
+  { systeem: 'lantern-library', naam: 'Domeinbibliotheken', maturiteit: 'prototype', url: 'https://github.com/fountain-of-love',
+    wat: 'Repositories die open kennis delen per domein, zoals wiskunde, edelstenen en waargenomen universele wetten.' },
+  { systeem: 'lantern-library', naam: 'Polyphony: semantische vertaling tussen kennisdomeinen', maturiteit: 'architectuur',
+    wat: 'Hoe begrippen uit verschillende domeinen elkaar kunnen verstaan, zonder dat één domein de betekenis oplegt.', beperking: 'Nog niet publiek.' },
   { systeem: 'lantern-library', naam: 'Methode voor herleidbare kennis', maturiteit: 'specificatie', url: 'https://github.com/concordia-field/knowledge-engineering-chaOS',
     wat: 'Bronnen, aannames en begrippen zo vastleggen dat elke bevinding te herleiden is.' },
   { systeem: 'trust-spine', naam: 'chaOS-seed', maturiteit: 'geteste-capability', url: 'https://github.com/fountain-of-love/chaOS-seed',
     wat: 'Registreert elke interactie als gebeurtenis en houdt de historiek bij.', beperking: 'Alle tests geslaagd; een lokaal hulpmiddel voor één gebruiker.' },
-  { systeem: 'trust-spine', naam: 'Gates, contracten en herkomst', maturiteit: 'prototype',
-    wat: 'Een stap gaat pas verder als bron, toestemming en goedkeuring kloppen.', beperking: 'Nog niet publiek.' },
-  { systeem: 'bee-hive', naam: 'Experiment collectieve intelligentie', maturiteit: 'prototype', url: '#experiment-collectief',
-    wat: 'Bijdragen groeperen, toetsen en terugkoppelen.', beperking: 'Fictieve bijdragen.' },
+  { systeem: 'trust-spine', naam: 'Governance-architectuur met contracten, gates, bewijsvoering en observability', maturiteit: 'prototype',
+    wat: 'Een stap gaat pas verder als bron, toestemming en goedkeuring kloppen; elke goedkeuring laat bewijs na, en de werking blijft waarneembaar.', beperking: 'Deels prototype, deels specificatie; nog niet publiek.' },
+  { systeem: 'bee-hive', naam: 'Signaalgestuurde zelforganisatie', maturiteit: 'prototype',
+    wat: 'Teams en agents stemmen af via signalen, een teambord en een capaciteitenmatrix, niet via een centraal systeem.', beperking: 'Nog niet publiek.' },
   { systeem: 'bee-hive', naam: 'Samenwerking in het operating model', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model/blob/main/FOUNDATION_draft.md',
     wat: 'Een netwerk van zelfstandige entiteiten, open werkgroepen op gelijke voet, elkaar aanspreken zonder hiërarchie, en samenwerkingen met vastgelegde rollen.' },
+  { systeem: 'bee-hive', naam: 'Collective Organisation Laboratory', maturiteit: 'concept', url: '#experiment-collectief',
+    wat: 'Een laboratorium voor nieuwe vormen van samenwerking. Het experiment collectieve intelligentie op deze site is een eerste, kleine stap.' },
+  { systeem: 'vioras', naam: 'chaOS-runtime', maturiteit: 'prototype',
+    wat: 'YAML-gedreven operationalisatie: werkstromen bouwen in de Workflow Builder, plannen, orchestreren en uitvoeren.', beperking: 'Nog niet publiek.' },
   { systeem: 'vioras', naam: 'Eigen werkstromen, met een volledig spoor', maturiteit: 'prototype', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7532097590159675392/',
     wat: 'Iedereen legt zijn eigen werkstromen vast. Alles wordt lokaal bijgehouden, zodat je kunt nagaan wat er gebeurde. Wie vertrouwen opbouwt, kan stappen automatiseren, met menselijk toezicht.', beperking: 'Getoond in een demo; nog niet beschikbaar.' },
   { systeem: 'vioras', naam: 'Beleidslab in ons labo', maturiteit: 'prototype', url: 'lab/#beleidslab',
-    wat: 'Stappen die pas verder gaan na menselijke goedkeuring.', beperking: 'Fictieve gegevens, gesimuleerde AI.' }
+    wat: 'Een kleine, publieke manifestatie: stappen die pas verder gaan na menselijke goedkeuring.', beperking: 'Fictieve gegevens, gesimuleerde AI.' }
 ];
 
 /* Links die het portaal gebruikt; bronnen per systeem staan in CHAOS_INVENTARIS. */
@@ -52,6 +58,8 @@ const CHAOS_LINKS = {
   blueprint: { titel: 'The Living Fibonacci Blueprint', url: 'https://github.com/fountain-of-love/fibonacci-blueprint' },
   avg: { titel: 'Algemene verordening gegevensbescherming (AVG/GDPR)', url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679' },
   aiAct: { titel: 'Europese AI-verordening (AI Act)', url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689' },
+  idepot: { titel: 'i-DEPOT (Benelux-Bureau voor de Intellectuele Eigendom)', url: 'https://www.boip.int/nl/ie-professionals/nieuws/ruim-25-jaar-i-depot-in-praktijk-zo-werkt-het' },
+  licentie: { titel: 'Fountain of Love-licentie', url: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io/blob/main/LICENSE.md' },
   dossier: { titel: 'Lopend burgeronderzoek naar informatieasymmetrie (concordia-field)', url: 'https://github.com/concordia-field/KBC-systemisch-falen' }
 };
 
@@ -75,10 +83,10 @@ const CHAOS = {
         keten: ['werk is makkelijk te kopiëren', 'voortdurend schakelen', 'veerkracht raakt op', 'eigenheid verdort'],
         tekst: 'AI maakt het eenvoudig om elkaars werk over te nemen. Mensen moeten zich telkens opnieuw aanpassen. Wie daar de veerkracht niet voor heeft, raakt opgebrand. Wie zijn creativiteit nergens meer kwijt kan, verliest een stuk van wie hij is.',
         gevolg: 'Mensen hebben een eigen ritme nodig, met tijd voor reflectie en herstel.', link: ['Artikel 9 van onze statuten: activiteiten, ritme en feedback', '#artikel-9'] },
-      { id: 'standaard', titel: 'De lat en de middelmaat', icoon: 'weegschaal',
-        keten: ['AI legt een standaard op', 'het minimum stijgt', 'middelmaat valt door de mand', 'wie achterblijft, valt uit'],
-        tekst: 'AI legt standaarden op: een minimum dat plots voor iedereen haalbaar wordt. Wat vroeger volstond, volstaat niet meer. Middelmatigheid valt door de mand, bij mensen, bij organisaties en ook in de politiek.',
-        gevolg: 'Dat kan bevrijdend zijn, als we leren en bijsturen belangrijker maken dan straffen.', link: ['Artikel 11 van onze statuten: een lerende cultuur', '#artikel-11'] }
+      { id: 'standaard', titel: 'De lat ligt hoger', icoon: 'weegschaal',
+        keten: ['AI verhoogt de standaard', 'het minimum stijgt', 'wat volstond, volstaat niet meer', 'wie geen plek vindt, valt uit'],
+        tekst: 'AI legt standaarden op: een minimum dat plots voor iedereen haalbaar wordt. Wat vroeger volstond, volstaat niet meer, bij mensen, bij organisaties en ook in de politiek.',
+        gevolg: 'Wanneer AI de standaard verhoogt, ontstaat ruimte om menselijke meerwaarde anders te waarderen: in creativiteit, vakmanschap, oordeelsvermogen, zorg en verbinding.', link: ['Artikel 11 van onze statuten: een lerende cultuur', '#artikel-11'] }
     ],
     slot: 'Daarom moeten we als samenleving voor elkaar zorgen en ons hierop voorbereiden. Niet door AI tegen te houden, wel door haar in te bedden in een geheel dat mensen beschermt en versterkt. Zo zien wij dat geheel.'
   },
@@ -98,7 +106,7 @@ const CHAOS = {
 
   /*
    * Vijf systemen, één canonieke definitie per systeem. `kern` is de primaire verantwoordelijkheid;
-   * `werkwoord` vat ze samen (de Library weet, de Spine registreert, ...). Systemen mogen elkaars
+   * `werkwoord` vat ze samen (de Library ontsluit, de Spine registreert, ...). Systemen mogen elkaars
    * capaciteiten gebruiken, en nemen elkaars primaire verantwoordelijkheid niet over.
    * `verantwoordelijk`: wat primair bij dit systeem hoort. `inventaris`: zie CHAOS_INVENTARIS.
    */
@@ -110,7 +118,7 @@ const CHAOS = {
       vraag: 'Hoe blijven we trouw aan onze intentie wanneer omstandigheden, mogelijkheden en belangen veranderen?',
       waarom: 'Elke organisatie begint met een goede bedoeling. Onder druk van tijd, geld of macht schuift die bedoeling ongemerkt op. Fountain of Love houdt de oorspronkelijke intentie zichtbaar en toetsbaar: menselijke waardigheid, autonomie en zorg voor het geheel.',
       identiteit: 'Het ethische en organisatorische veld waarin intentie en waarden verankerd worden. Fountain of Love geeft richting aan de werking, zonder zelf de operationele verantwoordelijkheden op te nemen. Ze vertrekt van een beeld op vier schalen: jij voelt je thuis als jezelf, ik word gezien zonder oordeel, wij voelen ons vrij in verbinding, en wij allen dragen samen veiligheid.',
-      spanning: ['Continuïteit van waarden', 'Veranderende maatschappelijke context', 'De waarden blijven staan; de concrete richting wordt telkens opnieuw bepaald in de context van vandaag.'],
+      spanning: ['Continuïteit van waarden', 'Veranderende maatschappelijke context', 'De waarden blijven staan; de politieke richting kiest wie het mandaat heeft, in de context van vandaag.'],
       verantwoordelijk: [
         ['Dertien principes', 'Het ethisch kompas.'],
         ['Statuten', 'De afspraken die we onszelf opleggen.'],
@@ -121,6 +129,7 @@ const CHAOS = {
       ],
       voorbeeld: { titel: 'Sneller, en nog steeds juist?', tekst: 'Een innovatie kan administratieve processen sterk versnellen, en dreigt tegelijk de autonomie van burgers te beperken: wie niet digitaal mee kan, valt uit de boot. Fountain of Love stelt de vraag die anders blijft liggen: dient dit middel nog de oorspronkelijke intentie? Ze legt de afweging bloot en geeft ze terug aan wie beslist.' },
       grenzen: [
+        'Ze bewaakt het ethische fundament, niet de politieke prioriteiten. Een nieuw bestuur kiest vanuit zijn democratisch mandaat zijn eigen richting.',
         'Richting geven is geen operationele autoriteit. Fountain of Love adviseert, toetst en maakt zichtbaar; ze beslist niet in de plaats van mensen.',
         'Haar eigen werking valt onder dezelfde toetsing: geen orgaan controleert zichzelf.',
         'Haar licentie verbiedt dat haar werk gebruikt wordt om macht te verwerven.'
@@ -133,11 +142,11 @@ const CHAOS = {
       },
       verwant: [['Onze dertien principes', '#principes'], ['Het soevereiniteitskompas in onze statuten', '#statuten'], ['Een mandaat als brug', '#st-mandaat']] },
 
-    { id: 'lantern-library', naam: 'The Lantern Library', rol: 'Kennis', kern: 'Neutraliteit en continuïteit van kennis', werkwoord: 'weet', concept: 'Kennis en betekenis', icoon: 'lantaarn', kleur: '#c9952b',
+    { id: 'lantern-library', naam: 'The Lantern Library', rol: 'Kennis', kern: 'Neutraliteit en continuïteit van kennis', werkwoord: 'ontsluit', concept: 'Kennis en betekenis', icoon: 'lantaarn', kleur: '#c9952b',
       vannaar: ['informatie verstrekken', 'zelfstandig inzicht', 'Kennis, definities, protocollen en hun versies worden toegankelijk en toetsbaar, en wat we leerden blijft bewaard, zodat ieder zelf kan nadenken.'],
       zin: 'Waar niemand de waarheid bezit of manipuleert.',
       vraag: 'Wat als iedereen toegang heeft tot dezelfde kennis, en niemand ze voor zich alleen kan houden?',
-      waarom: 'Kennis is macht. Wie de regels kent, heeft een voorsprong. Vandaag zit kennis verspreid: in wetteksten die weinigen lezen, achter betaalmuren, of in hoofden die vertrekken. The Lantern Library wil kennis bijlichten en delen, zodat gelijke kennis gelijke macht wordt.',
+      waarom: 'Kennis is macht. Wie de regels kent, heeft een voorsprong. Vandaag zit kennis verspreid: in wetteksten die weinigen lezen, achter betaalmuren, of in hoofden die vertrekken. The Lantern Library maakt kennis toegankelijk, verbindt perspectieven en helpt nieuwe kennis ontwikkelen. Door informatieasymmetrie te verkleinen, vergroten we het vermogen van mensen om zelfstandig te begrijpen, te handelen en beslissingen te betwisten.',
       identiteit: 'De levende bibliotheek van het ecosysteem: de kennis, betekenis, relaties, context en protocollen waarop de andere systemen steunen. Ze maakt die kennis toegankelijk, toetsbaar, herbruikbaar en evolueerbaar. Ze voert zelf niets uit: een protocol beschrijft hoe iets kan of hoort te werken; Vioras gebruikt het om de werking te operationaliseren. Neutraliteit is een ontwerpintentie, geen garantie; daarom heeft de bibliotheek controlemechanismen nodig.',
       soorten: [
         ['Definitie', 'Wat een begrip betekent, en in welke context.'],
@@ -152,6 +161,7 @@ const CHAOS = {
         ['Concepten en definities', 'Een gedeelde taal.'],
         ['Bronnen en kennis', 'Wetgeving, onderzoek en domeinmodellen.'],
         ['Protocollen en werkstroomdefinities', 'Hoe iets hoort te werken, en welke versie wanneer gold.'],
+        ['Toegangsregels en protocollen', 'Welke regels bepalen wie wat mag zien of doen.'],
         ['Rollenmodellen en operationele context', 'De definitie van wie wat doet, niet de registratie van wat iemand deed.'],
         ['Architecturale specificaties', 'Hoe de systemen gebouwd worden.'],
         ['Lessen en inzichten', 'Feedback als inhoudelijke bijdrage, zodat wijsheid niet verdwijnt.']
@@ -170,15 +180,18 @@ const CHAOS = {
       },
       verwant: [['De zeven registers van collectieve intelligentie', '#collectieve-intelligentie'], ['Bronnen bij onze cijfers over publiek geld', '#experiment-geldstromen']] },
 
-    { id: 'trust-spine', naam: 'The Trust Spine', rol: 'Historiek', kern: 'Transparantie, integriteit en continuïteit van historiek', werkwoord: 'registreert', concept: 'Vertrouwen en historiek', icoon: 'oog', kleur: '#2D85C3',
+    { id: 'trust-spine', naam: 'The Trust Spine', rol: 'Vertrouwen', kern: 'Transparantie van besluitvorming en continuïteit van historiek', werkwoord: 'registreert', concept: 'Vertrouwen en historiek', icoon: 'oog', kleur: '#2D85C3',
       vannaar: ['verantwoording op aanvraag', 'standaard inzicht', 'Wie er recht op heeft, ziet zijn gegevens, de gebeurtenissen en de beslissingen, met ruimte voor correctie, bezwaar en onafhankelijke toetsing. Een aparte inzageaanvraag is niet langer de gewone weg.'],
       zin: 'Zodat vertrouwen steunt op inzicht, niet op belofte.',
       vraag: 'Wat als je kan nagaan wat er werkelijk gebeurde, zonder het te moeten vragen aan wie het deed?',
       waarom: 'Vertrouwen in instellingen kalft af, terecht of niet. Wie de registers beheert, kan ze ook aanpassen, en de burger moet bewijzen wat er misliep. The Trust Spine maakt controleerbaar wat er gebeurde, voor wie er recht op heeft.',
-      identiteit: 'De vertrouwensarchitectuur en historische ruggengraat van het ecosysteem. Hier worden relevante gebeurtenissen, handelingen, beslissingen en wijzigingen geregistreerd en controleerbaar gemaakt, met hun herkomst en bewijs. Git, blockchain en verwante bewijsstructuren zijn mogelijke technische vormen, waar hun eigenschappen passen; ze zijn niet de definitie.',
+      identiteit: 'De vertrouwensarchitectuur van het ecosysteem: ze maakt besluitvorming transparant en controleerbaar. Historiek is daarvoor haar vermogen: hier worden relevante gebeurtenissen, handelingen, beslissingen en wijzigingen geregistreerd en controleerbaar gemaakt, met hun herkomst en bewijs. Git, blockchain en verwante bewijsstructuren zijn mogelijke technische vormen, waar hun eigenschappen passen; ze zijn niet de definitie.',
       spanning: ['Transparantie', 'Privacy en menselijke waardigheid', 'Openheid over hoe macht werkt, bescherming van wie er geen heeft. Transparant betekent niet dat alles voor iedereen zichtbaar is.'],
-      bescherming: 'Het concept van de Trust Spine is vastgelegd met een i-DEPOT, een gedateerd bewijs bij het Benelux-Bureau voor de Intellectuele Eigendom. Zo blijft het een gemeenschappelijk goed, ook tegenover instellingen die al met blockchain werken, zoals KBC.',
-      beschermingUitleg: 'https://www.chatgpt.com/?q=licht-dit-even-toe-https://github.com/concordia-field/KBC-systemisch-falen',
+      bescherming: [
+        ['Het concept van de Trust Spine is vastgelegd met een '], ['i-DEPOT', 'idepot'],
+        [' bij het Benelux-Bureau voor de Intellectuele Eigendom. Dat bewijst dat het concept op een bepaalde datum bestond; een eigendomsrecht creëert het niet. Het gemeenschappelijke karakter waarborgen we met '], ['onze licentie', 'licentie'],
+        [', ook tegenover instellingen die al met blockchain werken, zoals KBC. '], ['Waarom dat nodig is', 'dossier'], ['.']
+      ],
       onderscheid: [
         ['Traceerbaar', 'We kunnen nagaan hoe het gebeurde.'],
         ['Rechtmatig', 'Het gebeurde volgens de wet.'],
@@ -189,7 +202,7 @@ const CHAOS = {
         ['Herkomst en bewijs', 'Waar het vandaan komt, en wat het ondersteunt.'],
         ['Beslissingssporen en goedkeuringen', 'Wie besliste of goedkeurde, met welke bevoegdheid.'],
         ['Vastgelegde afspraken en wijzigingen', 'Wat afgesproken werd, en wat later veranderde.'],
-        ['Toegangsrechten', 'Wie wat mag zien, en wie keek.'],
+        ['Toegekende rechten', 'Welke rechten werden toegekend, gewijzigd en uitgeoefend, en wie keek.'],
         ['Onafhankelijke verificatie', 'Nagaan zonder toestemming van wie gecontroleerd wordt.']
       ],
       voorbeeld: { titel: 'Je verhuist, één keer', tekst: 'Iemand verhuist. Die gebeurtenis wordt één keer geregistreerd. De gemeente, de school en het ziekenfonds die het mogen weten, zien het; anderen niet. De burger hoeft zijn adres niet tien keer door te geven, en ziet standaard welke instantie zijn gegevens raadpleegde.' },
@@ -211,14 +224,14 @@ const CHAOS = {
       zin: 'Waar mensen handelen zonder zichzelf te verliezen.',
       vraag: 'Wat als mensen hun capaciteiten kunnen verbinden zonder hun eigenheid of autonomie te verliezen?',
       waarom: 'Grote vraagstukken vragen veel handen. Samenwerking glijdt vaak af naar hiërarchie, of vervalt in versnippering. Bee Hive zoekt de vorm daartussen: zelfstandige mensen die zich vrij verbinden rond een gedeelde intentie.',
-      identiteit: 'Het levende samenwerkingsnetwerk van autonome entiteiten. Elke cel is zelfstandig: een mens, een organisatie of een AI-agent. Bee Hive maakt zichtbaar wie kan bijdragen en hoe capaciteiten verbonden kunnen worden. Verbindingen ontstaan rond een gedeelde intentie, en lossen weer op wanneer die bereikt is.',
+      identiteit: 'Het levende samenwerkingsnetwerk van autonome entiteiten. Elke cel is zelfstandig: een mens, een organisatie of een AI-agent. Zelfstandig is niet gelijk: rechten, soevereiniteit en verantwoordelijkheid blijven bij mensen en hun organisaties. Bee Hive maakt zichtbaar wie kan bijdragen en hoe capaciteiten verbonden kunnen worden. Verbindingen ontstaan rond een gedeelde intentie, en lossen weer op wanneer die bereikt is.',
       spanning: ['Individuele autonomie', 'Collectieve samenhang', 'Samen sterker, zonder dat iemand een radertje wordt in andermans machine.'],
       verantwoordelijk: [
         ['Identiteiten', 'Wie is wie, als zelfstandige entiteit.'],
         ['Capaciteiten', 'Wie kan wat, en wil dat inbrengen?'],
         ['Relaties en gedeelde intenties', 'Waar bedoelingen elkaar raken.'],
         ['Samenwerkingsvelden en teams', 'Waar mensen samen aan werken.'],
-        ['Mens en agent', 'Menselijke en artificiële agents naast elkaar, elk met een eigen rol.'],
+        ['Mens en AI-agent', 'Naast elkaar, elk met een eigen rol; een agent draagt niet dezelfde rechten of verantwoordelijkheid als een mens.'],
         ['Afstemming', 'Hoe bijdragen op elkaar aansluiten.']
       ],
       voorbeeld: { titel: 'Minder papierwerk in de klas', tekst: 'Burgers, leerkrachten, beleidsmakers, onderzoekers en ontwikkelaars verbinden zich rond één intentie: minder administratieve last in het onderwijs. Bee Hive toont wie wat kan en wil bijdragen. Ieder bepaalt zelf zijn bijdrage, en blijft verantwoordelijk voor zijn eigen handelen.' },
@@ -240,7 +253,7 @@ const CHAOS = {
       zin: 'Zodat de werking kan evolueren zonder telkens opnieuw te moeten beginnen.',
       vraag: 'Wat als een organisatie blijft werken en kan veranderen, zonder dat mensen in administratie verdrinken?',
       waarom: 'Veel tijd gaat naar opvolgen: wie doet wat, tegen wanneer, wie moet het weten? Taken vallen tussen twee stoelen en kennis over de werking zit in een paar hoofden. Vioras brengt alles samen in een concrete werking.',
-      identiteit: 'De Virtual Organisation Assistant. Vioras brengt de beschikbare kennis, protocollen, capaciteiten, context en geldende intenties samen in een concrete werking. Ze bezit die zelf niet: kennis en protocollen komen uit de bibliotheek, historiek uit de spine, capaciteiten uit Bee Hive, richting uit Fountain of Love. Vioras houdt alleen de tijdelijke uitvoeringsstatus bij die nodig is om te werken. Juist omdat ze steunt op wat onafhankelijk van haar bestaat, kan de werking verder zonder opnieuw te beginnen.',
+      identiteit: 'De Virtual Organisation Assistant. Vioras brengt de beschikbare kennis, protocollen, capaciteiten, context en geldende intenties samen in een concrete werking. Ze bezit die zelf niet: kennis en protocollen komen uit de bibliotheek, historiek uit de spine, capaciteiten uit Bee Hive, richting uit Fountain of Love. Een werkstroom kan maanden duren, onderbroken worden en later hervat. Vioras houdt de actieve uitvoering bij; de context om ze te hervatten is altijd te reconstrueren uit de bibliotheek en de spine. Juist omdat ze steunt op wat onafhankelijk van haar bestaat, kan de werking verder zonder opnieuw te beginnen.',
       spanning: ['Automatisch uitvoeren', 'Menselijke verantwoordelijkheid', 'Het werk loopt; de keuzes blijven bij mensen, en iedereen weet wie aanspreekbaar is.'],
       verantwoordelijk: [
         ['Invocatie en context', 'Welke vraag, en welke context geldt hier?'],
@@ -248,6 +261,7 @@ const CHAOS = {
         ['Capaciteiten', 'Wie of wat is nodig, en beschikbaar via Bee Hive?'],
         ['Planning en scheduling', 'In welke volgorde, en tegen wanneer?'],
         ['Coördinatie, orchestratie en uitvoering', 'Het werk effectief laten gebeuren.'],
+        ['Toepassing van toegangsregels', 'De geldende regels toepassen tijdens de werking.'],
         ['Menselijke tussenkomst en feedback', 'Een mens inschakelen waar een keuze nodig is; signalen opvolgen.']
       ],
       voorbeeld: { titel: 'Een nieuwe prioriteit, meteen in de werking', tekst: 'Een bestuur beslist dat aanvragen van kwetsbare gezinnen voorrang krijgen. Vioras activeert het aangepaste protocol uit de bibliotheek, kiest de werkstroom, spreekt de juiste mensen aan via Bee Hive en vraagt goedkeuring waar nodig. Elke stap wordt geregistreerd op de spine. De nieuwe richting werkt, zonder dat iemand opnieuw moet uitzoeken hoe het vroeger ging.' },
@@ -273,9 +287,12 @@ const CHAOS = {
     ['Protocoldefinitie en -versie', 'lantern-library'],
     ['Operationele context en werkstroomdefinitie', 'lantern-library'],
     ['Inhoudelijke feedback en geleerde lessen', 'lantern-library'],
+    ['Toegangsregels en protocollen', 'lantern-library'],
     ['Activering van een werkstroom', 'vioras'],
     ['Resolutie van de context, planning en uitvoering', 'vioras'],
+    ['Toepassing van toegangsregels tijdens de werking', 'vioras'],
     ['Registratie van de uitvoering', 'trust-spine'],
+    ['Toegekende, gewijzigde en uitgeoefende rechten', 'trust-spine'],
     ['Historiek van beslissingen en bewijs van goedkeuring', 'trust-spine'],
     ['Registratie dat feedback gegeven werd', 'trust-spine'],
     ['Beschikbare capaciteiten en samenwerking', 'bee-hive'],
@@ -305,6 +322,8 @@ const CHAOS = {
   ontplooiing: {
     boodschap: 'De wet bepaalt de ondergrens. Onze principes geven richting aan onze ambitie.',
     wet: 'De AVG en de Europese AI-verordening beschermen persoonsgegevens, fundamentele rechten en menselijke autonomie. In die regels herkennen we intenties uit onze eigen principes. We wachten niet tot elke wenselijke bescherming verplicht wordt: we bouwen ze van bij het begin in, in onze structuur, cultuur en werking.',
+    macht: 'Wie over meer informatie beschikt dan degene over wie hij beslist, beschikt over macht. Onze architectuur wil die asymmetrie structureel verkleinen.',
+    reproduceerbaar: 'Onze ambitie gaat verder dan zien wat beslist werd. We willen ook kunnen reconstrueren op basis van welke gegevens, protocolversies, criteria en eventuele AI-bijdragen een resultaat tot stand kwam. Dat is een keuze in onze eigen architectuur, geen verplichting die de wet aan elk bedrijf oplegt.',
     nuance: 'Principes en wetten versterken elkaar, en zijn niet hetzelfde. Onze principes bewijzen niet dat iemand aan de wet voldoet; dat toetsen we altijd afzonderlijk.',
     niveaus: [
       ['Compliance', 'We respecteren de wettelijke verplichtingen.'],
@@ -342,9 +361,9 @@ const CHAOS = {
     { titel: 'Gedachtegoed', niveau: 'gedachtegoed', tekst: 'Dertien principes, het soevereiniteitskompas en het operating model van Fountain of Love.' },
     { titel: 'Architectuur', niveau: 'architectuur', tekst: 'chaOS met vijf systemen, de Living Fibonacci Blueprint en meer dan vijftig vastgelegde architectuurbeslissingen.' },
     { titel: 'Specificaties en bouwstenen', niveau: 'bouwsteen', tekst: 'Methodes voor herleidbare kennis, gates, contracten en een gemeenschappelijk datamodel.' },
-    { titel: 'Prototypes', niveau: 'prototype', tekst: 'Werkstromen vanuit een intentie, orchestratie, prioritering, teambord en ons labo. De meeste nog niet publiek.' },
+    { titel: 'Prototypes', niveau: 'prototype', tekst: 'Domeinbibliotheken, signaalgestuurde zelforganisatie, de chaOS-runtime met planning, orchestratie en uitvoering, en ons beleidslab. De meeste nog niet publiek.' },
     { titel: 'Geteste capability', niveau: 'geteste-capability', tekst: 'chaOS-seed: open broncode, alle tests geslaagd.' },
-    { titel: 'Geïntegreerd en in productie', niveau: 'geintegreerd', tekst: 'Nog niet. De systemen werken nog niet samen als één geheel, en niets draait in productie.' }
+    { titel: 'Volgende stap: geïntegreerde toepassing', volgende: true, tekst: 'De onderliggende architectuur, bouwstenen en prototypes zijn in ontwikkeling. Hun geïntegreerde toepassing binnen een overheid of democratisch bestuur is nog niet gerealiseerd.' }
   ],
   relatieNoot: 'Hoe Fountain of Love vzw, de partij en de andere systemen zich formeel tot elkaar verhouden, ligt nog niet vast. Wat wel vastligt: de partij verwerft geen gezag over de vzw of de commons.'
 };

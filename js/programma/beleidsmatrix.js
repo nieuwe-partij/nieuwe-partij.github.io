@@ -22,8 +22,8 @@ function Matrix() {
 function Experiment(e) {
   return `<div class="experiment">
     <p class="klein">${esc(e.soort)}</p>
-    <ol class="systeemstappen">${e.stappen.map(([id, tekst], i) =>
-      `<li><span class="snr">${i + 1}</span><div>${SystemChip(id)}<p>${esc(tekst)}</p></div></li>`).join('')}</ol>
+    <ul class="systeemstappen" aria-label="Elk systeem vanuit zijn eigen verantwoordelijkheid">${e.stappen.map(([id, tekst]) =>
+      `<li>${SystemChip(id)}<p>${esc(tekst)}</p></li>`).join('')}</ul>
     <div class="twee resultaat">
       <div><h4>Mogelijk resultaat</h4><p>${esc(e.resultaat)}</p></div>
       <div><h4>Geëvalueerd op</h4><p class="chips">${e.evaluatie.map(c => `<span class="chip stil">${esc(c)}</span>`).join('')}</p></div>

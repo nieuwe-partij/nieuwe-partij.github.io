@@ -102,20 +102,26 @@ const VISUALS = {
       `${icoonIn('ster', 0, 0, 20, '#fff')}<text y="-150" class="lbl">elke cel zelfstandig, verbonden rond een doel</text><text y="168" class="lbl">gestippeld: AI-agent · zuil: organisatie</text>`;
   },
   vioras: k => {
-    /* Een werkstroom als kroniek: stappen na elkaar, elk met een rol uit RACI, en één menselijke goedkeuring. */
+    /* Drie lagen, drie verantwoordelijkheden: de bibliotheek beschrijft de werkstroom, Vioras voert hem uit
+       (RACI per stap, één menselijke goedkeuring), de spine registreert wat gebeurde. */
     const stappen = [['R', 'uitvoeren'], ['C', 'raadplegen'], ['A', 'goedkeuren'], ['R', 'uitvoeren'], ['I', 'informeren']];
     const pos = stappen.map((_, i) => ({ x: -130 + i * 65, y: i % 2 ? 22 : -22 }));
     const pijlen = pos.slice(1).map((q, i) => `<line x1="${f(pos[i].x + 22)}" y1="${f(pos[i].y)}" x2="${f(q.x - 22)}" y2="${f(q.y)}" marker-end="url(#vpijl)"/>`).join('');
-    const kroniek = Array.from({ length: 14 }, (_, i) => `<line x1="${f(-150 + i * 23)}" y1="112" x2="${f(-150 + i * 23)}" y2="${i % 3 ? 122 : 130}"/>`).join('');
+    const laag = (id, y, tekst) => `<circle cx="-162" cy="${y - 4}" r="5" fill="${systeem(id).kleur}" stroke="#fff"/><text x="-150" y="${y}" class="lbl" style="text-anchor:start"><tspan font-weight="800">${esc(systeem(id).naam.replace('The ', ''))}</tspan> · ${tekst}</text>`;
+    const verbind = pos.map(p => `<line x1="${f(p.x)}" y1="-114" x2="${f(p.x)}" y2="${f(p.y - 22)}"/><line x1="${f(p.x)}" y1="102" x2="${f(p.x)}" y2="124"/>`).join('');
     return `<defs><marker id="vpijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#fff"/></marker></defs>
+      ${laag('lantern-library', -156, 'protocol en werkstroomdefinitie')}
+      <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3">${pos.map(p => `<circle cx="${f(p.x)}" cy="-124" r="9"/>`).join('')}</g>
+      <g stroke="#fff" stroke-opacity=".25" stroke-dasharray="2 4">${verbind}</g>
+      ${laag('vioras', -84, 'actieve uitvoering')}
       <g stroke="#fff" stroke-opacity=".6" stroke-width="2">${pijlen}</g>
       ${pos.map((p, i) => { const [rol, wat] = stappen[i], mens = rol === 'A';
         return `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="21" fill="${mens ? PARTIJ.accent : k}" fill-opacity="${mens ? .9 : .55}" stroke="#fff" stroke-opacity=".8"/>
           <text x="${f(p.x)}" y="${f(p.y + 5)}" class="rol">${rol}</text><text x="${f(p.x)}" y="${f(p.y + (i % 2 ? 42 : -32))}" class="lbl">${wat}</text>`; }).join('')}
-      <line x1="-155" y1="112" x2="155" y2="112" stroke="#fff" stroke-opacity=".5"/><g stroke="#fff" stroke-opacity=".5">${kroniek}</g>
-      <text y="152" class="lbl">kroniek: wat gebeurde, door wie, wanneer</text>
-      <text y="-130" class="lbl">R voert uit · A beslist · C denkt mee · I wordt geïnformeerd</text>
-      <text y="-110" class="lbl">oranje: een mens keurt goed</text>`;
+      <text y="94" class="lbl">R voert uit · A beslist (oranje: een mens) · C denkt mee · I wordt geïnformeerd</text>
+      <line x1="-155" y1="130" x2="155" y2="130" stroke="#fff" stroke-opacity=".5"/>
+      <g fill="#fff" stroke="none">${pos.map(p => `<rect x="${f(p.x - 3)}" y="124" width="6" height="12" rx="1"/>`).join('')}</g>
+      ${laag('trust-spine', 164, 'registratie van gebeurtenissen')}`;
   }
 };
 const visual = s => `<svg class="sysvisual" viewBox="-180 -180 360 370" role="img" aria-label="${esc(s.naam)}: ${esc(s.concept)}">${VISUALS[s.id](s.kleur)}</svg>`;
@@ -133,6 +139,8 @@ function tekenOntplooiing() {
   $('aiBoodschap').textContent = O.boodschap;
   $('aiWet').textContent = O.wet;
   $('aiNuance').textContent = O.nuance;
+  $('aiMacht').innerHTML = `<b>${esc(O.macht)}</b> <a href="${adres(systeem('trust-spine'))}">Daarom bestaat The Trust Spine</a>.`;
+  $('aiReproduceerbaar').textContent = O.reproduceerbaar;
   $('aiWetLinks').innerHTML = ['avg', 'aiAct'].map(k => `<li><a href="${esc(CHAOS_LINKS[k].url)}" rel="noopener">${esc(CHAOS_LINKS[k].titel)}</a></li>`).join('');
   $('aiNiveauSpiraal').innerHTML = tekenNiveauSpiraal(O.niveaus.length);
   $('aiNiveaus').innerHTML = O.niveaus.map(([n, u]) => `<li><b>${esc(n)}</b><span>${esc(u)}</span></li>`).join('');
@@ -181,7 +189,7 @@ function tekenPortaal() {
   $('aiSamen').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><span class="sysic">${icoon(s.icoon)}</span><span><a href="${adres(s)}"><b>${esc(s.naam)}</b></a> ${esc(C.samen.rollen[s.id])}</span></li>`).join('');
 
   tekenOntplooiing();
-  $('aiLagen').innerHTML = C.lagen.map(l => `<li><b>${esc(l.titel)}</b>${maturiteitLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
+  $('aiLagen').innerHTML = C.lagen.map(l => `<li${l.volgende ? ' class="volgende"' : ''}><b>${esc(l.titel)}</b>${l.volgende ? '' : maturiteitLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
   $('aiRelatie').innerHTML = `${esc(C.relatieNoot)} <a href="#st-mandaat">Een mandaat als brug</a>.`;
 }
 
@@ -232,7 +240,7 @@ function onepager(s, i) {
   <div class="band" id="ai-${esc(s.id)}-stand"><div class="wrap">
     <h2>Waar we vandaag staan</h2>
     ${Inventaris(s.id)}
-    ${s.bescherming ? `<p>${esc(s.bescherming)} <a href="${esc(s.beschermingUitleg)}" rel="noopener">Waarom dat nodig is</a>.</p>` : ''}
+    ${s.bescherming ? `<p>${s.bescherming.map(([t, link]) => link ? `<a href="${esc(CHAOS_LINKS[link].url)}" rel="noopener">${esc(t)}</a>` : esc(t)).join('')}</p>` : ''}
     <h3>Verwant op deze site</h3><ul class="syslinks">${s.verwant.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>
   </div></div>
   <div class="band donker"><div class="wrap rij" style="justify-content:space-between">

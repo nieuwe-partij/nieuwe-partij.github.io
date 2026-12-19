@@ -438,10 +438,9 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .matrix-detail{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
 .matrix-detail .kruis{margin:0;color:var(--mute)}.matrix-detail h3{font-size:clamp(22px,2.4vw,28px);margin:4px 0 6px}
 .lead-klein{font-size:18px}
-.systeemstappen{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
-.systeemstappen li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--zacht);border-radius:12px}
+.systeemstappen{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.systeemstappen li{padding:12px 14px;background:var(--zacht);border-radius:12px}
 .systeemstappen p{margin:6px 0 0}
-.snr{width:32px;height:32px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
 .experiment .resultaat h4{margin:0 0 4px}.experiment .resultaat p{margin:0}
 .voorbehoud{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--zacht);border-radius:0 12px 12px 0}
 .voorbehoud .ic{color:var(--accent-tekst);margin-top:2px}
@@ -496,6 +495,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .samenrollen a{color:inherit}.samenrollen .sysic,.sysrelaties .sysic{color:var(--sys-tekst,var(--sys))}
 .lagen{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .lagen li{display:grid;gap:6px;justify-items:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:16px}
+.lagen li.volgende{border-style:dashed;background:transparent}
 .lagen b{font:800 17px Figtree,sans-serif}.lagen li>span:last-child{font-size:15px;color:var(--mute)}
 .syshero{background:linear-gradient(125deg,color-mix(in srgb,var(--sys) 55%,#0d2a33) 0%,color-mix(in srgb,var(--sys) 22%,#12324a) 95%)}
 .chaossysteem h2{font-size:clamp(23px,2.6vw,30px)}

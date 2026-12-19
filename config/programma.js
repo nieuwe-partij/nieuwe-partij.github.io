@@ -57,10 +57,11 @@ const VERDEDIGEN = [
   { tekst: 'Minderheidsstemmen blijven zichtbaar, ook als ze het niet halen.', waar: '#experiment-collectief' }
 ];
 
-/* Spanningen die we erkennen. Geen tegenstellingen waarbij één kant moet winnen. */
+/* Spanningen die we erkennen. Geen tegenstellingen waarbij één kant moet winnen. [a, b, uitleg, link?] */
 const SPANNINGEN = [
   ['Individuele vrijheid', 'Collectieve verantwoordelijkheid', 'Vrijheid groeit waar mensen zich ook voor elkaar verantwoordelijk voelen.'],
   ['Transparantie', 'Privacy', 'Openheid over hoe macht werkt, bescherming van wie er geen heeft.'],
   ['Efficiëntie', 'Zorgvuldigheid', 'Sneller waar het kan, met tijd voor wie die nodig heeft.'],
-  ['Vernieuwing', 'Continuïteit', 'Nieuwe wegen uitproberen zonder wat werkt af te breken.']
+  ['Vernieuwing', 'Continuïteit', 'Nieuwe wegen uitproberen zonder wat werkt af te breken.'],
+  ['Een mandaat verwerven', 'Macht teruggeven', 'We zoeken macht in het huidige systeem om ze terug te geven, niet om ze te houden.', '#st-mandaat']
 ];

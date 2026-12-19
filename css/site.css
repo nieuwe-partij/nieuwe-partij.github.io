@@ -337,6 +337,8 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .registers b{font:700 16px Figtree,sans-serif}.registers span{font-size:14px;color:var(--mute)}
 .spelregels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:1180px){.spelregels{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.spelregels{grid-template-columns:minmax(0,1fr)}}
 .spelregel{background:var(--kaart);border-radius:14px;padding:18px;border:1.5px solid var(--lijn)}.spelregel p{margin:0;font-size:15px}
+.mandaat{background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:20px 22px}
+.mandaat h3{margin-top:0}.mandaat ol{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px}
 .openvragen{margin:0;padding-left:1.2em;display:grid;gap:10px}
 .geldcijfers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0 28px}
 .geldcijfers>div{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:16px}

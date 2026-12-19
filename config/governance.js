@@ -66,6 +66,19 @@ const STATUTEN = {
     { nr: 13, titel: 'Hernieuwing en toekomst', icoon: 'vonk', principe: 'Elke voltooiing is het begin van iets nieuws.',
       regelt: 'De missie blijft behouden bij elke verandering, en iedereen die zich erin herkent, mag ze verder dragen.', dimensies: [] }
   ],
+  /*
+   * Een spanning die we benoemen: onze licentie verbiedt het werk te gebruiken om macht te verwerven,
+   * en een partij zoekt net een mandaat. `voorwaarden`: waaraan we dat mandaat binden.
+   */
+  mandaat: {
+    intro: 'Onze licentie verbiedt dat dit werk gebruikt wordt om gezag, controle of macht te verwerven. Een partij zoekt net een mandaat. Die spanning redeneren we niet weg. We zoeken macht in het huidige systeem om ze terug te geven, niet om ze te houden: een mandaat als brug.',
+    voorwaarden: [
+      'De partij verwerft geen gezag over de vzw of de commons. Die blijven onafhankelijk.',
+      'Een mandaat in het huidige systeem dient om macht terug te geven: meer inspraak, meer transparantie, minder concentratie.',
+      'We leggen publiek verantwoording af over die overdracht. De noodrem uit onze statuten geldt ook hier.'
+    ],
+    stand: 'Vandaag is dit een verklaring. We willen ze steviger vastleggen: in onze statuten, en als verduidelijking in de licentie van Fountain of Love zelf.'
+  },
   /* Wat dit vandaag wel en niet is. */
   stand: [
     'Het statutenmodel bestaat en is openbaar: een uitgewerkt sjabloon voor een vzw.',

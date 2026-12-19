@@ -31,6 +31,9 @@ $('stDimensies').innerHTML = S.dimensies.map((d, i) => `<article class="dimensie
   <p>${esc(d.uitleg)}</p>
   ${d.inspiratie ? `<p class="klein">Wat al werkt: ${esc(d.inspiratie)}.</p>` : ''}
 </article>`).join('');
+$('stMandaatIntro').textContent = S.mandaat.intro;
+$('stMandaat').innerHTML = S.mandaat.voorwaarden.map(t => `<li>${esc(t)}</li>`).join('');
+$('stMandaatStand').textContent = S.mandaat.stand;
 $('stStand').innerHTML = S.stand.map(t => `<li>${esc(t)}</li>`).join('');
 $('stBronnen').innerHTML = S.bronnen.map(SourceCard).join('');
 }

@@ -110,7 +110,7 @@ tekenPrincipes();
 $('praktijkTabel').innerHTML = PRINCIPES.map(p => `<tr><th scope="row">${PrincipleChip(p.id)}</th><td>${esc(p.praktijk)}</td></tr>`).join('');
 $('verdedigLijst').innerHTML = VERDEDIGEN.map(v => `<li>${icoon('vink')}<a href="${esc(v.waar)}">${esc(v.tekst)}</a></li>`).join('');
 $('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
-$('spanningen').innerHTML = SPANNINGEN.map(([a, b, t]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}</p></div>`).join('');
+$('spanningen').innerHTML = SPANNINGEN.map(([a, b, t, link]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`).join('');
 
 function tekenHero() {
   verkiezing = 'kamer';

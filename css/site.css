@@ -516,3 +516,32 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .syslinks{margin:0 0 14px;padding-left:1.1em;display:grid;gap:6px}
 .chaossysteem .donker .klein{max-width:62ch}.chaossysteem .donker a:not(.btn){color:#fff}
 @media(prefers-reduced-motion:reduce){.constellatie .knoop circle{transition:none}}
+
+/* ---------- AI-visie: van wettelijke bescherming naar menselijke ontplooiing ---------- */
+.ontplooiing{margin:18px 0 26px;align-items:start}
+.niveaus{display:grid;grid-template-columns:190px 1fr;gap:4px 18px;align-items:start}
+.niveauspiraal{width:190px;height:190px;color:var(--ink);grid-row:span 2}
+.niveauspiraal text{font:800 12px Figtree,sans-serif;fill:#fff;text-anchor:middle}
+.niveaus ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.niveaus li b{display:block;font-family:Figtree,sans-serif}.niveaus li span{font-size:14.5px;color:var(--mute)}
+.niveaus li:last-child b{color:var(--accent-tekst)}
+.niveaus .klein{grid-column:2;margin:6px 0 0}
+@media(max-width:560px){.niveaus{grid-template-columns:minmax(0,1fr)}.niveauspiraal{grid-row:auto;justify-self:center}.niveaus .klein{grid-column:auto}}
+.perspectieven{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:10px 0 8px}
+.perspectief{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:16px;position:relative}
+.perspectief h4{margin:0 0 6px;font:800 16px Figtree,sans-serif}.perspectief p{margin:0;font-size:15px}
+.perspectief.p0{border-style:dashed}.perspectief.p1{border-color:var(--blauw-tekst)}.perspectief.p2{border-color:var(--accent);border-width:2px}
+.meerwaarde{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.meerwaarde li{padding:5px 14px;border-radius:999px;background:var(--kaart);border:1.5px solid var(--lijn);font:600 15px Figtree,sans-serif}
+.meerwaarde li:last-child{border-color:var(--accent);color:var(--accent-tekst)}
+.vannaar{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vannaar a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:12px;padding:8px 12px;text-decoration:none;color:inherit}
+.vannaar a:hover{border-color:var(--sys)}.vannaar a>span:last-child{display:grid;font-size:14.5px}.vannaar a>span:last-child>b{font-family:Figtree,sans-serif;font-size:15.5px}
+.vannaar .sysic{color:var(--sys-tekst)}
+details.verder{margin-top:14px;border:1.5px solid var(--lijn);border-radius:12px;padding:0 14px;background:var(--kaart)}
+details.verder>summary{cursor:pointer;font:700 15.5px Figtree,sans-serif;padding:12px 0;min-height:44px;box-sizing:border-box}
+details.verder[open]{padding-bottom:14px}
+.principe-detail details.verder{background:var(--zacht)}
+.ontslot{font:800 clamp(18px,2vw,22px)/1.35 Figtree,sans-serif;margin:24px 0 0;color:var(--accent-tekst);max-width:none}
+.sysvannaar{margin-top:16px;background:var(--zacht);border-left:4px solid var(--sys);border-radius:0 12px 12px 0;padding:12px 16px}
+.sysvannaar p{margin:0 0 6px}.sysvannaar .klein{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:12px}

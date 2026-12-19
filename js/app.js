@@ -93,8 +93,12 @@ function tekenPrincipes() {
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
   $('principeDetail').innerHTML = `${icoon(p.icoon)}<h3>${esc(p.naam)}</h3><p>${esc(p.betekenis)}</p>
     <dl><dt>Voorbeeld in de praktijk</dt><dd>${esc(p.praktijk)}</dd>
-    <dt>In ons programma</dt><dd>${punten.length ? punten.map(pp => `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>`).join(', ') : 'Een algemeen principe, niet aan één programmapunt gebonden.'}</dd></dl>`;
+    <dt>In ons programma</dt><dd>${punten.length ? punten.map(pp => `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>`).join(', ') : 'Een algemeen principe, niet aan één programmapunt gebonden.'}</dd></dl>
+    ${VerderDanDeWet(p.verderDanDeWet, verderOpen)}`;
 }
+/* "Verder dan de wet" blijft open of dicht wanneer je een ander principe kiest. */
+let verderOpen = false;
+$('principeDetail').addEventListener('toggle', e => { if (e.target.matches('.verder')) verderOpen = e.target.open; }, true);
 function kiesPrincipe(id, scroll) {
   gekozenPrincipe = id;
   tekenPrincipes();

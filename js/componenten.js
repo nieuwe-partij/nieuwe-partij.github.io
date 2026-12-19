@@ -70,6 +70,17 @@ function ProposalItem(v) {
   </div>`;
 }
 
+/* Een principe voorbij de wet: belang, werking, ontplooiing en (later) een toetsvraag. Vervangt de definitie niet. */
+function VerderDanDeWet(v, open) {
+  if (!v) return '';
+  return `<details class="verder"${open ? ' open' : ''}><summary>Verder dan de wet</summary>
+    <dl><dt>Wat het beschermt</dt><dd>${esc(v.beschermt)}</dd>
+    <dt>Hoe het werkt</dt><dd>${esc(v.architectuur)}</dd>
+    <dt>Wat het mogelijk maakt</dt><dd>${esc(v.ontplooiing)}</dd>
+    <dt>Toetsvraag</dt><dd>${v.toets ? esc(v.toets) : 'Nog te ontwikkelen in het <a href="#laboratorium">Open Laboratorium</a>.'}</dd></dl>
+    <p class="klein">Een eerste interpretatie, geen bewijs van wettelijke conformiteit. <a href="#ai-ontplooiing">Waarom verder dan de wet?</a></p></details>`;
+}
+
 function ProgrammeCard(pp, nr) {
   const lijn = onderzoekslijn(pp.onderzoek);
   const voorstellen = pp.voorstellen.length

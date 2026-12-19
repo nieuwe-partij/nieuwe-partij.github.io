@@ -28,7 +28,10 @@ const CHAOS_LINKS = {
   kennis: { titel: 'knowledge-engineering chaOS: herleidbare bevindingen', url: 'https://github.com/concordia-field/knowledge-engineering-chaOS' },
   blueprint: { titel: 'The Living Fibonacci Blueprint', url: 'https://github.com/fountain-of-love/fibonacci-blueprint' },
   wiskunde: { titel: 'Living mathematics library: een levende bibliotheek voor één domein', url: 'https://github.com/fountain-of-love/living-mathematics-library' },
-  labo: { titel: 'Onze labo-omgeving (demonstratie)', url: 'lab/' }
+  labo: { titel: 'Onze labo-omgeving (demonstratie)', url: 'lab/' },
+  avg: { titel: 'Algemene verordening gegevensbescherming (AVG/GDPR)', url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679' },
+  aiAct: { titel: 'Europese AI-verordening (AI Act)', url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689' },
+  dossier: { titel: 'Lopend burgeronderzoek naar informatieasymmetrie (concordia-field)', url: 'https://github.com/concordia-field/KBC-systemisch-falen' }
 };
 
 const CHAOS = {
@@ -75,6 +78,7 @@ const CHAOS = {
   /* Vijf systemen. `id` is stabiel: de onepager staat op #ai-<id>. `relaties` per ander systeem. */
   systemen: [
     { id: 'fountain-of-love', naam: 'Fountain of Love', kern: 'Integriteit van doel', concept: 'Intentie en waarden', icoon: 'kompas', kleur: '#e07a4a',
+      vannaar: ["formele naleving", "integriteit van doel", "Waarden geven richting aan hoe organisaties en technologie ontwikkeld en geëvalueerd worden, niet alleen aan wat mag."],
       zin: 'Zorgt dat waarden nooit onderhandelbaar worden.',
       vraag: 'Hoe blijven we trouw aan onze intentie wanneer omstandigheden, mogelijkheden en belangen veranderen?',
       waarom: 'Elke organisatie begint met een goede bedoeling. Onder druk van tijd, geld of macht schuift die bedoeling ongemerkt op. Fountain of Love bestaat om de oorspronkelijke intentie zichtbaar en toetsbaar te houden: menselijke waardigheid, autonomie en zorg voor het geheel.',
@@ -105,6 +109,7 @@ const CHAOS = {
       verwant: [['Onze dertien principes', '#principes'], ['Het soevereiniteitskompas in onze statuten', '#statuten'], ['Een mandaat als brug', '#st-mandaat']] },
 
     { id: 'lantern-library', naam: 'The Lantern Library', kern: 'Neutraliteit van kennis', concept: 'Kennis en inzicht', icoon: 'lantaarn', kleur: '#c9952b',
+      vannaar: ["informatie verstrekken", "zelfstandig inzicht", "Kennis, definities, protocollen, criteria en hun versies worden toegankelijk en toetsbaar, zodat ieder zelf kan nadenken."],
       zin: 'Een levende bibliotheek waar niemand de waarheid bezit of manipuleert.',
       vraag: 'Wat als kennis een levend, gemeenschappelijk fundament wordt dat niemand alleen bezit?',
       waarom: 'Wie kennis bezit, bepaalt het gesprek. Vandaag zit kennis verspreid, achter betaalmuren of in hoofden die vertrekken. En wie een antwoord krijgt van AI, weet zelden waar het vandaan komt. The Lantern Library wil kennis bijlichten: verbonden, met herkomst, en open voor correctie.',
@@ -144,6 +149,7 @@ const CHAOS = {
       verwant: [['De zeven registers van collectieve intelligentie', '#collectieve-intelligentie'], ['Bronnen bij onze cijfers over publiek geld', '#experiment-geldstromen']] },
 
     { id: 'trust-spine', naam: 'The Trust Spine', kern: 'Transparantie van besluitvorming', concept: 'Vertrouwen en transparantie', icoon: 'oog', kleur: '#2D85C3',
+      vannaar: ["verantwoording op aanvraag", "standaard inzicht", "Wie er recht op heeft, ziet zijn gegevens, de beslissingen, de verantwoordelijken, de regels en het bewijs, met ruimte voor correctie, bezwaar en onafhankelijke toetsing. Transparantie hangt niet af van de goodwill van wie gecontroleerd wordt."],
       zin: 'Vertrouwen dat steunt op inzicht, niet op belofte.',
       vraag: 'Wat als vertrouwen niet afhangt van wie iets zegt, en wel steunt op wat we kunnen nagaan?',
       waarom: 'Vertrouwen in instellingen kalft af, terecht of niet. Beslissingen zijn zichtbaar; de afwegingen, bronnen en verantwoordelijken erachter meestal niet. The Trust Spine wil die achterkant controleerbaar maken.',
@@ -181,6 +187,7 @@ const CHAOS = {
       verwant: [['Hoe wij onze eigen oprichting opvolgen', '#observatorium'], ['Programmapunt Eerlijke besluitvorming', '#punt-eerlijke-besluitvorming']] },
 
     { id: 'bee-hive', naam: 'Bee Hive', kern: 'Menselijke samenwerking', concept: 'Samenwerking', icoon: 'honingraat', kleur: '#3c8a6e',
+      vannaar: ["taakuitvoering", "soevereine samenwerking", "Mensen, organisaties en AI-agents werken samen vanuit uitgesproken intenties, capaciteiten, afspraken en verantwoordelijkheden, zonder dat iemand zijn eigenheid verliest."],
       zin: 'Samen handelen zonder jezelf te verliezen.',
       vraag: 'Wat als mensen hun capaciteiten kunnen verbinden zonder hun eigenheid of autonomie te verliezen?',
       waarom: 'Grote vraagstukken vragen veel handen. Samenwerking glijdt vaak af naar hiërarchie, of vervalt in versnippering. Bee Hive zoekt de vorm daartussen: zelfstandige mensen die zich vrij verbinden rond een gedeeld doel, ondersteund door AI.',
@@ -212,6 +219,7 @@ const CHAOS = {
       verwant: [['Experiment collectieve intelligentie', '#experiment-collectief'], ['Programmapunt Participatieve democratie', '#punt-participatieve-democratie']] },
 
     { id: 'vioras', naam: 'Vioras', kern: 'Continuïteit van geheugen', concept: 'Geheugen en continuïteit', icoon: 'spiraal', kleur: '#7a68b8',
+      vannaar: ["gegevensopslag", "continuïteit van menselijke wijsheid", "Ervaringen, beslissingen en lessen worden bewaard binnen proportionele en rechtmatige grenzen, verbonden met de regels uit The Lantern Library, voor reflectie, correctie en overdracht."],
       zin: 'Zodat menselijke wijsheid niet telkens opnieuw verdwijnt.',
       vraag: 'Wat als menselijke wijsheid niet telkens opnieuw verloren hoeft te gaan?',
       waarom: 'Bij elke verkiezing, reorganisatie of pensionering verdwijnt kennis. Nieuwe besturen ontdekken opnieuw wat vorige al wisten. Vioras wil dat ervaring kan doorwerken, zonder dat het verleden de toekomst gevangen houdt.',
@@ -253,6 +261,45 @@ const CHAOS = {
       'vioras': 'bewaart wat geleerd werd, voor de volgende gemeente met dezelfde vraag.'
     },
     slot: 'Er is geen vaste volgorde. Elk systeem kan het eerste zijn, en wat het ene leert, voedt de andere. De burger en de verkozenen beslissen.'
+  },
+
+  /*
+   * Van wettelijke bescherming naar menselijke ontplooiing. De vijf niveaus zijn ons eigen
+   * ontwikkelingsmodel, geen wettelijke indeling. Principes zijn geen bewijs van conformiteit.
+   */
+  ontplooiing: {
+    boodschap: 'De wet bepaalt de ondergrens. Onze principes geven richting aan onze ambitie.',
+    wet: 'De AVG en de Europese AI-verordening beschermen persoonsgegevens, fundamentele rechten en menselijke autonomie. In die regels herkennen we intenties uit onze eigen principes. We wachten niet tot elke wenselijke bescherming verplicht wordt: we bouwen ze van bij het begin in, in onze structuur, cultuur en werking.',
+    nuance: 'Principes en wetten versterken elkaar, en zijn niet hetzelfde. Onze principes bewijzen niet dat iemand aan de wet voldoet; dat toetsen we altijd afzonderlijk.',
+    niveaus: [
+      ['Compliance', 'We respecteren de wettelijke verplichtingen.'],
+      ['Accountability', 'We kunnen aantonen welke regels, gegevens, rollen en beslissingen onze werking bepalen.'],
+      ['Transparency by Design', 'Transparantie ontstaat tijdens het werk zelf, en hoeft niet achteraf gereconstrueerd te worden.'],
+      ['Sovereignty by Design', 'Mensen hebben standaard de informatie, de keuzes en de middelen om hun rechten uit te oefenen.'],
+      ['Flourishing by Design', 'We ontwerpen organisaties en technologie die menselijke mogelijkheden vergroten.']
+    ],
+    niveauNoot: 'Ons eigen ontwikkelingsmodel, geen wettelijke indeling. Elk niveau bouwt voort op de vorige.',
+    meerwaarde: ['Efficiëntie', 'Effectiviteit', 'Creativiteit', 'Vakmanschap', 'Menselijkheid'],
+    voorbeeld: {
+      vraag: 'Een organisatie neemt een beslissing over een burger.',
+      perspectieven: [
+        ['Wettelijke bescherming', 'De burger heeft recht op informatie, inzage en correctie, en in bepaalde gevallen op uitleg of bezwaar. Wel moet hij daar meestal zelf om vragen.'],
+        ['Onze architectuur', 'De burger heeft standaard toegang tot zijn gegevens, de regels die golden, de beslissing en haar onderbouwing. Zonder aparte aanvraag.'],
+        ['Menselijke meerwaarde', 'De burger begrijpt, stelt vragen, laat fouten corrigeren en neemt deel. Medewerkers verliezen minder tijd aan reconstructie en houden ruimte voor oordeel, zorg en echt contact.']
+      ],
+      onderzoek: 'Geen theorie: in lopend burgeronderzoek moet wie inzage vraagt zelf weten wat te zoeken, in systemen die de andere partij beheert. Een onderzoekshypothese, geen vastgestelde inbreuk.'
+    },
+    toetsing: {
+      intro: 'Een principe dat alleen een intentie blijft, volstaat niet. Daarom willen we per principe toetsvragen ontwikkelen, zonder ethiek te herleiden tot één score. We houden vier soorten uit elkaar:',
+      soorten: [
+        ['Harde wettelijke grenzen', 'Wat de wet verplicht of verbiedt.'],
+        ['Toetsbare voorwaarden', 'Wat je in de werking kan nagaan, zoals: kan een bewering terug naar haar bron?'],
+        ['Richtinggevende principes', 'Waar we naartoe willen, ook waar niets te meten valt.'],
+        ['Spanningen', 'Waar principes botsen en een mens moet afwegen. Die maken we zichtbaar, in plaats van ze weg te rekenen.']
+      ],
+      slot: 'Die toetsvragen ontwikkelen en evalueren we in het Open Laboratorium.'
+    },
+    slot: 'Van Compliance by Design, via Sovereignty by Design, naar Flourishing by Design.'
   },
 
   /* Vandaag en morgen: wat werkelijk bestaat, onderscheiden van wat we willen. */

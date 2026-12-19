@@ -112,6 +112,34 @@ const VISUALS = {
 };
 const visual = s => `<svg class="sysvisual" viewBox="-180 -180 360 370" role="img" aria-label="${esc(s.naam)}: ${esc(s.concept)}">${VISUALS[s.id](s.kleur)}</svg>`;
 
+/* Vijf niveaus op één spiraal: elk niveau bouwt voort op het vorige. */
+function tekenNiveauSpiraal(n) {
+  const pad = [], punten = [];
+  for (let t = 0; t <= 1.0001; t += .02) { const h = -Math.PI / 2 + t * 2.2 * Math.PI, r = 14 + 100 * t; pad.push(`${f(r * Math.cos(h))} ${f(r * Math.sin(h))}`); }
+  for (let i = 0; i < n; i++) { const t = i / (n - 1), h = -Math.PI / 2 + t * 2.2 * Math.PI, r = 14 + 100 * t; punten.push([r * Math.cos(h), r * Math.sin(h), i]); }
+  return `<path d="M${pad.join('L')}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 5"/>
+    ${punten.map(([x, y, i]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(9 + i * 2.5)}" fill="${i === n - 1 ? PARTIJ.accent : PARTIJ.blauw}" fill-opacity="${f(.35 + i * .15)}"/><text x="${f(x)}" y="${f(y + 4.5)}">${i + 1}</text>`).join('')}`;
+}
+function tekenOntplooiing() {
+  const O = C.ontplooiing;
+  $('aiBoodschap').textContent = O.boodschap;
+  $('aiWet').textContent = O.wet;
+  $('aiNuance').textContent = O.nuance;
+  $('aiWetLinks').innerHTML = ['avg', 'aiAct'].map(k => `<li><a href="${esc(CHAOS_LINKS[k].url)}" rel="noopener">${esc(CHAOS_LINKS[k].titel)}</a></li>`).join('');
+  $('aiNiveauSpiraal').innerHTML = tekenNiveauSpiraal(O.niveaus.length);
+  $('aiNiveaus').innerHTML = O.niveaus.map(([n, u]) => `<li><b>${esc(n)}</b><span>${esc(u)}</span></li>`).join('');
+  $('aiNiveauNoot').textContent = O.niveauNoot;
+  $('aiOntVraag').textContent = O.voorbeeld.vraag;
+  $('aiPerspectieven').innerHTML = O.voorbeeld.perspectieven.map(([t, u], i) => `<article class="perspectief p${i}"><h4>${esc(t)}</h4><p>${esc(u)}</p></article>`).join('');
+  $('aiOnderzoek').innerHTML = `${esc(O.voorbeeld.onderzoek)} <a href="${esc(CHAOS_LINKS.dossier.url)}" rel="noopener">${esc(CHAOS_LINKS.dossier.titel)}</a>`;
+  $('aiMeerwaarde').innerHTML = O.meerwaarde.map(m => `<li>${esc(m)}</li>`).join('');
+  $('aiVanNaar').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><a href="${adres(s)}"><span class="sysic">${icoon(s.icoon)}</span><span><b>${esc(s.naam)}</b><span>van ${esc(s.vannaar[0])} naar <b>${esc(s.vannaar[1])}</b></span></span></a></li>`).join('');
+  $('aiToetsIntro').textContent = O.toetsing.intro;
+  $('aiToetsSoorten').innerHTML = O.toetsing.soorten.map(([t, u]) => `<li><b>${esc(t)}</b><span>${esc(u)}</span></li>`).join('');
+  $('aiToetsSlot').innerHTML = `${esc(O.toetsing.slot)} <a href="#laboratorium">Naar het laboratorium</a>.`;
+  $('aiOntSlot').textContent = O.slot;
+}
+
 /* ---------- Portaal ---------- */
 function tekenPortaal() {
   $('aiTitel').textContent = C.hero.titel;
@@ -141,6 +169,7 @@ function tekenPortaal() {
   $('aiSamenSlot').innerHTML = esc(C.samen.slot) + tekenSamen();
   $('aiSamen').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><span class="sysic">${icoon(s.icoon)}</span><span><a href="${adres(s)}"><b>${esc(s.naam)}</b></a> ${esc(C.samen.rollen[s.id])}</span></li>`).join('');
 
+  tekenOntplooiing();
   $('aiLagen').innerHTML = C.lagen.map(l => `<li><b>${esc(l.titel)}</b>${statusLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
   $('aiRelatie').innerHTML = `${esc(C.relatieNoot)} <a href="#st-mandaat">Een mandaat als brug</a>.`;
 }
@@ -165,7 +194,8 @@ function onepager(s, i) {
   </div></div>
   <div class="band"><div class="wrap twee">
     <div><h2>Waarom het bestaat</h2><p>${esc(s.waarom)}</p></div>
-    <div><h2>Wat het is</h2><p>${esc(s.identiteit)}</p></div>
+    <div><h2>Wat het is</h2><p>${esc(s.identiteit)}</p>
+      <aside class="sysvannaar"><p class="klein">Verder dan de wet</p><p><b>Van ${esc(s.vannaar[0])} naar ${esc(s.vannaar[1])}.</b> ${esc(s.vannaar[2])}</p><a class="visielink" href="#ai-ontplooiing">Van wettelijke bescherming naar ontplooiing ${icoon('pijl')}</a></aside></div>
   </div></div>
   ${extra}
   <div class="band zacht"><div class="wrap twee">

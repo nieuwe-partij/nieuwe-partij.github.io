@@ -45,7 +45,10 @@ const ICOON_PADEN = {
   hartslag: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/><path d="M5 12h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/>',
   groei: '<path d="M4 20.5h16M6.5 20.5v-4M10.5 20.5v-7M14.5 20.5V11M18.5 20.5V7.5"/><path d="M5 11.5 10 7l3 2.5 6-6M15.5 3.5H19V7"/>',
   schild: '<path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-2.5Z"/>',
-  trein: '<rect x="6" y="3.5" width="12" height="13" rx="3.5"/><path d="M6 10.5h12M9.5 13.5h.01M14.5 13.5h.01M8.5 20.5l1.5-4M15.5 20.5l-1.5-4"/>'
+  trein: '<rect x="6" y="3.5" width="12" height="13" rx="3.5"/><path d="M6 10.5h12M9.5 13.5h.01M14.5 13.5h.01M8.5 20.5l1.5-4M15.5 20.5l-1.5-4"/>',
+  /* chaOS: lantaarn = kennis (The Lantern Library), honingraat = samenwerking (Bee Hive) */
+  lantaarn: '<path d="M10 3.5h4M12 3.5V5"/><path d="M8.5 7.5h7l-1 1.5v8l1 1.5h-7l1-1.5V9l-1-1.5Z"/><path d="M7.5 7.5h9M7.5 18.5h9"/><path d="M12 11c1 1.2 1.2 2.2.4 3a.6.6 0 0 1-.8 0c-.8-.8-.6-1.8.4-3Z"/><path d="M9 21h6"/>',
+  honingraat: '<path d="M8 4.5l3 1.75v3.5L8 11.5 5 9.75v-3.5L8 4.5Z"/><path d="M16 4.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5L16 4.5Z"/><path d="M12 11.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5l3-1.75Z"/>'
 };
 
 /* Geeft een inline SVG; decoratief tenzij er een label is. */

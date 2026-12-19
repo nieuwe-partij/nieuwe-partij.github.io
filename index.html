@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261219u">
+<link rel="stylesheet" href="css/site.css?v=20261219z">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -148,15 +148,28 @@
 </section>
 
 <!-- ============ PROGRAMMA › AI-VISIE (subpagina, niet in het hoofdmenu) ============ -->
-<section class="view" id="ai-visie" data-pijler="programma">
-  <div class="band hero"><div class="wrap">
-    <nav class="kruimel" aria-label="Kruimelpad"><a href="#programma">Programma</a> <span aria-hidden="true">›</span> <a href="#programmapunten">Concrete pijlers</a> <span aria-hidden="true">›</span> <span>Onze AI-visie</span></nav>
-    <div class="kop-ic"><span data-icoon="lamp"></span><p class="badge licht">In opbouw</p></div>
-    <h1>AI is een capaciteit, geen identiteit.</h1>
-    <p class="lead">AI-technologie zal evolueren. De maatschappelijke uitdagingen zullen veranderen. Nieuwe mogelijkheden zullen ontstaan. Onze identiteit kan ondertussen overeind blijven.</p>
+<section class="view ai" id="ai-visie" data-pijler="programma">
+  <div class="band hero aihero"><div class="wrap held">
+    <div>
+      <nav class="kruimel" aria-label="Kruimelpad"><a href="#programma">Programma</a> <span aria-hidden="true">›</span> <span>Onze AI-visie</span></nav>
+      <p class="badge licht">AI is een capaciteit, geen identiteit</p>
+      <h1 id="aiTitel"></h1>
+      <p class="lead aivraag" id="aiVraag"></p>
+      <p id="aiIntro"></p>
+      <div class="rij"><a class="btn vol" href="#ai-chaos">Ontdek chaOS</a><a class="btn" href="#ai-pijnen">Wat er op ons afkomt</a></div>
+    </div>
+    <svg class="aiveld" id="aiVeld" viewBox="-200 -200 400 400" role="img" aria-labelledby="aiVeldTitel"><title id="aiVeldTitel">Een gedeeld veld: warme punten voor menselijke intelligentie en blauwe voor artificiële, die rond één kern samen groeien</title></svg>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <nav class="band sub scroll" aria-label="Op deze pagina"><div class="wrap rij">
+    <a href="#ai-identiteit">Wat blijft</a><a href="#ai-pijnen">Wat er op ons afkomt</a><a href="#ai-spanningen">Drie spanningen</a><a href="#ai-chaos">chaOS</a><a href="#ai-samen">Samen aan het werk</a><a href="#ai-vandaag">Vandaag en morgen</a>
+  </div></nav>
+
+  <div class="band" id="ai-identiteit"><div class="wrap">
+    <div class="twee">
+      <div><h2>Wat blijft, terwijl AI verandert</h2></div>
+      <div><p>AI-technologie zal evolueren. De maatschappelijke uitdagingen zullen veranderen. Onze identiteit blijft overeind. Ze vertrekt van ons gedachtegoed, <q data-motto></q>, en van <a href="#principes">onze dertien principes</a>.</p><p class="klein" id="aiGrens"></p></div>
+    </div>
     <ul class="identiteit">
       <li><span data-icoon="mensen"></span><b>De mens</b><span>als uitgangspunt</span></li>
       <li><span data-icoon="kompas"></span><b>Principes</b><span>als kompas</span></li>
@@ -165,12 +178,52 @@
     </ul>
   </div></div>
 
-  <div class="band zacht"><div class="wrap twee">
+  <div class="band zacht" id="ai-pijnen"><div class="wrap">
+    <h2>Wat er op ons afkomt</h2>
+    <p id="aiPijnIntro"></p>
+    <div class="pijnen" id="aiPijnen"></div>
+    <p class="pijnslot" id="aiPijnSlot"></p>
+  </div></div>
+
+  <div class="band" id="ai-spanningen"><div class="wrap">
+    <h2>Drie spanningen, geen vijanden</h2>
+    <p>We zetten deze krachten niet tegenover elkaar. We zoeken waar ze elkaar versterken, binnen duidelijke grenzen.</p>
+    <div class="aispanningen" id="aiSpanningen"></div>
+  </div></div>
+
+  <div class="band donker" id="ai-chaos"><div class="wrap">
+    <h2>Ontdek chaOS</h2>
+    <p id="aiChaosIntro"></p>
+    <div class="chaos">
+      <svg class="constellatie" id="aiConstellatie" viewBox="-230 -215 460 440" role="img" aria-labelledby="aiConTitel"><title id="aiConTitel">Vijf gelijkwaardige systemen in één veld, onderling verbonden: Fountain of Love, The Lantern Library, The Trust Spine, Bee Hive en Vioras</title></svg>
+      <ul class="chaoslijst" id="aiSystemen" aria-label="De vijf systemen van chaOS"></ul>
+    </div>
+    <p class="klein" id="aiChaosNaam"></p>
+    <p class="klein" id="aiFuncties"></p>
+  </div></div>
+
+  <div class="band" id="ai-samen"><div class="wrap twee">
+    <div>
+      <h2>Samen aan het werk</h2>
+      <p class="aivoorbeeld" id="aiSamenVraag"></p>
+      <p id="aiSamenSlot"></p>
+      <p class="klein">Zie het in kleine vorm werken in ons <a href="#laboratorium">Open Laboratorium</a>, of lees wat we willen veranderen in <a href="#programmapunten">ons programma</a>.</p>
+    </div>
+    <ol class="samenrollen" id="aiSamen"></ol>
+  </div></div>
+
+  <div class="band zacht" id="ai-vandaag"><div class="wrap">
+    <h2>Vandaag en morgen</h2>
+    <p>Wat er al is, en wat nog niet. Ook hier passen we toe wat we van anderen vragen.</p>
+    <ol class="lagen" id="aiLagen"></ol>
+    <p class="klein" id="aiRelatie"></p>
+  </div></div>
+
+  <div class="band"><div class="wrap twee">
     <div><h2>Het debat openen</h2></div>
     <div>
-      <p>Hier delen we binnenkort onze visie op AI: wat het een democratie kan bijbrengen, waar de grenzen liggen en welke vragen we nog niet kunnen beantwoorden. Geen afgewerkt standpunt, wel een vertrekpunt voor een open gesprek.</p>
-      <p class="klein">Deze pagina is een eerste aanzet. Een volgende versie vult haar verder in.</p>
-      <p class="contactnoot" data-contact-noot hidden>Wil je nu al meedenken? <a data-contact-link href="#">Stuur ons je gedachten</a>.</p>
+      <p>Dit is geen afgewerkt standpunt. Het is een vertrekpunt voor een open gesprek: over wat AI een democratie kan bijbrengen, waar de grenzen liggen en welke vragen we nog niet kunnen beantwoorden.</p>
+      <p class="contactnoot" data-contact-noot hidden>Wil je meedenken? <a data-contact-link href="#">Stuur ons je gedachten</a>.</p>
       <div class="rij"><a class="btn" href="#programmapunten">Terug naar het programma</a></div>
     </div>
   </div></div>
@@ -529,27 +582,29 @@
 
 <datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261219u"></script>
-<script src="config/principes.js?v=20261219u"></script>
-<script src="config/systemen.js?v=20261219u"></script>
-<script src="config/programma.js?v=20261219u"></script>
-<script src="config/onderzoek.js?v=20261219u"></script>
-<script src="config/verkiezingen.js?v=20261219u"></script>
-<script src="config/bronnen.js?v=20261219u"></script>
-<script src="config/collectief.js?v=20261219u"></script>
-<script src="config/governance.js?v=20261219u"></script>
-<script src="config/beleidsdomeinen.js?v=20261219u"></script>
-<script src="data/gemeenten-kieskringen.js?v=20261219u"></script>
-<script src="data/fictief-geldstromen.js?v=20261219u"></script>
-<script src="data/publieke-geldstromen.js?v=20261219u"></script>
-<script src="data/fictief-bijdragen.js?v=20261219u"></script>
-<script src="js/iconen.js?v=20261219u"></script>
-<script src="js/componenten.js?v=20261219u"></script>
-<script src="js/experimenten/collectief.js?v=20261219u"></script>
-<script src="js/experimenten/geldstromen.js?v=20261219u"></script>
-<script src="js/lab/collectieve-intelligentie.js?v=20261219u"></script>
-<script src="js/opvolging/statuten.js?v=20261219u"></script>
-<script src="js/programma/beleidsmatrix.js?v=20261219u"></script>
-<script src="js/app.js?v=20261219u"></script>
+<script src="config.js?v=20261219z"></script>
+<script src="config/principes.js?v=20261219z"></script>
+<script src="config/systemen.js?v=20261219z"></script>
+<script src="config/programma.js?v=20261219z"></script>
+<script src="config/onderzoek.js?v=20261219z"></script>
+<script src="config/verkiezingen.js?v=20261219z"></script>
+<script src="config/bronnen.js?v=20261219z"></script>
+<script src="config/collectief.js?v=20261219z"></script>
+<script src="config/governance.js?v=20261219z"></script>
+<script src="config/beleidsdomeinen.js?v=20261219z"></script>
+<script src="data/gemeenten-kieskringen.js?v=20261219z"></script>
+<script src="data/fictief-geldstromen.js?v=20261219z"></script>
+<script src="data/publieke-geldstromen.js?v=20261219z"></script>
+<script src="data/fictief-bijdragen.js?v=20261219z"></script>
+<script src="js/iconen.js?v=20261219z"></script>
+<script src="js/componenten.js?v=20261219z"></script>
+<script src="js/experimenten/collectief.js?v=20261219z"></script>
+<script src="js/experimenten/geldstromen.js?v=20261219z"></script>
+<script src="js/lab/collectieve-intelligentie.js?v=20261219z"></script>
+<script src="js/opvolging/statuten.js?v=20261219z"></script>
+<script src="js/programma/beleidsmatrix.js?v=20261219z"></script>
+<script src="config/chaos.js?v=20261219z"></script>
+<script src="js/ai/chaos.js?v=20261219z"></script>
+<script src="js/app.js?v=20261219z"></script>
 </body>
 </html>

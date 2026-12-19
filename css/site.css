@@ -450,3 +450,69 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .systemen li>span:last-child{font-size:15px}
 @media(prefers-reduced-motion:reduce){.cel{transition:none}}
 .chip.stil{cursor:default}
+
+/* ---------- Programma › AI-visie: portaal en de vijf systemen van chaOS ----------
+   Elk systeem heeft een eigen accent in --sys (uit config/chaos.js); de rest volgt de site. */
+.ai{--sys:var(--blauw)}
+.ai,.ai [style*="--sys"]{--sys-tekst:light-dark(color-mix(in srgb,var(--sys) 72%,#000),color-mix(in srgb,var(--sys) 55%,#fff))}
+.badge .ic{width:16px;height:16px;vertical-align:-3px}
+.aivraag{font-family:Figtree,sans-serif;font-weight:600}
+.aiveld,.sysvisual{width:100%;max-width:440px;height:auto;justify-self:center;overflow:visible}
+.aiveld text,.sysvisual text{font:600 12.5px Figtree,Inter,sans-serif;fill:#fff;text-anchor:middle}
+.aiveld .legende-svg text{text-anchor:start;opacity:.9}
+.sysvisual{stroke:#fff}.sysvisual text{stroke:none}.sysvisual .lbl{opacity:.88}
+#ai-identiteit .identiteit{margin-top:20px}
+.pijnen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:18px 0}
+.pijn{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.pijn p{margin:0}.pijn .gevolg{font-weight:600}.pijn .visielink{margin-top:auto}
+.pijnketen{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.pijnketen li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--zacht);border:1px solid var(--lijn)}
+.pijnketen li+li::before{content:"→";margin:0 6px 0 -2px;color:var(--accent-tekst)}
+.pijnketen li:last-child{border-color:var(--accent);color:var(--accent-tekst);font-weight:600}
+.pijnslot{font:600 clamp(18px,1.8vw,21px)/1.45 Figtree,sans-serif;max-width:62ch;border-left:4px solid var(--accent);padding-left:16px;margin:8px 0 0}
+.aispanningen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
+.aispanningen .spanning,.chaossysteem .spanning{background:var(--kaart);border:1.5px solid var(--lijn)}
+.chaos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin:14px 0 18px}
+@media(max-width:900px){.chaos{grid-template-columns:minmax(0,1fr)}}
+.constellatie{width:100%;max-width:520px;height:auto;justify-self:center;overflow:visible}
+.constellatie .verbindingen line,.samenveld .verbindingen line{stroke:currentColor;stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:4 5}
+.constellatie text{text-anchor:middle;font-family:Figtree,Inter,sans-serif;fill:#eef3f1}
+.constellatie .naam{font-size:15px;font-weight:800}.constellatie .kern{font-size:12px;opacity:.8}
+.constellatie .chaosnaam{font-size:20px;font-weight:800;opacity:.9}
+.constellatie .knoop circle{transition:fill-opacity .2s}.constellatie .knoop:hover circle,.constellatie .knoop:focus-visible circle{fill-opacity:.42}
+.constellatie .knoop:focus-visible{outline:none}.constellatie .knoop:focus-visible circle{stroke-width:4}
+.chaoslijst,.samenrollen,.sysrelaties{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.chaoslijst a{display:grid;grid-template-columns:40px 1fr 20px;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgb(255 255 255/.06);border:1.5px solid rgb(255 255 255/.16);border-left:4px solid var(--sys);text-decoration:none;color:inherit}
+.chaoslijst a:hover,.chaoslijst a:focus-visible{background:rgb(255 255 255/.12)}
+.chaoslijst a>span:nth-child(2){display:grid;gap:1px}.chaoslijst b{font:800 16px Figtree,sans-serif}
+.chaoslijst .kern{font-size:13px;color:var(--sys);font-weight:600;filter:brightness(1.25)}.chaoslijst a>span:nth-child(2)>span:last-child{font-size:14px;opacity:.85}
+.sysic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sys) 22%,transparent);color:var(--sys)}
+.sysic .ic{width:22px;height:22px}
+.donker .sysic{color:color-mix(in srgb,var(--sys) 60%,#fff)}
+.aivoorbeeld{font:600 19px/1.4 Figtree,sans-serif;border-left:4px solid var(--accent);padding-left:14px}
+.samenveld{width:100%;max-width:300px;height:auto;display:block;margin:16px 0 0;color:var(--ink);overflow:visible}
+.samenveld .burger{fill:var(--kaart);stroke:var(--ink);stroke-width:1.5}
+.samenrollen li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:12px 14px}
+.samenrollen a{color:inherit}.samenrollen .sysic,.sysrelaties .sysic{color:var(--sys-tekst,var(--sys))}
+.lagen{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.lagen li{display:grid;gap:6px;justify-items:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:16px}
+.lagen b{font:800 17px Figtree,sans-serif}.lagen li>span:last-child{font-size:15px;color:var(--mute)}
+.aistatus{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin:4px 0 10px}
+.aistatus.st-werkend,.aistatus.st-prototype{color:var(--kleur-tekst)}.aistatus.st-bouwsteen{color:var(--blauw-tekst)}
+.aistatus.st-visie,.aistatus.st-gedachtegoed{color:var(--accent-tekst);border-style:dashed}
+.hero .aistatus{color:#fff}
+.syshero{background:linear-gradient(125deg,color-mix(in srgb,var(--sys) 55%,#0d2a33) 0%,color-mix(in srgb,var(--sys) 22%,#12324a) 95%)}
+.chaossysteem h2{font-size:clamp(23px,2.6vw,30px)}
+.sysgedrag{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.sysgedrag li{display:grid;gap:2px;background:var(--kaart);border:1.5px solid var(--lijn);border-top:3px solid var(--sys);border-radius:12px;padding:12px 14px}
+.sysgedrag b{font-family:Figtree,sans-serif}.sysgedrag span{font-size:14.5px;color:var(--mute)}
+.sysvoorbeeld{background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:0 var(--r) var(--r) 0;padding:18px 20px}
+.sysvoorbeeld h3{margin-top:0}.sysvoorbeeld p{margin:0}
+.sysgrenzen{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sysgrenzen li{display:grid;grid-template-columns:24px 1fr;gap:10px}.sysgrenzen .ic{color:var(--sys-tekst);margin-top:2px}
+.sysrelaties{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.sysrelaties a{display:grid;gap:6px;justify-items:start;height:100%;background:var(--kaart);border:1.5px solid var(--lijn);border-top:3px solid var(--sys);border-radius:14px;padding:16px;text-decoration:none;color:inherit}
+.sysrelaties a:hover{border-color:var(--sys)}.sysrelaties b{font-family:Figtree,sans-serif}.sysrelaties a>span:last-child{font-size:14.5px;color:var(--mute)}
+.syslinks{margin:0 0 14px;padding-left:1.1em;display:grid;gap:6px}
+.chaossysteem .donker .klein{max-width:62ch}.chaossysteem .donker a:not(.btn){color:#fff}
+@media(prefers-reduced-motion:reduce){.constellatie .knoop circle{transition:none}}

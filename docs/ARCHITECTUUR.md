@@ -16,6 +16,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `config/beleidsdomeinen.js` | Beleidsmatrix: vijf domeinen, dertig kruispunten, uitgewerkte beleidsexperimenten |
 | | `config/collectief.js` | Visiepagina collectieve intelligentie: spanningsveld, schalen, registers, spelregels, open vragen |
 | | `config/governance.js` | Groeiend observatorium (Opvolging) en het soevereiniteitskompas achter de statuten |
+| | `config/chaos.js` | AI-visie: pijnen, spanningen, de vijf systemen van chaOS (stabiele ids, inhoud, relaties, werkelijke status) en bronnen |
 | Data | `data/gemeenten-kieskringen.js` | 565 gemeenten met kieskring en kaartvormen (gegenereerd) |
 | | `data/fictief-bijdragen.js` | Fictieve bijdragen voor het experiment collectieve intelligentie |
 | | `data/fictief-geldstromen.js` | Fictieve gegevens voor de demonstratie geldstromen |
@@ -28,6 +29,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `js/lab/*.js` | Subpagina's van het laboratorium (niet in het hoofdmenu) |
 | | `js/programma/*.js` | Subpagina's van het programma, zoals de beleidsmatrix (`#beleidsdomeinen`) |
 | | `js/opvolging/*.js` | Subpagina's van de opvolging (niet in het hoofdmenu) |
+| | `js/ai/chaos.js` | Portaal `#ai-visie` en de vijf onepagers `#ai-<id>` uit één sjabloon, met hun tekeningen |
 | | `lab/` | De labo-omgeving: een aparte app met eigen navigatie, zie `lab/docs/architecture.md` |
 | | `js/experimenten/*.js` | De experimenten van het laboratorium, elk in een eigen bestand |
 | | `js/app.js` | Identiteit toepassen, de vier pijlers tekenen, routing |

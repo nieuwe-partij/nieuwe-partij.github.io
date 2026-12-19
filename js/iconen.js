@@ -1,0 +1,43 @@
+/*
+ * Eén lijnstijl voor alle iconen: 24×24, lijn 1.75, ronde uiteinden, kleur volgt de tekst.
+ * Visuele grammatica: programma = boek, teken = handtekening, opvolging = grafiek,
+ * laboratorium = kolf, principes = kompas, mediatie = driehoek, governance = oog, evolutie = spiraal.
+ */
+const ICOON_PADEN = {
+  boek: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
+  handtekening: '<path d="M3 17c2.5 0 3.5-9 6-9 2 0 0 7 2.5 7 1.5 0 2-3 3.5-3 1.2 0 1 2 2.5 2H21"/><path d="M3 20.5h18"/>',
+  grafiek: '<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5L19 8"/><circle cx="19" cy="8" r="1"/>',
+  kolf: '<path d="M9.5 3.5h5M10.5 3.5v5.5L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L13.5 9V3.5"/><path d="M7.5 14.5h9"/>',
+  kompas: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/>',
+  driehoek: '<path d="M12 4l8.5 15h-17L12 4Z"/><circle cx="12" cy="13.5" r="1.6"/>',
+  oog: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  spiraal: '<path d="M12 12a1.5 1.5 0 0 1 1.5 1.5A3 3 0 0 1 10.5 16.5a4.5 4.5 0 0 1-4.5-4.5A6 6 0 0 1 12 6a7.5 7.5 0 0 1 7.5 7.5"/>',
+  pijl: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  klok: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  link: '<path d="M10 14l4-4M9 7.5 10.5 6a3.5 3.5 0 0 1 5 5L14 12.5M15 16.5 13.5 18a3.5 3.5 0 0 1-5-5L10 11.5"/>',
+  hand: '<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 9.5V4.5a1.5 1.5 0 0 1 3 0V10M14 9.5V6a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7-6 7S6 17.5 5 15l-1.5-3a1.4 1.4 0 0 1 2.3-1.5L8 13"/>',
+  mensen: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.5 2.5-5.5 5.5-5.5s5 2 5.5 5.5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 13.6c2.6-.4 4.5 1.4 5 4.4"/>',
+  ster: '<path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7L12 4.5Z"/>',
+  /* principes */
+  zon: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>',
+  veer: '<path d="M20 4C12 4 6.5 9 5.5 17.5L4 20"/><path d="M20 4c0 6-3 11.5-10 13M13.5 7.5 9 12M17 9.5h-5"/>',
+  zuil: '<path d="M4.5 6.5 12 3l7.5 3.5M5 8.5h14M7 8.5v9M12 8.5v9M17 8.5v9M4 20.5h16M5 17.5h14"/>',
+  brug: '<path d="M2.5 17h19M4 17V9M20 17V9M4 9c3 4.5 13 4.5 16 0M8 12v5M12 13v4M16 12v5"/>',
+  anker: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13.5M8 10.5h8M4.5 13.5c0 4 3.5 7 7.5 7s7.5-3 7.5-7"/>',
+  weegschaal: '<path d="M12 4v16M7.5 20.5h9M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z"/>',
+  lamp: '<path d="M9 17.5h6M10 20.5h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1.2-1 2v1h-5v-1c0-.8-.4-1.5-1-2Z"/>',
+  blad: '<path d="M5 19C5 10 10 4.5 19.5 4.5 19.5 14 14 19 5 19Z"/><path d="M5 19 13 11"/>',
+  venster: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>',
+  ringen: '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+  vonk: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2L12 8.5Z"/>',
+  stenen: '<ellipse cx="12" cy="18" rx="7" ry="2.5"/><ellipse cx="12" cy="12.2" rx="5" ry="2.2"/><ellipse cx="12" cy="7" rx="3" ry="1.8"/>',
+  cirkels: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+};
+
+/* Geeft een inline SVG; decoratief tenzij er een label is. */
+function icoon(naam, label) {
+  const pad = ICOON_PADEN[naam] || ICOON_PADEN.ster;
+  const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+  return `<svg class="ic" viewBox="0 0 24 24" ${a11y} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${pad}</svg>`;
+}

@@ -1,0 +1,268 @@
+/*
+ * Gedrag van de site: identiteit toepassen, de vier pijlers tekenen, routing.
+ * Alle inhoud komt uit config.js, config/*.js en data/*.js.
+ */
+{
+const $ = id => document.getElementById(id);
+const alle = sel => document.querySelectorAll(sel);
+
+/* ---------- 1. Identiteit ---------- */
+const root = document.documentElement.style;
+root.setProperty('--kleur', PARTIJ.kleur);
+root.setProperty('--accent', PARTIJ.accent);
+root.setProperty('--blauw', PARTIJ.blauw);
+root.setProperty('--lab', PARTIJ.labKleur);
+document.title = PARTIJ.naam;
+alle('[data-naam]').forEach(e => e.textContent = PARTIJ.naam);
+alle('[data-status]').forEach(e => e.textContent = e.closest('.badge') ? 'Partij ' + PARTIJ.status : PARTIJ.status);
+alle('[data-motto]').forEach(e => e.textContent = PARTIJ.motto);
+alle('[data-actueel]').forEach(e => e.textContent = datum(PARTIJ.laatsteActualisatie));
+alle('#logoMerk,[data-logo-merk]').forEach(e => {
+  if (PARTIJ.logo) e.innerHTML = `<img src="${esc(PARTIJ.logo)}" alt="">`; else e.textContent = PARTIJ.initiaal;
+});
+if (PARTIJ.contact) alle('[data-contact]').forEach(e => e.textContent = PARTIJ.contact);
+if (TECHNIEK.privacyverklaring) alle('[data-privacy]').forEach(e => e.innerHTML = `<a href="${esc(TECHNIEK.privacyverklaring)}">Privacyverklaring</a>`);
+alle('[data-broncode]').forEach(e => e.href = TECHNIEK.broncode);
+alle('[data-sjabloon]').forEach(e => e.href = TECHNIEK.sjabloon);
+const vulIconen = () => alle('[data-icoon]:empty').forEach(e => e.innerHTML = icoon(e.dataset.icoon));
+vulIconen();
+
+/* Spiraalmotief: een gulden spiraal als achtergrond van de hero. */
+(() => {
+  const b = 0.30635, pts = [];
+  for (let t = 0; t < 4.2 * Math.PI; t += 0.05) { const r = 3 * Math.exp(b * t); pts.push([200 + r * Math.cos(t), 200 + r * Math.sin(t)]); }
+  $('spiraalPad').setAttribute('d', 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'));
+})();
+
+/* ---------- 2. Tellingen en kaart ---------- */
+let verkiezing = 'kamer';
+let gekozenKK = null;
+const telling = k => GEVERIFIEERD.stand[k] || 0;
+const drempel = k => KK[k][verkiezing];
+const actieveKK = () => Object.keys(KK).filter(drempel);
+
+const GEM = new Map(GEMEENTEN.map(([n, k]) => [n.toLowerCase(), k]));
+$('gemLijst').innerHTML = GEMEENTEN.map(([n]) => `<option value="${esc(n)}">`).join('');
+const kieskringVan = v => {
+  v = (v || '').trim().toLowerCase();
+  if (GEM.has(v)) return GEM.get(v);
+  for (const [n, k] of GEM) if (n.split(/ \/ | \(/)[0] === v) return k;
+  return null;
+};
+
+const naarXY = ([lon, lat]) => [(lon - 2.5) * Math.cos(50.5 * Math.PI / 180) * 100, (51.55 - lat) * 100];
+const VORM = VORMEN.map(f => {
+  let d = '', sx = 0, sy = 0, c = 0;
+  f.polys.forEach(p => p.forEach(r => { d += r.map((pt, i) => { const [x, y] = naarXY(pt); sx += x; sy += y; c++; return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join('') + 'Z'; }));
+  return { id: f.id, d, cx: sx / c, cy: sy / c };
+});
+const KADER = (() => {
+  let a = [1e9, 1e9, -1e9, -1e9];
+  VORMEN.forEach(f => f.polys.forEach(p => p[0].forEach(pt => { const [x, y] = naarXY(pt); a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)]; })));
+  return `${(a[0] - 4).toFixed(1)} ${(a[1] - 4).toFixed(1)} ${(a[2] - a[0] + 8).toFixed(1)} ${(a[3] - a[1] + 8).toFixed(1)}`;
+})();
+const LABEL = { BRU: [0, 1], VBR: [22, 2], WBR: [0, 4], OVL: [-2, 4], WVL: [2, 4], ANT: [4, 4] };
+const kort = n => n.replace('-Hoofdstad', '').replace('-Vlaanderen', '-Vl.').replace('-Brabant', '-Br.');
+const kleurVan = k => {
+  const g = drempel(k);
+  if (!g) return 'var(--k3)';
+  const t = telling(k);
+  if (t >= g) return 'var(--accent)';
+  if (!t) return 'var(--k0)';
+  return `color-mix(in srgb, var(--kleur) ${Math.round(25 + 75 * t / g)}%, var(--k0))`;
+};
+function tekenKaart(svg, metLabels) {
+  svg.setAttribute('viewBox', KADER);
+  svg.innerHTML = VORM.map(v => `<path d="${v.d}" data-k="${v.id}" fill="${kleurVan(v.id)}" class="${gekozenKK === v.id ? 'gekozen' : ''}"><title>${esc(KK[v.id].n)}: ${fmt(telling(v.id))}${drempel(v.id) ? ' van ' + drempel(v.id) : ' (n.v.t.)'}</title></path>`).join('') +
+    (metLabels ? VORM.map(v => { const o = LABEL[v.id] || [0, 0]; return `<text x="${(v.cx + o[0]).toFixed(1)}" y="${(v.cy + o[1]).toFixed(1)}" text-anchor="middle" class="${v.id === 'BRU' ? 's' : ''}">${esc(kort(KK[v.id].n))}</text>`; }).join('') : '');
+}
+const gehaald = () => actieveKK().filter(k => telling(k) >= drempel(k)).length;
+const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n) => s + n, 0);
+
+/* ---------- 3. Programma ---------- */
+let gekozenPrincipe = PRINCIPES[0].id;
+function tekenPrincipes() {
+  $('principesRooster').innerHTML = PRINCIPES.map((p, i) => PrincipleCard(p, i + 1, p.id === gekozenPrincipe)).join('');
+  const p = principe(gekozenPrincipe);
+  const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
+  $('principeDetail').innerHTML = `${icoon(p.icoon)}<h3>${esc(p.naam)}</h3><p>${esc(p.betekenis)}</p>
+    <dl><dt>Concreet in de samenleving</dt><dd>${esc(p.toepassing)}</dd>
+    <dt>In ons programma</dt><dd>${punten.length ? punten.map(pp => `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>`).join(', ') : 'Een algemeen principe, niet aan één programmapunt gebonden.'}</dd></dl>`;
+}
+function kiesPrincipe(id, scroll) {
+  gekozenPrincipe = id;
+  tekenPrincipes();
+  if (scroll) {
+    if (location.hash !== '#principes') history.pushState(null, '', '#principes');
+    toonView('programma');
+    $('principes').scrollIntoView();
+  }
+}
+$('principesRooster').addEventListener('click', e => { const b = e.target.closest('[data-principe]'); if (b) kiesPrincipe(b.dataset.principe, false); });
+document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
+tekenPrincipes();
+$('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
+$('spanningen').innerHTML = SPANNINGEN.map(([a, b, t]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}</p></div>`).join('');
+
+function tekenHero() {
+  verkiezing = 'kamer';
+  tekenKaart($('heroKaart'), false);
+  const n = totaalGeverifieerd();
+  $('heroStand').textContent = n
+    ? `${fmt(n)} geverifieerde handtekeningen · ${gehaald()} van ${actieveKK().length} kieskringen boven de drempel`
+    : `Nog geen geverifieerde handtekeningen. 0 van ${actieveKK().length} kieskringen. Bekijk de stand →`;
+}
+
+/* ---------- 4. Teken ---------- */
+$('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelijk ? 'wettelijk' : ''}"><b>${esc(v.titel)}</b><p>${esc(v.uitleg)}</p><p class="klein">${esc(v.gewicht)}</p>${v.beschikbaar ? StatusIndicator('gedaan', 'stand', 'Mogelijk') : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
+
+function kkPaneel(el, k) {
+  if (!k) { el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`; return; }
+  const g = KK[k].kamer, t = telling(k), link = MARTINE[k];
+  el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>${esc(KK[k].n)}</h2>
+    <span class="groot">${fmt(g)}</span><span>handtekeningen nodig voor de Kamer</span>
+    <span class="balk" style="margin:14px 0"><i style="width:${Math.min(100, t / g * 100)}%"></i></span>
+    <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : 'Onze lijst staat nog niet in Martine.'}</p>`;
+}
+kkPaneel($('tPaneel'), null);
+kkPaneel($('iPaneel'), null);
+
+const tGem = $('tGemeente');
+tGem.addEventListener('input', () => {
+  const k = kieskringVan(tGem.value);
+  kkPaneel($('tPaneel'), k);
+  $('tGemInfo').textContent = k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.';
+});
+
+/* Tekenvlak */
+const pad = $('tPad'), ctx = pad.getContext('2d');
+let tekent = false;
+const pasAan = () => {
+  const r = pad.getBoundingClientRect();
+  if (!r.width) return;
+  pad.width = r.width * devicePixelRatio; pad.height = r.height * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  Object.assign(ctx, { lineWidth: 2.4, lineCap: 'round', strokeStyle: getComputedStyle(document.body).color });
+};
+const padWaarnemer = new ResizeObserver(pasAan);
+padWaarnemer.observe(pad);
+const positie = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+pad.addEventListener('pointerdown', e => { tekent = true; pad.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...positie(e)); });
+pad.addEventListener('pointermove', e => { if (tekent) { ctx.lineTo(...positie(e)); ctx.stroke(); } });
+pad.addEventListener('pointerup', () => tekent = false);
+const wisPad = () => ctx.clearRect(0, 0, pad.width, pad.height);
+$('tWis').addEventListener('click', wisPad);
+
+/* Demonstratie: valideert, maar verstuurt en bewaart niets zolang er geen backend is. */
+$('fTeken').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim(), jaar: +$('tJaar').value };
+  const k = kieskringVan(tGem.value), nu = new Date().getFullYear(), fouten = [];
+  if (!v.voornaam || !v.naam) fouten.push('Vul je voornaam en naam in.');
+  if (!k) fouten.push('Kies je gemeente uit de lijst.');
+  if (!/^\S+@\S+\.\S+$/.test(v.mail)) fouten.push('Controleer je e-mailadres.');
+  if (!(v.jaar > 1900 && v.jaar <= nu)) fouten.push('Vul een geldig geboortejaar in.');
+  $('tFout').textContent = fouten.join(' ');
+  if (fouten.length) return;
+  const melding = $('tResultaat');
+  melding.hidden = false;
+  melding.innerHTML = TECHNIEK.backend
+    ? '<b>Bedankt.</b> Je krijgt een e-mail om je steun te bevestigen.'
+    : `<b>Het formulier werkt.</b> In de echte versie telt je belofte mee in de kieskring ${esc(KK[k].n)} nadat je ze per e-mail bevestigt, en sturen we je de link naar Martine. Nu is er niets verstuurd of bewaard.`;
+  $('fTeken').reset(); wisPad(); kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
+  melding.scrollIntoView({ block: 'nearest' });
+});
+
+/* itsme-demonstratie: geen echte authenticatie, niets bewaard. */
+let iKK = null;
+const stap = n => ['s1', 's2', 's3'].forEach((s, i) => { $(s).classList.toggle('actief', i === n - 1); $(s).classList.toggle('klaar', i < n - 1); });
+$('iGemeente').addEventListener('input', e => { iKK = kieskringVan(e.target.value); kkPaneel($('iPaneel'), iKK); $('iGemInfo').textContent = iKK ? `Kieskring ${KK[iKK].n}.` : ''; });
+$('iVerder').addEventListener('click', () => {
+  if (!iKK) { $('iGemInfo').textContent = 'Kies je gemeente uit de lijst.'; return; }
+  stap(2); $('iItsme').disabled = false; $('iItsme').focus();
+});
+$('iItsme').addEventListener('click', () => {
+  $('iGsm').hidden = false; $('iItsme').disabled = true;
+  $('iGsmTekst').textContent = 'Demonstratie: in de echte versie bevestig je hier in de itsme-app.';
+  setTimeout(() => {
+    $('iGsmTekst').textContent = 'Gesimuleerd. Er is niets met itsme uitgewisseld.';
+    stap(3);
+    const link = MARTINE[iKK];
+    if (link) { $('iMartine').href = link; $('iMartine').textContent = 'Teken officieel in Martine'; $('iMartineNoot').textContent = ''; }
+    $('iS3').textContent = `Teken de lijst van ${PARTIJ.naam} in de kieskring ${KK[iKK].n} in Martine, de toepassing van FOD Binnenlandse Zaken. Daar log je zelf in met itsme of eID.`;
+  }, 1500);
+});
+
+/* ---------- 5. Opvolging ---------- */
+const alleItems = VEREISTEN.flatMap(g => g.items);
+function tekenOpvolging() {
+  const n = totaalGeverifieerd(), ks = actieveKK();
+  const nodig = ks.reduce((s, k) => s + drempel(k), 0);
+  $('oLead').textContent = n
+    ? `${fmt(n)} geverifieerde handtekeningen, bijgewerkt op ${datum(GEVERIFIEERD.bijgewerkt)} (${GEVERIFIEERD.bron}).`
+    : 'De verzameling van handtekeningen is nog niet gestart. Hier zie je wat ervoor nodig is en hoe ver we staan.';
+  $('oCijfers').innerHTML = [
+    [fmt(n), 'geverifieerde handtekeningen'],
+    [`${gehaald()} / ${ks.length}`, 'kieskringen boven de drempel'],
+    [fmt(nodig), `handtekeningen nodig (${verkiezing === 'kamer' ? 'Kamer' : 'Vlaams Parlement'})`],
+    [`${alleItems.filter(v => v.status === 'gedaan').length} / ${alleItems.length}`, 'vereisten afgerond']
+  ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('oActueel').textContent = `Inhoud laatst nagekeken op ${datum(PARTIJ.laatsteActualisatie)}. Wettelijke regels zoals ze golden voor ${REGELS_GELDIG_VOOR}.`;
+  tekenKaart($('oKaart'), true);
+  const volgorde = Object.keys(KK).sort((a, b) => (drempel(b) ? 1 : 0) - (drempel(a) ? 1 : 0) || drempel(b) - drempel(a) || KK[a].n.localeCompare(KK[b].n));
+  $('oRijen').innerHTML = volgorde.map(k => ProgressIndicator({ label: KK[k].n, waarde: telling(k), doel: drempel(k), sleutel: k, gekozen: k === gekozenKK })).join('');
+  if (gekozenKK) {
+    const g = drempel(gekozenKK), t = telling(gekozenKK);
+    $('oSelNaam').textContent = KK[gekozenKK].n;
+    $('oSelTekst').textContent = !g ? 'Geen kieskring voor deze verkiezing.' : t >= g ? `Drempel gehaald: ${fmt(t)} van ${fmt(g)}.` : `${fmt(t)} van de ${fmt(g)} nodige handtekeningen. Nog ${fmt(g - t)} te gaan.`;
+  } else {
+    $('oSelNaam').textContent = 'Alle kieskringen';
+    $('oSelTekst').textContent = 'Kies een kieskring op de kaart of in de lijst.';
+  }
+  $('oTelNoot').textContent = GEVERIFIEERD.bijgewerkt
+    ? `Geverifieerde steun volgens ${GEVERIFIEERD.bron}, bijgewerkt op ${datum(GEVERIFIEERD.bijgewerkt)}.`
+    : 'We tonen alleen geverifieerde handtekeningen: geteld in Martine of door de gemeente gecontroleerd. Er zijn er nog geen.';
+  $('oDrempelBron').innerHTML = EvidenceReference(DREMPEL_BRON[verkiezing]);
+}
+const kiesKK = k => { gekozenKK = gekozenKK === k ? null : k; tekenOpvolging(); };
+$('oKaart').addEventListener('click', e => { const k = e.target.dataset?.k; if (k) kiesKK(k); });
+$('oRijen').addEventListener('click', e => { const r = e.target.closest('[data-k]'); if (r) kiesKK(r.dataset.k); });
+$('oRijen').addEventListener('keydown', e => { const r = e.target.closest('[data-k]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); kiesKK(r.dataset.k); } });
+alle('#kieskringen .seg button').forEach(b => b.addEventListener('click', () => {
+  verkiezing = b.dataset.el;
+  alle('#kieskringen .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  tekenOpvolging();
+}));
+$('oRegelsNoot').textContent = `De vereisten zoals ze golden voor ${REGELS_GELDIG_VOOR}. De FOD Binnenlandse Zaken werkt ze bij voor 2029; we controleren ze opnieuw zodra die versie verschijnt. De status toont onze werkelijke stand.`;
+$('oVereisten').innerHTML = VEREISTEN.map(g => `<section><div class="kop-ic">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3></div><ul>${g.items.map(VereisteItem).join('')}</ul></section>`).join('');
+$('oDeadlines').innerHTML = DEADLINES.map(d => `<li><b>${esc(d.wat)}</b>${esc(d.wanneer)}${d.bron ? '<br>' + EvidenceReference(d.bron) : ''}</li>`).join('');
+const STAND_ICOON = { gedaan: 'vink', bezig: 'klok', open: 'spiraal' };
+$('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND[s])}<span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('');
+$('oBronnen').innerHTML = Object.keys(BRONNEN).map(EvidenceReference).join('');
+
+/* ---------- 6. Laboratorium ---------- */
+$('lNiveaus').innerHTML = KENNISNIVEAUS.map(([n, u]) => `<li><b>${esc(n)}</b><span>${esc(u)}</span></li>`).join('');
+$('lLijnen').innerHTML = ONDERZOEK.map(ResearchCard).join('');
+
+/* De experimenten staan in js/experimenten/. */
+
+/* ---------- 7. Routing ----------
+ * Een hash is een pijler (#teken) of een anker binnen een pijler (#principes, #lijn-open-bestuur).
+ */
+function toonView(id) {
+  alle('.view').forEach(v => v.classList.toggle('aan', v.id === id));
+  const pijler = $(id).dataset.pijler;
+  alle('nav[aria-label=Hoofdmenu] a').forEach(a => a.toggleAttribute('aria-current', a.dataset.pijler === pijler));
+  if (id === 'programma') tekenHero();
+  if (id === 'opvolging') { verkiezing = document.querySelector('#kieskringen .seg [aria-pressed=true]').dataset.el; tekenOpvolging(); }
+  if (id === 'teken') pasAan();
+}
+function route() {
+  const doel = $(decodeURIComponent(location.hash.slice(1))) || $('programma');
+  const view = doel.classList.contains('view') ? doel : doel.closest('.view') || $('programma');
+  toonView(view.id);
+  if (doel === view) scrollTo(0, 0); else doel.scrollIntoView();
+}
+addEventListener('hashchange', route);
+route();
+}

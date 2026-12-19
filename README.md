@@ -1,80 +1,66 @@
-# Partij-starterkit
+# Een levende democratie
 
-Een kleine, statische website om een nieuwe politieke partij in België op het stembiljet te krijgen. Kopieer hem, zet je eigen naam en kleuren in `config.js`, en je hebt:
+Website van een Belgische politieke partij **in oprichting**. "Een levende democratie" is een werktitel.
 
-- **Programma**: een campagnepagina met kernpunten (voorlopige tekst om te vervangen).
-- **Teken**: een formulier waarmee sympathisanten hun steun geven. Uit de gemeente volgt automatisch de kieskring.
-- **Teken met itsme**: dezelfde stap via itsme, die daarna doorverwijst naar de officiële ondertekening.
-- **Opvolging**: de wettelijke voorwaarden als checklist, een kaart van de kieskringen en de stand per kieskring.
+> I am I, and I want you to be you.
 
-Geen framework, geen build-stap: één HTML-bestand, een configuratiebestand en een databestand.
+De site heeft vier pijlers:
 
-## Belangrijk: wat telt wettelijk wel en niet
+1. **Programma**: waarom we bestaan, onze dertien principes, zes programmapunten en hoe we blijven leren.
+2. **Teken**: waarom een nieuwe partij steun nodig heeft, de vormen van steun, een steunbelofte (demonstratie) en een itsme-route (demonstratie) die naar de officiële toepassing Martine leidt.
+3. **Opvolging**: de oprichting van de partij in alle openheid: voortgang per kieskring, vereisten, deadlines, wat er al is en wat nog niet, met officiële bronnen.
+4. **Open Laboratorium**: onderzoek naar hoe technologie, AI en samenwerking de democratie kunnen versterken, met één demonstratie over publieke geldstromen op fictieve gegevens.
 
-Een handtekening op deze website is **geen geldige voordracht**. Wettelijk tellen alleen:
+Gebouwd op de [Partij-starterkit](https://github.com/nieuwe-partij/template).
 
-1. **Martine**, de onlinetoepassing van FOD Binnenlandse Zaken. Je maakt je lijst daar aan en krijgt een unieke link; kiezers tekenen met eID of itsme.
-2. **Het officiële papieren formulier**, met onder meer het rijksregisternummer. Het gemeentebestuur controleert die handtekeningen voor ze meetellen.
+## Wat deze site vandaag wel en niet doet
 
-Deze site verzamelt dus *steunbeloftes*: mensen van wie je weet in welke kieskring ze stemmen, en die je de officiële link stuurt zodra je lijst in Martine staat. Zet die links in `MARTINE` in `config.js`.
+- **Geen gegevensverzameling.** Er is geen backend en geen privacyverklaring. Het formulier valideert, maar verstuurt en bewaart niets.
+- **Geen echte itsme-koppeling.** De itsme-route is een demonstratie.
+- **Geen voorbeeldtellingen.** De teller toont alleen geverifieerde handtekeningen (geteld in Martine of door de gemeente gecontroleerd). Er zijn er nog geen.
+- **Wettelijke regels van 2024.** De vereisten gelden voor de verkiezingen van 2024 en moeten opnieuw nagekeken worden voor 2029.
 
-## Voorwaarden in het kort (verkiezingen van 2024)
-
-| Kamer: kieskring | Handtekeningen |
-|---|---|
-| Antwerpen, Oost-Vlaanderen, West-Vlaanderen, Vlaams-Brabant, Brussel-Hoofdstad, Henegouwen, Luik | 500 |
-| Limburg, Namen | 400 |
-| Waals-Brabant, Luxemburg | 200 |
-
-- Of steun van 3 uittredende Kamerleden. Vlaams Parlement: 500 per kieskring, 400 in Limburg, of 2 uittredende leden. Europees Parlement, Nederlandstalig kiescollege: 5.000.
-- Per kieskring minstens 1 titularis en 6 opvolgers; de eerste twee kandidaten van verschillend geslacht.
-- Indienen uiterlijk de 56e dag voor de verkiezingen.
-
-De volledige checklist staat op de pagina Opvolging. Controleer alles bij de bron voor je erop rekent; de regels worden bijgewerkt voor 2029:
-[FOD Binnenlandse Zaken](https://verkiezingen.fgov.be/kandidaten/hoe-stel-ik-mij-kandidaat) en [Vlaanderen kiest](https://www.vlaanderen.be/vlaanderen-kiest/kandidaatstelling/hoe-kandidaat-stellen).
-
-## Aan de slag
+## Lokaal bekijken
 
 ```bash
-git clone <url-van-deze-repo> mijn-partij
-cd mijn-partij
 python3 -m http.server 8000
 ```
 
-Open daarna http://localhost:8000. (Rechtstreeks `index.html` openen werkt ook in de meeste browsers.)
+Open http://localhost:8000.
 
-### Aanpassen
+## Aanpassen
 
 | Wat | Waar |
 |---|---|
-| Naam, logo-letter, kleuren, contactadres | `PARTIJ` in `config.js` |
-| Drempels per kieskring | `KK` in `config.js` |
-| Officiële Martine-links per kieskring | `MARTINE` in `config.js` |
-| Checklist met voorwaarden | `CHECK` in `config.js` |
-| Voorbeeldtellingen (vervangen door echte cijfers) | `VOORBEELD` in `config.js` |
-| Programmatekst | sectie `v-programma` in `index.html` |
+| Naam, letterwoord, logo, kleuren, contact, status | `PARTIJ` in `config.js` |
+| Backend, privacyverklaring, itsme | `TECHNIEK` in `config.js` |
+| Wat er al is en wat nog niet | `TRANSPARANTIE` in `config.js` |
+| Principes | `config/principes.js` |
+| Programmapunten en concrete voorstellen | `config/programma.js` |
+| Onderzoekslijnen en hun status | `config/onderzoek.js` |
+| Drempels, vereisten, deadlines, geverifieerde tellingen, Martine-links | `config/verkiezingen.js` |
+| Officiële bronnen | `config/bronnen.js` |
 
-### Gemeenten en kaart opnieuw genereren
+Werk bij een inhoudelijke controle ook `PARTIJ.laatsteActualisatie` en de `geraadpleegd`-datums van de bronnen bij.
 
-`data/gemeenten-kieskringen.js` bevat alle 565 gemeenten (na de fusies van 2025) met hun kieskring, en vereenvoudigde provinciegrenzen voor de kaart. Bij nieuwe fusies:
+Zie [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md) voor de opbouw en [docs/LABORATORIUM.md](docs/LABORATORIUM.md) voor hoe het laboratorium kan groeien.
+
+## Verbeteringen uit de starterkit overnemen
+
+```bash
+git pull template main
+```
+
+## Gemeenten en kaart opnieuw genereren
 
 ```bash
 python3 scripts/build_data.py
 ```
 
-### Online zetten
-
-Elke statische host werkt. Met GitHub Pages: *Settings → Pages → Deploy from a branch → main / root*.
-
-## Wat nog ontbreekt
-
-- **Een backend.** Steunbetuigingen blijven nu in de browser van de bezoeker (localStorage), en de tellers combineren die met voorbeeldcijfers. Voor echt gebruik heb je een databank nodig, plus een bevestigingsmail zodat elke steun bij een echt persoon hoort.
-- **Echte itsme-koppeling.** De itsme-stap is gesimuleerd. Een echte koppeling vraagt een contract met itsme of een erkende partner (OpenID Connect).
-- **Privacyverklaring.** Je verwerkt persoonsgegevens en politieke voorkeur, een bijzondere categorie onder de GDPR. Zorg voor een privacyverklaring en een duidelijke toestemming voor je live gaat.
-
 ## Bronnen en licenties
 
 - Code: MIT, zie `LICENSE`.
-- Gemeentelijst: [Wikidata](https://www.wikidata.org) (CC0).
+- Gemeentelijst: [Wikidata](https://www.wikidata.org) (CC0). Niet officieel gecontroleerd.
 - Provinciegrenzen: [mathiasleroy/Belgium-Geographic-Data](https://github.com/mathiasleroy/Belgium-Geographic-Data) (MIT), op basis van Statbel-data.
-- Lettertypes: Archivo en Inter via Google Fonts (OFL).
+- Verkiezingsregels: [FOD Binnenlandse Zaken](https://verkiezingen.fgov.be/kandidaten/hoe-stel-ik-mij-kandidaat).
+- Lettertypes: Figtree en Inter via Google Fonts (OFL).

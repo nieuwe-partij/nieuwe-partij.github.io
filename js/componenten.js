@@ -1,0 +1,88 @@
+/*
+ * Herbruikbare componenten: functies die gegevens omzetten in HTML.
+ * Alle tekst uit de configuratie gaat door esc(), ook al schrijven we die zelf.
+ */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n).toLocaleString('nl-BE');
+const euro = n => n == null ? null : '€ ' + (n >= 1e6 ? (n / 1e6).toLocaleString('nl-BE', { maximumFractionDigits: 2 }) + ' mln' : fmt(n));
+
+/* 'JJJJ-MM-DD' als lokale datum, niet als UTC. */
+function datum(iso) {
+  if (!iso) return null;
+  const [j, m, d] = iso.split('-').map(Number);
+  return new Date(j, m - 1, d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const principe = id => PRINCIPES.find(p => p.id === id);
+const programmapunt = id => PROGRAMMA.find(p => p.id === id);
+const onderzoekslijn = id => ONDERZOEK.find(o => o.id === id);
+
+/* Labels van een onderzoeksstatus of de stand van een vereiste. */
+const STAND = { open: 'Nog te doen', bezig: 'Bezig', gedaan: 'Gedaan' };
+
+function StatusIndicator(sleutel, soort = 'onderzoek', eigenLabel) {
+  const label = eigenLabel || (soort === 'onderzoek' ? STATUSSEN[sleutel]?.label : STAND[sleutel]);
+  const uitleg = soort === 'onderzoek' ? STATUSSEN[sleutel]?.uitleg : '';
+  return `<span class="status s-${esc(sleutel)}" title="${esc(uitleg)}">${esc(label || sleutel)}</span>`;
+}
+
+function EvidenceReference(bronId) {
+  const b = BRONNEN[bronId];
+  if (!b) return '';
+  return `<a class="bron" href="${esc(b.url)}" rel="noopener">${icoon('link')}<span>${esc(b.uitgever)}: ${esc(b.titel)}<small>geraadpleegd op ${esc(datum(b.geraadpleegd))}</small></span></a>`;
+}
+
+function ProgressIndicator({ label, waarde, doel, sleutel, gekozen }) {
+  const nvt = !doel;
+  const pct = nvt ? 0 : Math.min(100, (waarde / doel) * 100);
+  const tekst = nvt ? 'n.v.t.' : `${fmt(waarde)} / ${fmt(doel)}`;
+  return `<div class="voortgang ${nvt ? 'nvt' : ''} ${waarde >= doel && !nvt ? 'gehaald' : ''} ${gekozen ? 'gekozen' : ''}" data-k="${esc(sleutel)}" role="button" tabindex="0" aria-label="${esc(label)}: ${esc(tekst)}">
+    <span>${esc(label)}</span><span class="balk"><i style="width:${pct}%"></i></span><span class="getal">${esc(tekst)}</span></div>`;
+}
+
+function PrincipleChip(id) {
+  const p = principe(id);
+  return p ? `<button type="button" class="chip" data-principe="${esc(p.id)}">${icoon(p.icoon)}${esc(p.naam)}</button>` : '';
+}
+
+function PrincipleCard(p, nr, gekozen) {
+  return `<button type="button" class="principe ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}">
+    <span class="pnr">${nr}</span>${icoon(p.icoon)}<b>${esc(p.naam)}</b><span>${esc(p.betekenis)}</span></button>`;
+}
+
+function ProgrammeCard(pp, nr) {
+  const lijn = onderzoekslijn(pp.onderzoek);
+  const voorstellen = pp.voorstellen.length
+    ? `<ul>${pp.voorstellen.map(v => `<li><b>${esc(v.titel)}</b> ${esc(v.samenvatting)} ${StatusIndicator(v.status, 'stand')}</li>`).join('')}</ul>`
+    : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
+  return `<article class="programma" id="punt-${esc(pp.id)}">
+    <header><span class="pnr">${nr}</span><div><h3>${esc(pp.titel)}</h3><p class="kop">${esc(pp.kop)}</p></div></header>
+    <dl>
+      <dt>De uitdaging</dt><dd>${esc(pp.uitdaging)}</dd>
+      <dt>Onze intentie</dt><dd>${esc(pp.intentie)}</dd>
+      <dt>Wat technologie en AI kunnen doen</dt><dd>${esc(pp.technologie)}</dd>
+      <dt>Menselijke waarborgen</dt><dd>${esc(pp.waarborgen)}</dd>
+    </dl>
+    <div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div>
+    <details><summary>Concrete voorstellen</summary>${voorstellen}</details>
+    ${lijn ? `<a class="lablink" href="#lijn-${esc(lijn.id)}">${icoon('kolf')}Onderzoekslijn in het laboratorium: ${esc(lijn.titel)} ${StatusIndicator(lijn.status)}</a>` : ''}
+  </article>`;
+}
+
+function ResearchCard(o) {
+  const pp = programmapunt(o.programma);
+  return `<article class="onderzoek ${o.rol ? 'uitgelicht' : ''}" id="lijn-${esc(o.id)}">
+    <div class="rij">${StatusIndicator(o.status)}${o.rol ? `<span class="rol">${esc(o.rol)}</span>` : ''}</div>
+    <h3>${esc(o.titel)}</h3>
+    <p class="vraag">${esc(o.vraag)}</p>
+    <p>${esc(o.beschrijving)}</p>
+    ${o.statusNoot ? `<p class="klein">${esc(o.statusNoot)}</p>` : ''}
+    <p class="klein">Hoort bij programmapunt: ${pp ? `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>` : 'nog geen'}</p>
+    <div class="chips">${o.principes.map(PrincipleChip).join('')}</div>
+    ${o.experiment ? `<a class="btn klein-btn" href="#experiment-${esc(o.experiment)}">${icoon('kolf')}${o.status === 'prototype' ? 'Probeer het experiment' : 'Bekijk de demonstratie'}</a>` : ''}
+  </article>`;
+}
+
+function VereisteItem(v) {
+  return `<li class="vereiste st-${esc(v.status)}">${StatusIndicator(v.status, 'stand')}<div><b>${esc(v.tekst)}</b><p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</div></li>`;
+}

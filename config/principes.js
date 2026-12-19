@@ -1,0 +1,46 @@
+/*
+ * De dertien principes, in hun oorspronkelijke volgorde. Ze zijn ons ethisch kompas;
+ * ze vervangen geen wetgeving, mensenrechten of democratische procedures.
+ * `id` is stabiel: programmapunten en onderzoekslijnen verwijzen ernaar.
+ */
+const PRINCIPES = [
+  { id: 'waarheid', naam: 'Waarheid', icoon: 'zon',
+    betekenis: 'We spreken en handelen vanuit transparantie.',
+    toepassing: 'Beleidsdocumenten vermelden waarop ze steunen, en zeggen ook wat men niet weet.' },
+  { id: 'vrijheid', naam: 'Vrijheid', icoon: 'veer',
+    betekenis: 'Ieder mens mag kiezen, bewegen en creëren zonder dwang.',
+    toepassing: 'Digitale overheidsdiensten blijven een keuze: wie liever aan een loket komt, wordt even goed geholpen.' },
+  { id: 'integriteit', naam: 'Integriteit', icoon: 'zuil',
+    betekenis: 'We handelen in lijn met onze waarden.',
+    toepassing: 'Benoemingen en subsidies volgen criteria die vooraf bekend zijn, ook als het eigen kamp er niet beter van wordt.' },
+  { id: 'verbinding', naam: 'Verbinding', icoon: 'brug',
+    betekenis: 'We luisteren, delen en bouwen bruggen.',
+    toepassing: 'Inspraak brengt mensen met verschillende standpunten samen rond dezelfde vraag, in plaats van ze apart te bevragen.' },
+  { id: 'verantwoordelijkheid', naam: 'Verantwoordelijkheid', icoon: 'anker',
+    betekenis: 'We dragen zorg voor onze daden en hun gevolgen.',
+    toepassing: 'Bij elke grote beslissing staat wie ze nam, en wanneer en hoe ze geëvalueerd wordt.' },
+  { id: 'rechtvaardigheid', naam: 'Rechtvaardigheid', icoon: 'weegschaal',
+    betekenis: 'We zoeken balans in besluiten en beschermen wie kwetsbaar is.',
+    toepassing: 'Nieuwe regels worden vooraf getoetst op hun gevolgen voor wie het minst slagkracht heeft.' },
+  { id: 'wijsheid', naam: 'Wijsheid', icoon: 'lamp',
+    betekenis: 'We leren, reflecteren en passen toe.',
+    toepassing: 'Beleid krijgt een evaluatiemoment, en de lessen worden publiek gemaakt, ook als iets mislukte.' },
+  { id: 'zorg', naam: 'Zorg', icoon: 'blad',
+    betekenis: 'We zorgen voor mens, natuur en systeem.',
+    toepassing: 'Bij investeringen wegen ook de gevolgen voor gezondheid, natuur en volgende generaties mee.' },
+  { id: 'transparantie', naam: 'Transparantie', icoon: 'venster',
+    betekenis: 'We maken processen zichtbaar en controleerbaar.',
+    toepassing: 'Overheidscontracten, uitgaven en adviezen zijn openbaar, binnen de grenzen van privacy en wet.' },
+  { id: 'samenwerking', naam: 'Samenwerking', icoon: 'ringen',
+    betekenis: 'We werken vanuit vertrouwen.',
+    toepassing: 'Overheden delen gegevens en kennis onderling, zodat burgers niet telkens opnieuw hetzelfde moeten aanleveren.' },
+  { id: 'creativiteit', naam: 'Creativiteit', icoon: 'vonk',
+    betekenis: 'We vinden nieuwe wegen.',
+    toepassing: 'Er is ruimte om nieuwe aanpakken eerst klein en tijdelijk uit te proberen, met een eerlijke evaluatie.' },
+  { id: 'evenwicht', naam: 'Evenwicht', icoon: 'stenen',
+    betekenis: 'We bewaken harmonie tussen actie en rust, individu en geheel.',
+    toepassing: 'Hervormingen krijgen de tijd om te landen voor de volgende komt; tempo is geen doel op zich.' },
+  { id: 'eenheid', naam: 'Eenheid', icoon: 'cirkels',
+    betekenis: 'We erkennen dat we deel zijn van een groter geheel.',
+    toepassing: 'Lokaal, Vlaams, federaal en Europees beleid worden op elkaar afgestemd in plaats van tegen elkaar uitgespeeld.' }
+];

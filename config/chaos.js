@@ -23,28 +23,28 @@ const CHAOS_MATURITEIT = {
  * Regels: claim alleen wat een concrete basis heeft. 'geteste-capability' alleen als we de tests zelf
  * lieten slagen. `url` = publiek beschikbaar. Interne merk- of klantnamen, paden en servers blijven weg.
  */
-const CHAOS_INVENTARIS_DATUM = '2026-12-19';
+const CHAOS_INVENTARIS_DATUM = '2026-12-20';
 const CHAOS_INVENTARIS = [
   { systeem: 'fountain-of-love', naam: 'Dertien principes', maturiteit: 'gedachtegoed', url: '#principes',
     wat: 'Het ethisch kompas achter onze statuten.' },
   { systeem: 'fountain-of-love', naam: 'Operating model en statutenmodel', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model',
-    wat: 'Doel, werkingsprincipes en statuten in dertien artikels.', beperking: 'Een sjabloon, nog niet juridisch getoetst.' },
+    wat: 'Doel, werkingsprincipes en statuten in dertien artikels, juridisch getoetst.' },
+  { systeem: 'lantern-library', naam: 'Repositories die kennis delen', maturiteit: 'prototype', url: 'https://github.com/fountain-of-love',
+    wat: 'Enkele repositories delen al open kennis per domein, zoals wiskunde, edelstenen en waargenomen universele wetten.' },
   { systeem: 'lantern-library', naam: 'Methode voor herleidbare kennis', maturiteit: 'specificatie', url: 'https://github.com/concordia-field/knowledge-engineering-chaOS',
     wat: 'Bronnen, aannames en begrippen zo vastleggen dat elke bevinding te herleiden is.' },
-  { systeem: 'lantern-library', naam: 'Levende domeinbibliotheken', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/living-mathematics-library',
-    wat: 'Kennis per domein, open en evoluerend.' },
   { systeem: 'trust-spine', naam: 'chaOS-seed', maturiteit: 'geteste-capability', url: 'https://github.com/fountain-of-love/chaOS-seed',
     wat: 'Registreert elke interactie als gebeurtenis en houdt de historiek bij.', beperking: 'Alle tests geslaagd; een lokaal hulpmiddel voor één gebruiker.' },
   { systeem: 'trust-spine', naam: 'Gates, contracten en herkomst', maturiteit: 'prototype',
     wat: 'Een stap gaat pas verder als bron, toestemming en goedkeuring kloppen.', beperking: 'Nog niet publiek.' },
   { systeem: 'bee-hive', naam: 'Experiment collectieve intelligentie', maturiteit: 'prototype', url: '#experiment-collectief',
     wat: 'Bijdragen groeperen, toetsen en terugkoppelen.', beperking: 'Fictieve bijdragen.' },
-  { systeem: 'bee-hive', naam: 'Coördinatie zonder centrum', maturiteit: 'architectuur',
-    wat: 'Teams en agents stemmen af via benoemde rollen en signalen, niet via één centraal systeem.', beperking: 'Nog niet publiek.' },
+  { systeem: 'bee-hive', naam: 'Samenwerking in het operating model', maturiteit: 'draft', url: 'https://github.com/fountain-of-love/operating-model/blob/main/FOUNDATION_draft.md',
+    wat: 'Een netwerk van zelfstandige entiteiten, open werkgroepen op gelijke voet, elkaar aanspreken zonder hiërarchie, en samenwerkingen met vastgelegde rollen.' },
+  { systeem: 'vioras', naam: 'Eigen werkstromen, met een volledig spoor', maturiteit: 'prototype', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7532097590159675392/',
+    wat: 'Iedereen legt zijn eigen werkstromen vast. Alles wordt lokaal bijgehouden, zodat je kunt nagaan wat er gebeurde. Wie vertrouwen opbouwt, kan stappen automatiseren, met menselijk toezicht.', beperking: 'Getoond in een demo; nog niet beschikbaar.' },
   { systeem: 'vioras', naam: 'Beleidslab in ons labo', maturiteit: 'prototype', url: 'lab/#beleidslab',
-    wat: 'Stappen die pas verder gaan na menselijke goedkeuring.', beperking: 'Fictieve gegevens, gesimuleerde AI.' },
-  { systeem: 'vioras', naam: 'Werkstromen vanuit een intentie', maturiteit: 'prototype',
-    wat: 'Van voorstel naar werkstroom, met rollen, goedkeuring en opvolging.', beperking: 'Nog niet publiek.' }
+    wat: 'Stappen die pas verder gaan na menselijke goedkeuring.', beperking: 'Fictieve gegevens, gesimuleerde AI.' }
 ];
 
 /* Links die het portaal gebruikt; bronnen per systeem staan in CHAOS_INVENTARIS. */
@@ -177,6 +177,7 @@ const CHAOS = {
       waarom: 'Vertrouwen in instellingen kalft af, terecht of niet. Wie de registers beheert, kan ze ook aanpassen, en de burger moet bewijzen wat er misliep. The Trust Spine maakt controleerbaar wat er gebeurde, voor wie er recht op heeft.',
       identiteit: 'De vertrouwensarchitectuur en historische ruggengraat van het ecosysteem. Hier worden relevante gebeurtenissen, handelingen, beslissingen en wijzigingen geregistreerd en controleerbaar gemaakt, met hun herkomst en bewijs. Git, blockchain en verwante bewijsstructuren zijn mogelijke technische vormen, waar hun eigenschappen passen; ze zijn niet de definitie.',
       spanning: ['Transparantie', 'Privacy en menselijke waardigheid', 'Openheid over hoe macht werkt, bescherming van wie er geen heeft. Transparant betekent niet dat alles voor iedereen zichtbaar is.'],
+      bescherming: 'Het concept van de Trust Spine is vastgelegd met een i-DEPOT, een gedateerd bewijs bij het Benelux-Bureau voor de Intellectuele Eigendom. Zo blijft het een gemeenschappelijk goed, ook tegenover instellingen die al met blockchain werken, zoals KBC.',
       onderscheid: [
         ['Traceerbaar', 'We kunnen nagaan hoe het gebeurde.'],
         ['Rechtmatig', 'Het gebeurde volgens de wet.'],

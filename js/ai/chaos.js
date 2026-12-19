@@ -232,6 +232,7 @@ function onepager(s, i) {
   <div class="band" id="ai-${esc(s.id)}-stand"><div class="wrap">
     <h2>Waar we vandaag staan</h2>
     ${Inventaris(s.id)}
+    ${s.bescherming ? `<p>${esc(s.bescherming)} <a href="${esc(CHAOS_LINKS.dossier.url)}" rel="noopener">Waarom dat nodig is</a>.</p>` : ''}
     <h3>Verwant op deze site</h3><ul class="syslinks">${s.verwant.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>
   </div></div>
   <div class="band donker"><div class="wrap rij" style="justify-content:space-between">

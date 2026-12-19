@@ -81,7 +81,7 @@ const STATUTEN = {
   },
   /* Wat dit vandaag wel en niet is. */
   stand: [
-    'Het statutenmodel bestaat en is openbaar: een uitgewerkt sjabloon voor een vzw.',
+    'Het statutenmodel bestaat, is openbaar en is juridisch getoetst: een uitgewerkt sjabloon voor een vzw.',
     'Voor de partij moeten we het nog aanpassen en laten nakijken. Een politieke partij heeft bijkomende wettelijke verplichtingen, onder meer over financiering en verkiezingsuitgaven.',
     'Het statutenmodel heeft eigen dertien waarden. In onze statuten komen daar de dertien principes van deze partij in de plaats (artikel 7).',
     'Zolang de statuten niet zijn neergelegd, zijn dit intenties, geen rechten die je kan afdwingen.'

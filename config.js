@@ -34,6 +34,7 @@ const TECHNIEK = {
   privacyverklaring: null, // URL, of null
   itsmeEcht: false,        // true pas met een contract bij itsme of een erkende partner
   broncode: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io',
+  licentie: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io/blob/main/LICENSE.md',
   sjabloon: 'https://github.com/nieuwe-partij/template'
 };
 

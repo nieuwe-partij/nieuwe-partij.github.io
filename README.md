@@ -75,7 +75,7 @@ node scripts/logo.mjs
 
 ## Bronnen en licenties
 
-- Code: MIT, zie `LICENSE`.
+- Code en inhoud: Fountain of Love-licentie v2.0 samen met CC BY-NC-SA 4.0, zie [LICENSE.md](LICENSE.md) (Nederlandse vertaling). Delen uit de Partij-starterkit blijven MIT.
 - Gemeentelijst: [Wikidata](https://www.wikidata.org) (CC0). Niet officieel gecontroleerd.
 - Provinciegrenzen: [mathiasleroy/Belgium-Geographic-Data](https://github.com/mathiasleroy/Belgium-Geographic-Data) (MIT), op basis van Statbel-data.
 - Verkiezingsregels: [FOD Binnenlandse Zaken](https://verkiezingen.fgov.be/kandidaten/hoe-stel-ik-mij-kandidaat).

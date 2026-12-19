@@ -28,6 +28,7 @@ if (mailto) {
 }
 if (TECHNIEK.privacyverklaring) alle('[data-privacy]').forEach(e => e.innerHTML = `<a href="${esc(TECHNIEK.privacyverklaring)}">Privacyverklaring</a>`);
 alle('[data-broncode]').forEach(e => e.href = TECHNIEK.broncode);
+alle('[data-licentie]').forEach(e => e.href = TECHNIEK.licentie);
 alle('[data-sjabloon]').forEach(e => e.href = TECHNIEK.sjabloon);
 const vulIconen = () => alle('[data-icoon]:empty').forEach(e => e.innerHTML = icoon(e.dataset.icoon));
 vulIconen();

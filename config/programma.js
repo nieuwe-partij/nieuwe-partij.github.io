@@ -16,7 +16,7 @@ const PROGRAMMA = [
         samenvatting: 'Voor belangrijke publieke beslissingen wordt een controleerbaar dossier opgebouwd.',
         onderdelen: ['Vooraf vastgelegde criteria', 'Beschikbare alternatieven', 'Relevante belangenconflicten', 'Motivering van de beslissing', 'Verantwoordelijke beslissers', 'Mogelijkheid tot bezwaar en correctie'],
         evaluatie: 'Volledigheid van dossiers, controleerbaarheid, doorlooptijd en afhandeling van bezwaren.',
-        systemen: ['trust-spine', 'lantern-library'] }] },
+        systemen: ['trust-spine'] }] },
   { id: 'open-bestuur', kort: 'Open bestuur', titel: 'Open bestuur', kop: 'Meer transparantie.',
     uitdaging: 'Beleidskeuzes, belangenconflicten, uitgaven en resultaten zijn vaak wel ergens openbaar. Ze staan alleen verspreid en zijn moeilijk te begrijpen.',
     intentie: 'Burgers inzicht geven in beleidskeuzes, relevante belangenconflicten, publieke uitgaven en wat beleid werkelijk opleverde.',
@@ -38,7 +38,7 @@ const PROGRAMMA = [
         samenvatting: 'Verbind publieke middelen met beleidsdoelstellingen, contracten, uitgaven en gerealiseerde resultaten, voor zover de beschikbare gegevens dat toelaten. Ontbrekende gegevens worden expliciet zichtbaar.',
         onderdelen: [],
         evaluatie: 'Traceerbaarheid van uitgaven, budgetafwijkingen en beschikbaarheid van resultaatmetingen.',
-        systemen: ['trust-spine', 'vioras'] }] },
+        systemen: ['trust-spine'] }] },
   { id: 'participatieve-democratie', kort: 'Inspraak', titel: 'Participatieve democratie', kop: 'Meer betekenisvolle inspraak.',
     uitdaging: 'Inspraak blijft vaak beperkt tot een bevraging waarvan niemand weet wat er met de antwoorden gebeurt.',
     intentie: 'Burgers meer mogelijkheden geven om signalen, ideeën, ervaringen en bezorgdheden te delen, en zichtbaar maken wat ermee gebeurt.',
@@ -71,7 +71,7 @@ const PROGRAMMA = [
         samenvatting: 'Publiceer beleidsbeloftes met concrete doelstellingen, verantwoordelijken, mijlpalen, beschikbare middelen en resultaatindicatoren. Geef ook gefundeerde redenen waarom een eerder voorstel gewijzigd of stopgezet werd.',
         onderdelen: [],
         evaluatie: 'Actualiteit van de opvolging, kwaliteit van bewijs en aantoonbare maatschappelijke resultaten.',
-        systemen: ['vioras', 'trust-spine'] }] }
+        systemen: ['trust-spine', 'vioras'] }] }
 ];
 
 /*

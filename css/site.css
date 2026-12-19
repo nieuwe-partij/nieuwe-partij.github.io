@@ -497,10 +497,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .lagen{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .lagen li{display:grid;gap:6px;justify-items:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:16px}
 .lagen b{font:800 17px Figtree,sans-serif}.lagen li>span:last-child{font-size:15px;color:var(--mute)}
-.aistatus{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin:4px 0 10px}
-.aistatus.st-werkend,.aistatus.st-prototype{color:var(--kleur-tekst)}.aistatus.st-bouwsteen{color:var(--blauw-tekst)}
-.aistatus.st-visie,.aistatus.st-gedachtegoed{color:var(--accent-tekst);border-style:dashed}
-.hero .aistatus{color:#fff}
 .syshero{background:linear-gradient(125deg,color-mix(in srgb,var(--sys) 55%,#0d2a33) 0%,color-mix(in srgb,var(--sys) 22%,#12324a) 95%)}
 .chaossysteem h2{font-size:clamp(23px,2.6vw,30px)}
 .sysgedrag{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
@@ -546,3 +542,22 @@ details.verder[open]{padding-bottom:14px}
 .sysvannaar{margin-top:16px;background:var(--zacht);border-left:4px solid var(--sys);border-radius:0 12px 12px 0;padding:12px 16px}
 .sysvannaar p{margin:0 0 6px}.sysvannaar .klein{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:12px}
 #stArtikels .principe{scroll-margin-top:120px}
+
+/* ---------- AI-visie: verantwoordelijkheden en maturiteit per bouwsteen ---------- */
+.werkwoorden{font:600 clamp(16px,1.6vw,18px)/1.6 Figtree,sans-serif;max-width:none}
+.werkwoorden a{text-decoration:none;color:inherit;margin-right:10px;white-space:nowrap}
+.werkwoorden a b{color:color-mix(in srgb,var(--sys) 60%,#fff)}
+.donker details.verder{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.16)}
+.verantwoordelijk{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 10px}
+.verantwoordelijk th{text-align:left;font-weight:700;padding:6px 8px;border-bottom:1.5px solid rgb(255 255 255/.25)}
+.verantwoordelijk td{padding:6px 8px;border-bottom:1px solid rgb(255 255 255/.1)}
+.verantwoordelijk a{color:color-mix(in srgb,var(--sys) 60%,#fff);font-weight:600}
+.inventaris{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.inventaris li{background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:0 12px 12px 0;padding:10px 14px;display:grid;gap:4px}
+.inventaris li>div{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.inventaris b{font-family:Figtree,sans-serif}.inventaris li>span{font-size:14.5px;color:var(--mute)}.inventaris i{font-style:normal;opacity:.85}
+.mat{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor}
+.mat{color:var(--blauw-tekst)}.mat.m-gedachtegoed,.mat.m-concept,.mat.m-architectuur,.mat.m-specificatie,.mat.m-draft{color:var(--accent-tekst);border-style:dashed}
+.mat.m-geteste-capability,.mat.m-geintegreerd,.mat.m-productie{color:var(--kleur-tekst)}
+
+.samenrollen{align-content:start}

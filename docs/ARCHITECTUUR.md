@@ -12,11 +12,11 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `config/onderzoek.js` | Onderzoekslijnen, statussen en kennisniveaus van het laboratorium |
 | | `config/verkiezingen.js` | Drempels, vereisten, deadlines, geverifieerde tellingen, Martine-links, steunvormen |
 | | `config/bronnen.js` | Officiële bronnen met raadplegingsdatum |
-| | `config/systemen.js` | De vijf ondersteunende systemen (Fountain of Love tot Vioras) |
+| | `config/systemen.js` | Korte vorm van de vijf systemen voor voorstellen en de beleidsmatrix, afgeleid van `config/chaos.js` |
 | | `config/beleidsdomeinen.js` | Beleidsmatrix: vijf domeinen, dertig kruispunten, uitgewerkte beleidsexperimenten |
 | | `config/collectief.js` | Visiepagina collectieve intelligentie: spanningsveld, schalen, registers, spelregels, open vragen |
 | | `config/governance.js` | Groeiend observatorium (Opvolging) en het soevereiniteitskompas achter de statuten |
-| | `config/chaos.js` | AI-visie: pijnen, spanningen, de vijf systemen van chaOS (stabiele ids, inhoud, relaties, werkelijke status) en bronnen |
+| | `config/chaos.js` | AI-visie en de canonieke definitie van de vijf systemen van chaOS: verantwoordelijkheden, relaties, en een inventaris van bestaand werk met maturiteit per bouwsteen |
 | Data | `data/gemeenten-kieskringen.js` | 565 gemeenten met kieskring en kaartvormen (gegenereerd) |
 | | `data/fictief-bijdragen.js` | Fictieve bijdragen voor het experiment collectieve intelligentie |
 | | `data/fictief-geldstromen.js` | Fictieve gegevens voor de demonstratie geldstromen |

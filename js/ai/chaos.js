@@ -10,7 +10,7 @@ const f = n => n.toFixed(1);
 const GOUD = 137.508 * Math.PI / 180;
 const systeem = id => C.systemen.find(s => s.id === id);
 const adres = s => `#ai-${s.id}`;
-const statusLabel = niveau => `<span class="aistatus st-${esc(niveau)}">${esc(CHAOS_STATUS[niveau])}</span>`;
+const maturiteitLabel = niveau => `<span class="mat m-${esc(niveau)}">${esc(CHAOS_MATURITEIT[niveau])}</span>`;
 
 /* Een lijnicoon als los SVG-element, te plaatsen in een grotere tekening. */
 const icoonIn = (naam, x, y, maat, kleur) =>
@@ -44,7 +44,7 @@ function tekenConstellatie() {
       <circle cx="${f(x)}" cy="${f(y)}" r="36" fill="${s.kleur}" fill-opacity=".18" stroke="${s.kleur}" stroke-width="2"/>
       ${icoonIn(s.icoon, x, y, 34, s.kleur)}
       <text x="${f(x)}" y="${f(ly)}" class="naam">${esc(s.naam)}</text>
-      <text x="${f(x)}" y="${f(ly + 16)}" class="kern">${esc(s.kern)}</text></a>`;
+      <text x="${f(x)}" y="${f(ly + 16)}" class="kern">${esc(s.werkwoord)}</text></a>`;
   }).join('');
   const kern = veld(60, 62).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#fff" opacity=".35"/>`).join('');
   $('aiConstellatie').innerHTML += `<g class="verbindingen">${lijnen}</g>${kern}<text y="6" class="chaosnaam">chaOS</text>${knopen}`;
@@ -169,18 +169,28 @@ function tekenPortaal() {
   $('aiChaosIntro').textContent = C.chaos.intro;
   $('aiChaosNaam').textContent = C.chaos.naam;
   $('aiFuncties').textContent = C.chaos.functies;
+  $('aiWerkwoorden').innerHTML = C.systemen.map(s => `<a href="${adres(s)}" style="--sys:${s.kleur}"><b>${esc(s.naam)}</b> ${esc(s.werkwoord)}.</a>`).join(' ');
+  $('aiVerantwoordelijk').innerHTML = C.verantwoordelijkheden.map(([wat, id]) => { const s = systeem(id); return `<tr><td>${esc(wat)}</td><td><a href="${adres(s)}" style="--sys:${s.kleur}">${esc(s.naam)}</a></td></tr>`; }).join('');
+  $('aiVerantwoordelijkNoot').textContent = C.verantwoordelijkhedenNoot;
   tekenConstellatie();
   $('aiSystemen').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><a href="${adres(s)}">
     <span class="sysic">${icoon(s.icoon)}</span><span><b>${esc(s.naam)}</b><span class="kern">${esc(s.kern)}</span><span>${esc(s.zin)}</span></span>${icoon('pijl')}</a></li>`).join('');
 
   $('aiSamenVraag').textContent = C.samen.vraag;
-  $('aiSamenSlot').innerHTML = esc(C.samen.slot) + tekenSamen();
+  $('aiSamenSlot').innerHTML = `${esc(C.samen.intro)}</p><p class="pijnslot">${esc(C.samen.slot)}</p><p class="klein">${esc(C.samen.wijsheid)}` + tekenSamen();
   $('aiSamen').innerHTML = C.systemen.map(s => `<li style="--sys:${s.kleur}"><span class="sysic">${icoon(s.icoon)}</span><span><a href="${adres(s)}"><b>${esc(s.naam)}</b></a> ${esc(C.samen.rollen[s.id])}</span></li>`).join('');
 
   tekenOntplooiing();
-  $('aiLagen').innerHTML = C.lagen.map(l => `<li><b>${esc(l.titel)}</b>${statusLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
+  $('aiLagen').innerHTML = C.lagen.map(l => `<li><b>${esc(l.titel)}</b>${maturiteitLabel(l.niveau)}<span>${esc(l.tekst)}</span></li>`).join('');
   $('aiRelatie').innerHTML = `${esc(C.relatieNoot)} <a href="#st-mandaat">Een mandaat als brug</a>.`;
 }
+
+/* Waar we vandaag staan: hooguit twee bouwstenen per systeem, elk met zijn eigen maturiteit. */
+const bouwsteen = b => `<li><div><b>${b.url ? `<a href="${esc(b.url)}" rel="noopener">${esc(b.naam)}</a>` : esc(b.naam)}</b>
+  ${maturiteitLabel(b.maturiteit)}</div>
+  <span>${esc(b.wat)}${b.beperking ? ` <i>${esc(b.beperking)}</i>` : ''}</span></li>`;
+const Inventaris = id => `<ul class="inventaris">${CHAOS_INVENTARIS.filter(b => b.systeem === id).map(bouwsteen).join('')}</ul>
+  <p class="klein">Er is meer werk in opbouw. We tonen alleen wat we konden nagaan, op ${esc(datum(CHAOS_INVENTARIS_DATUM))}.</p>`;
 
 /* ---------- Onepager: één sjabloon voor elk systeem ---------- */
 const lijst = items => `<ul class="sysgedrag">${items.map(([t, u]) => `<li><b>${esc(t)}</b><span>${esc(u)}</span></li>`).join('')}</ul>`;
@@ -196,7 +206,7 @@ function onepager(s, i) {
       <h1>${esc(s.naam)}</h1>
       <p class="lead aivraag">${esc(s.vraag)}</p>
       <p>${esc(s.zin)}</p>
-      ${statusLabel(s.status.niveau)}
+      <a class="herolink klein" href="#ai-${esc(s.id)}-stand">Waar we vandaag staan</a>
     </div>
     ${visual(s)}
   </div></div>
@@ -209,7 +219,7 @@ function onepager(s, i) {
   ${extra}
   <div class="band zacht"><div class="wrap twee">
     <div><h2>De spanning die het helpt dragen</h2><div class="spanning"><div class="paar"><span>${esc(s.spanning[0])}</span><i></i><span>${esc(s.spanning[1])}</span></div><p>${esc(s.spanning[2])}</p></div></div>
-    <div><h2>Wat het doet</h2>${lijst(s.gedrag)}</div>
+    <div><h2>Primaire verantwoordelijkheid</h2><p class="klein">${esc(s.kern)}.</p>${lijst(s.verantwoordelijk)}</div>
   </div></div>
   <div class="band"><div class="wrap twee">
     <div><h2>Een voorbeeld</h2><article class="sysvoorbeeld"><h3>${esc(s.voorbeeld.titel)}</h3><p>${esc(s.voorbeeld.tekst)}</p></article></div>
@@ -219,15 +229,13 @@ function onepager(s, i) {
     <h2>Samen met de andere vier</h2>
     <ul class="sysrelaties">${C.systemen.filter(o => o.id !== s.id).map(o => `<li style="--sys:${o.kleur}"><a href="${adres(o)}"><span class="sysic">${icoon(o.icoon)}</span><b>${esc(o.naam)}</b><span>${esc(s.relaties[o.id])}</span></a></li>`).join('')}</ul>
   </div></div>
-  <div class="band"><div class="wrap twee">
-    <div><h2>Waar het vandaag staat</h2>${statusLabel(s.status.niveau)}<p>${esc(s.status.tekst)}</p></div>
-    <div>
-      ${s.links.length ? `<h3>Broncode en documentatie</h3><ul class="syslinks">${s.links.map(k => `<li><a href="${esc(CHAOS_LINKS[k].url)}" rel="noopener">${esc(CHAOS_LINKS[k].titel)}</a></li>`).join('')}</ul>` : ''}
-      <h3>Verwant op deze site</h3><ul class="syslinks">${s.verwant.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>
-    </div>
+  <div class="band" id="ai-${esc(s.id)}-stand"><div class="wrap">
+    <h2>Waar we vandaag staan</h2>
+    ${Inventaris(s.id)}
+    <h3>Verwant op deze site</h3><ul class="syslinks">${s.verwant.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>
   </div></div>
   <div class="band donker"><div class="wrap rij" style="justify-content:space-between">
-    <p class="klein">Elke systeempagina volgt dezelfde opbouw: waarom, wat, spanning, gedrag, voorbeeld, grenzen en relaties. Dezelfde vorm op elke schaal, naar <a href="${esc(CHAOS_LINKS.blueprint.url)}" rel="noopener">de Living Fibonacci Blueprint</a>.</p>
+    <p class="klein">Elke systeempagina volgt dezelfde opbouw: waarom, wat, verantwoordelijkheid, spanning, voorbeeld, grenzen, relaties en waar we staan. Dezelfde vorm op elke schaal, naar <a href="${esc(CHAOS_LINKS.blueprint.url)}" rel="noopener">de Living Fibonacci Blueprint</a>.</p>
     <div class="rij"><a class="btn" href="${adres(vorige)}">‹ ${esc(vorige.naam)}</a><a class="btn vol" href="#ai-chaos">Alle vijf</a><a class="btn" href="${adres(volgende)}">${esc(volgende.naam)} ›</a></div>
   </div></div>
 </section>`;

@@ -57,10 +57,10 @@ const BELEIDSEXPERIMENTEN = {
     vraag: 'Hoe kunnen we leraren meer tijd geven om daadwerkelijk les te geven?',
     stappen: [
       ['fountain-of-love', 'Veranker de intentie: technologie dient de ontwikkeling van leerlingen en het welzijn van leerkrachten.'],
-      ['lantern-library', 'Verzamel bestaande procedures, onderzoek naar werkbelasting, regelgeving en ervaringen van leraren. Maak onderscheid tussen bewijs en vermoedens.'],
+      ['lantern-library', 'Verzamel bestaande procedures, onderzoek naar werkbelasting, regelgeving en ervaringen van leraren. Maak onderscheid tussen bewijs en vermoedens, en bewaar wat het experiment leert, zodat volgende scholen niet vanaf nul beginnen.'],
       ['bee-hive', 'Laat leraren, directies, administratieve medewerkers, ouders, experten en ontwikkelaars samen mogelijke verbeteringen onderzoeken.'],
-      ['trust-spine', 'Leg voorstellen, afwegingen, kosten, beslissingsbevoegdheden en waarborgen vast.'],
-      ['vioras', 'Bewaar de verworven kennis, experimenten, gemaakte fouten en resultaten, zodat volgende scholen niet opnieuw vanaf nul moeten beginnen.']
+      ['trust-spine', 'Registreer voorstellen, afwegingen, kosten, beslissingen, goedkeuringen en resultaten, zodat iedereen kan nagaan wat er gebeurde.'],
+      ['vioras', 'Zet de gekozen verbetering om in een werkstroom op school: wie doet wat en wanneer, met menselijke goedkeuring waar nodig.']
     ],
     resultaat: 'Een vereenvoudigde administratieve procedure, eerst getest binnen een beperkte context.',
     evaluatie: ['Tijdswinst', 'Kwaliteit', 'Privacy', 'Werkbelasting'],

@@ -13,7 +13,7 @@ export const REFLECTIE = [
   { id: 'wijsheid', oordeel: 'goed', bevinding: 'Indicatoren en onzekerheden zijn expliciet; ook wat niet gemeten is, staat er.' },
   { id: 'zorg', oordeel: 'deels', bevinding: 'Werkt met toetsenbord, op gsm en in donkere modus. Niet getest met een schermlezer of door mensen met weinig digitale vaardigheden.' },
   { id: 'transparantie', oordeel: 'goed', bevinding: 'Broncode, contracten, datasets en beperkingen zijn openbaar. De correctiehistoriek is leeg, en dat staat er ook.' },
-  { id: 'samenwerking', oordeel: 'deels', bevinding: 'Open broncode onder MIT. Er zijn nog geen andere bijdragers.' },
+  { id: 'samenwerking', oordeel: 'deels', bevinding: 'Open broncode onder de Fountain of Love-licentie. Er zijn nog geen andere bijdragers.' },
   { id: 'creativiteit', oordeel: 'goed', bevinding: 'Twee kleine, omkeerbare scenario\'s in plaats van een groot platform.' },
   { id: 'evenwicht', oordeel: 'goed', bevinding: 'Spanningen worden getoond zonder dat één principe automatisch wint.' },
   { id: 'eenheid', oordeel: 'deels', bevinding: 'Labo en partijsite delen principes en identiteit. Ze zijn nog twee aparte omgevingen met een eigen navigatie.' }

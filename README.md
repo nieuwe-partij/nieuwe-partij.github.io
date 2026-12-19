@@ -43,6 +43,8 @@ Open http://localhost:8000.
 
 Werk bij een inhoudelijke controle ook `PARTIJ.laatsteActualisatie` en de `geraadpleegd`-datums van de bronnen bij.
 
+Verhoog bij elke publicatie het versienummer `?v=` achter de CSS- en JS-bestanden in `index.html`. Anders kan een browser oude en nieuwe bestanden door elkaar gebruiken (GitHub Pages bewaart ze 10 minuten in de cache).
+
 Zie [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md) voor de opbouw en [docs/LABORATORIUM.md](docs/LABORATORIUM.md) voor hoe het laboratorium kan groeien.
 
 ## Verbeteringen uit de starterkit overnemen

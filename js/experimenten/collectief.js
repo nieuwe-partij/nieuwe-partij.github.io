@@ -46,19 +46,27 @@ function tekenCollectief() {
   const groepen = data.clusters.map(c => ({ ...c, eigen: eigen.filter(e => e.cluster === c.id).map(e => e.tekst) }));
   const nieuw = eigen.filter(e => e.cluster === NIEUW).map(e => e.tekst);
   const max = Math.max(...groepen.map(g => g.bijdragen.length + g.eigen.length), nieuw.length, 1);
-  const kaart = (titel, items, eigenItems, principes, minderheid, isNieuw) => {
-    const n = items.length + eigenItems.length;
-    return `<article class="cluster ${minderheid ? 'minderheid' : ''} ${eigenItems.length ? 'met-eigen' : ''} ${isNieuw ? 'nieuw' : ''}">
-      <header><h3>${esc(titel)}</h3><span class="klein">${n} ${n === 1 ? 'bijdrage' : 'bijdragen'}</span></header>
+  const kaart = (g, eigenItems, isNieuw) => {
+    const n = g.bijdragen.length + eigenItems.length, toets = g.toets || [];
+    const spanningen = toets.filter(([, oordeel]) => oordeel === 'spanning');
+    return `<article class="cluster ${g.minderheid ? 'minderheid' : ''} ${eigenItems.length ? 'met-eigen' : ''} ${isNieuw ? 'nieuw' : ''}">
+      <header><h3>${esc(g.titel)}</h3><span class="klein">${n} ${n === 1 ? 'bijdrage' : 'bijdragen'}</span></header>
       <span class="balk"><i style="width:${(n / max) * 100}%"></i></span>
-      ${minderheid ? '<p class="minder">Minderheidsstandpunt: blijft zichtbaar, ook als weinig mensen het delen.</p>' : ''}
+      ${g.minderheid ? '<p class="minder">Minderheidsstandpunt: blijft zichtbaar, ook als weinig mensen het delen.</p>' : ''}
       ${isNieuw ? '<p class="minder">Past bij geen bestaande groep. Een mens bekijkt of dit een nieuwe groep wordt.</p>' : ''}
-      <ul>${eigenItems.map(t => `<li class="eigen"><b>Jouw idee:</b> ${esc(t)}</li>`).join('')}${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${principes.length ? `<div class="toets"><span class="klein">Getoetst aan</span><div class="chips">${principes.map(PrincipleChip).join('')}</div></div>` : ''}
+      <ul>${eigenItems.map(t => `<li class="eigen"><b>Jouw idee:</b> ${esc(t)}</li>`).join('')}${g.bijdragen.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${toets.length ? `<div class="toets">
+        <p class="stap-kop"><b>1. Relateren</b> <span class="klein">Welke principes zijn relevant?</span></p>
+        <div class="chips">${toets.map(([id]) => PrincipleChip(id)).join('')}</div>
+        <p class="stap-kop"><b>2. Toetsen</b> <span class="klein">Respecteert de groep die principes?</span></p>
+        <ul class="oordelen">${toets.map(([id, oordeel, uitleg]) => `<li class="o-${esc(oordeel)}"><span class="oordeel">${oordeel === 'steunt' ? 'Steunt' : 'Spanning'}</span><span><b>${esc(principe(id)?.naam)}:</b> ${esc(uitleg)}</span></li>`).join('')}</ul>
+        ${spanningen.length && g.mediatie ? `<p class="stap-kop"><b>3. Medieren</b> <span class="klein">Wat doen we met de spanning?</span></p><p class="mediatie">${esc(g.mediatie)}</p>` : ''}
+        ${eigenItems.length ? '<p class="klein">De toetsing geldt voor de groep, niet automatisch voor jouw idee.</p>' : ''}
+      </div>` : ''}
     </article>`;
   };
-  $('cClusters').innerHTML = groepen.map(g => kaart(g.titel, g.bijdragen, g.eigen, g.principes, g.minderheid, false)).join('') +
-    (nieuw.length ? kaart('Nog niet gegroepeerd', [], nieuw, [], false, true) : '');
+  $('cClusters').innerHTML = groepen.map(g => kaart(g, g.eigen, false)).join('') +
+    (nieuw.length ? kaart({ titel: 'Nog niet gegroepeerd', bijdragen: [] }, nieuw, true) : '');
   tekenGroeimodel();
 }
 $('cPunten').addEventListener('click', e => { const b = e.target.closest('[data-punt]'); if (b) { cPunt = b.dataset.punt; $('cMelding').hidden = true; tekenCollectief(); } });

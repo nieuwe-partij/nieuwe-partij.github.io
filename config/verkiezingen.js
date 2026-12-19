@@ -34,24 +34,39 @@ const MARTINE = {};
  * Vereisten. status: 'open' | 'bezig' | 'gedaan' (de werkelijke stand bij ons).
  * Pas de status hier aan; bezoekers kunnen hem niet wijzigen.
  */
+/*
+ * Vereisten. `soort`: 'wettelijk' = de wet legt het op; 'eigen' = we leggen het onszelf op.
+ * Twee verschillende soorten grenzen, dus ook zichtbaar verschillend.
+ */
+const SOORTEN = {
+  wettelijk: { label: 'Wettelijk verplicht', uitleg: 'Opgelegd door de kieswet, de GDPR of andere regelgeving.' },
+  eigen: { label: 'Zelf opgelegd', uitleg: 'Een afspraak die we onszelf opleggen, vastgelegd in onze statuten.' }
+};
+
 const VEREISTEN = [
   { id: 'organisatie', titel: 'Organisatie en juridische mijlpalen', icoon: 'oog', items: [
-    { id: 'naam', tekst: 'Definitieve naam en letterwoord', detail: 'Het letterwoord boven de lijst telt maximaal 18 tekens.', bron: 'fod-kamer', status: 'open' },
-    { id: 'structuur', tekst: 'Juridische structuur oprichten', detail: 'Een vzw of feitelijke vereniging. Niet verplicht om op te komen, wel nodig voor rekeningen, giften en latere partijfinanciering.', status: 'open' },
-    { id: 'privacy', tekst: 'Privacyverklaring en gegevensverwerking', detail: 'Politieke voorkeur is een bijzondere categorie persoonsgegevens onder de GDPR. Nodig voor we gegevens verzamelen.', status: 'open' },
-    { id: 'backend', tekst: 'Beveiligde opslag voor steunbetuigingen', detail: 'Met bevestiging per e-mail en een duidelijke rechtsgrond.', status: 'open' }]},
+    { id: 'naam', soort: 'wettelijk', tekst: 'Definitieve naam en letterwoord', detail: 'Het letterwoord boven de lijst telt maximaal 18 tekens.', bron: 'fod-kamer', status: 'open' },
+    { id: 'structuur', soort: 'eigen', tekst: 'Juridische structuur oprichten', detail: 'Een vzw of feitelijke vereniging. Wettelijk niet verplicht om op te komen; wij willen het wel, voor rekeningen, giften en heldere verantwoording.', status: 'open' },
+    { id: 'privacy', soort: 'wettelijk', tekst: 'Privacyverklaring en gegevensverwerking', detail: 'Politieke voorkeur is een bijzondere categorie persoonsgegevens onder de GDPR. Verplicht zodra we gegevens verzamelen.', status: 'open' },
+    { id: 'backend', soort: 'eigen', tekst: 'Beveiligde opslag voor steunbetuigingen', detail: 'Met bevestiging per e-mail en een duidelijke rechtsgrond.', status: 'open' }]},
   { id: 'kandidaten', titel: 'Kandidaten per kieskring (Kamer)', icoon: 'handtekening', items: [
-    { id: 'aantal', tekst: 'Minstens 1 titularis en 6 opvolgers', detail: 'Het maximum aantal titularissen verschilt per kieskring: van 4 (Luxemburg) tot 24 (Antwerpen).', bron: 'fod-kamer', status: 'open' },
-    { id: 'opvolgers', tekst: 'Opvolgers: hoogstens de helft van de titularissen plus één', detail: 'Naar boven afgerond en altijd minstens 6. Niemand staat tegelijk als titularis en als opvolger.', bron: 'fod-kamer', status: 'open' },
-    { id: 'gender', tekst: 'Gendervoorwaarden', detail: 'De eerste twee kandidaten zijn niet van hetzelfde geslacht; titularissen en opvolgers zijn elk evenwichtig verdeeld.', bron: 'fod-kamer', status: 'open' },
-    { id: 'verkiesbaar', tekst: 'Verkiesbaarheid van elke kandidaat', detail: 'Belg, in België wonend, minstens 18 jaar. Niemand staat dezelfde dag op lijsten voor verschillende parlementen.', bron: 'fod-kamer', status: 'open' },
-    { id: 'indieners', tekst: 'Drie kandidaten aanduiden die de lijst indienen', detail: 'Hun namen staan in de bewilliging.', bron: 'fod-kamer', status: 'open' }]},
+    { id: 'aantal', soort: 'wettelijk', tekst: 'Minstens 1 titularis en 6 opvolgers', detail: 'Het maximum aantal titularissen verschilt per kieskring: van 4 (Luxemburg) tot 24 (Antwerpen).', bron: 'fod-kamer', status: 'open' },
+    { id: 'opvolgers', soort: 'wettelijk', tekst: 'Opvolgers: hoogstens de helft van de titularissen plus één', detail: 'Naar boven afgerond en altijd minstens 6. Niemand staat tegelijk als titularis en als opvolger.', bron: 'fod-kamer', status: 'open' },
+    { id: 'gender', soort: 'wettelijk', tekst: 'Gendervoorwaarden', detail: 'De eerste twee kandidaten zijn niet van hetzelfde geslacht; titularissen en opvolgers zijn elk evenwichtig verdeeld.', bron: 'fod-kamer', status: 'open' },
+    { id: 'verkiesbaar', soort: 'wettelijk', tekst: 'Verkiesbaarheid van elke kandidaat', detail: 'Belg, in België wonend, minstens 18 jaar. Niemand staat dezelfde dag op lijsten voor verschillende parlementen.', bron: 'fod-kamer', status: 'open' },
+    { id: 'indieners', soort: 'wettelijk', tekst: 'Drie kandidaten aanduiden die de lijst indienen', detail: 'Hun namen staan in de bewilliging.', bron: 'fod-kamer', status: 'open' }]},
   { id: 'handtekeningen', titel: 'Voordrachtshandtekeningen', icoon: 'grafiek', items: [
-    { id: 'martine', tekst: 'Lijsten aanmaken in Martine', detail: 'De onlinetoepassing van FOD Binnenlandse Zaken. Zonder lijst in Martine geen digitale handtekeningen.', bron: 'fod-kandidaat', status: 'open' },
-    { id: 'drempel', tekst: 'Drempel halen in elke kieskring waar we opkomen', detail: 'Kamer: 500 kiezers in de grote kieskringen, 400 in Limburg en Namen, 200 in Waals-Brabant en Luxemburg. Of de steun van 3 uittredende Kamerleden.', bron: 'fod-kamer', status: 'open' },
-    { id: 'vlaams', tekst: 'Vlaams Parlement', detail: '500 kiezers per kieskring, 400 in Limburg, of de steun van 2 uittredende leden.', bron: 'fod-vlaams', status: 'open' },
-    { id: 'europees', tekst: 'Europees Parlement', detail: '5.000 kiezers voor het Nederlandstalig kiescollege, of 5 uittredende federale parlementsleden.', bron: 'fod-europees', status: 'open' },
-    { id: 'papier', tekst: 'Papieren handtekeningen laten controleren', detail: 'Het gemeentebestuur kijkt ze na; daarna worden ze aan de lijst in Martine toegevoegd.', bron: 'fod-kamer', status: 'open' }]}
+    { id: 'martine', soort: 'wettelijk', tekst: 'Lijsten aanmaken in Martine', detail: 'De onlinetoepassing van FOD Binnenlandse Zaken. Zonder lijst in Martine geen digitale handtekeningen.', bron: 'fod-kandidaat', status: 'open' },
+    { id: 'drempel', soort: 'wettelijk', tekst: 'Drempel halen in elke kieskring waar we opkomen', detail: 'Kamer: 500 kiezers in de grote kieskringen, 400 in Limburg en Namen, 200 in Waals-Brabant en Luxemburg. Of de steun van 3 uittredende Kamerleden.', bron: 'fod-kamer', status: 'open' },
+    { id: 'vlaams', soort: 'wettelijk', tekst: 'Vlaams Parlement', detail: '500 kiezers per kieskring, 400 in Limburg, of de steun van 2 uittredende leden.', bron: 'fod-vlaams', status: 'open' },
+    { id: 'europees', soort: 'wettelijk', tekst: 'Europees Parlement', detail: '5.000 kiezers voor het Nederlandstalig kiescollege, of 5 uittredende federale parlementsleden.', bron: 'fod-europees', status: 'open' },
+    { id: 'papier', soort: 'wettelijk', tekst: 'Papieren handtekeningen laten controleren', detail: 'Het gemeentebestuur kijkt ze na; daarna worden ze aan de lijst in Martine toegevoegd.', bron: 'fod-kamer', status: 'open' }]},
+  { id: 'eigen', titel: 'Wat we onszelf opleggen', icoon: 'kompas', statuten: true, items: [
+    { id: 'statuten', soort: 'eigen', tekst: 'Statuten volgens het soevereiniteitskompas', detail: 'We vertrekken van een bestaand en uitgewerkt statutenmodel, en passen het aan voor een partij.', status: 'bezig' },
+    { id: 'rollen', soort: 'eigen', tekst: 'Drie rollen, één evenwicht', detail: 'Een Algemene Vergadering, een onafhankelijk Steering Committee en een Raad van Bestuur. Geen orgaan controleert of legitimeert zichzelf.', status: 'open' },
+    { id: 'geld', soort: 'eigen', tekst: 'Geld geeft geen macht', detail: 'Lidgeld en giften maken de werking mogelijk, maar geven nooit extra stemrecht of invloed. Lid worden kan ongeacht je financiële draagkracht.', status: 'open' },
+    { id: 'zelfcorrectie', soort: 'eigen', tekst: 'Zelfcorrectie en noodrem', detail: 'Bij structurele afwijking van onze principes volgt een herijking door de leden; faalt die, dan een vooraf vastgelegde onafhankelijke gerechtelijke toets.', status: 'open' },
+    { id: 'openbaar', soort: 'eigen', tekst: 'Openbare opvolging', detail: 'Wat we beloven en hoe ver we staan, is publiek te volgen op deze pagina.', status: 'bezig' }]}
 ];
 
 /* Deadlines. `datum` alleen als ze vastligt; anders een omschrijving. */
@@ -63,9 +78,10 @@ const DEADLINES = [
 
 /*
  * Vormen van steun, van vrijblijvend tot rechtsgeldig. `beschikbaar` = werkt vandaag echt.
+ * `kanaal: 'mail'` = loopt via het contactadres in PARTIJ.contact (geen formulier, geen opslag op de site).
  */
 const STEUNVORMEN = [
-  { id: 'interesse', titel: 'Interesse tonen', uitleg: 'Op de hoogte blijven van de oprichting.', gewicht: 'Geen verplichting.', beschikbaar: false },
+  { id: 'interesse', titel: 'Contact opnemen', uitleg: 'Een vraag stellen, op de hoogte blijven of laten weten dat je wil meehelpen. Per e-mail.', gewicht: 'Geen verplichting. We gebruiken je adres enkel om te antwoorden.', beschikbaar: true, kanaal: 'mail' },
   { id: 'belofte', titel: 'Een steunbelofte geven', uitleg: 'Laten weten dat je onze lijst wil steunen, zodat we je de officiële link kunnen sturen.', gewicht: 'Telt niet wettelijk mee.', beschikbaar: false },
   { id: 'lid', titel: 'Lid worden', uitleg: 'Mee beslissen over de partij zodra er statuten en een ledenwerking zijn.', gewicht: 'Kan pas na de oprichting.', beschikbaar: false },
   { id: 'vrijwilliger', titel: 'Vrijwilliger worden', uitleg: 'Mee handtekeningen verzamelen, teksten schrijven of het laboratorium helpen.', gewicht: 'Geen verplichting.', beschikbaar: false },

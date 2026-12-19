@@ -21,7 +21,7 @@ $('ciVeld').innerHTML = C.spanningsveld.map(s => {
 $('ciSchalen').innerHTML = C.schalen.map(([wie, wat]) => `<li><b>${esc(wie)}</b><span>${esc(wat)}</span></li>`).join('');
 $('ciRegisters').innerHTML = C.registers.map(([naam, uitleg]) => `<li><b>${esc(naam)}</b><span>${esc(uitleg)}</span></li>`).join('');
 $('ciSpelregels').innerHTML = C.spelregels.map(([t, u]) => `<div class="spelregel"><h3>${esc(t)}</h3><p>${esc(u)}</p></div>`).join('');
-$('ciInspiratie').innerHTML = C.inspiratie.map(i => `<a class="bronkaart" href="${esc(i.url)}" rel="noopener"><span class="rol">${esc(i.rol)}</span><b>${esc(i.titel)}</b><span>${esc(i.uitleg)}</span></a>`).join('');
+$('ciInspiratie').innerHTML = C.inspiratie.map(SourceCard).join('');
 $('ciInspiratieBand').hidden = !C.inspiratie.length;
 $('ciOpen').innerHTML = C.openVragen.map(v => `<li>${esc(v)}</li>`).join('');
 }

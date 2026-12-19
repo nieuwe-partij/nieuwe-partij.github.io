@@ -151,7 +151,6 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .twee-v{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:480px){.twee-v{grid-template-columns:1fr}}
 label{font-weight:600;font-size:15px}
 input{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--lijn);background:var(--kaart);color:var(--ink);min-height:46px;width:100%}
-canvas.pad{width:100%;height:150px;border:1.5px dashed var(--lijn);border-radius:10px;background:var(--kaart);touch-action:none;display:block}
 .fout{color:var(--accent-tekst);font-weight:500;min-height:1em}
 .melding{background:var(--kaart);border:1.5px solid var(--kleur-tekst);border-radius:14px;padding:18px;margin-top:18px}
 .kkpaneel{background:var(--blend);color:#fff;border-radius:var(--r);padding:22px;position:sticky;top:96px}
@@ -215,11 +214,32 @@ svg.kaart text.s{font-size:5.5px}
 .ladder li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:rgb(255 255 255/.1);border-radius:10px;padding:9px 14px}
 .ladder li b{font-family:Figtree,sans-serif}.ladder li span{color:rgb(255 255 255/.8);font-size:14px}
 .ladder li:last-child{background:rgb(255 255 255/.22)}
-.onderzoeken{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-@media(max-width:420px){.onderzoeken{grid-template-columns:minmax(0,1fr)}}
+.onderzoeken.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:4px 2px 14px;overscroll-behavior-x:contain}
+.onderzoeken.carousel>*{scroll-snap-align:start}
+@media(max-width:900px){.onderzoeken.carousel{grid-auto-columns:minmax(260px,calc((100% - 16px)/2))}}
+@media(max-width:560px){.onderzoeken.carousel{grid-auto-columns:86%}}
+.carousel-kop{justify-content:space-between;align-items:flex-end;gap:16px}
+.carousel-knoppen button{min-width:44px;font-size:20px;line-height:1}
+/* Onderzoekskaart: vaste opbouw, zodat alle kaarten even rustig ogen. */
+.onderzoek{gap:8px}.onderzoek h3{margin:2px 0 0;font-size:20px}
+.onderzoek .rij{min-height:28px}
+.onderzoek .vraag{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.meer{align-self:flex-start;background:none;border:0;padding:0;font:600 15px Inter,sans-serif;color:var(--lab-tekst);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.aanbiedingen{margin-top:auto;display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--lijn)}
+.aanbod{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.2}
+.aanbod svg{flex:none;width:18px;height:18px}
+.aanbod.aan{background:var(--lab);color:#fff;text-decoration:none;border:1.5px solid var(--lab)}
+.aanbod.aan:hover{filter:brightness(1.12)}
+.aanbod.uit{border:1.5px dashed var(--lijn);color:color-mix(in srgb,currentColor 55%,transparent);font-weight:500}
+/* Pop-up met details */
+.lijndialoog{max-width:min(560px,calc(100% - 32px));border:0;border-radius:var(--r);padding:26px;background:var(--kaart);color:inherit;box-shadow:0 20px 60px rgb(0 0 0/.3)}
+.lijndialoog::backdrop{background:rgb(10 20 30/.55)}
+.lijndialoog>div{display:flex;flex-direction:column;gap:10px}.lijndialoog p{margin:0}.lijndialoog h2{margin:0}
+.lijndialoog .vraag{font:600 17px/1.35 Figtree,sans-serif;color:var(--lab-tekst)}
+.lijndialoog .sluit{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:inherit;cursor:pointer}
 .onderzoek{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
 .onderzoek .vraag{font:600 17px/1.35 Figtree,sans-serif;color:var(--lab-tekst);margin:0}
-.onderzoek p{margin:0}.onderzoek .btn{align-self:flex-start;margin-top:8px;color:var(--lab-tekst)}
+.onderzoek p{margin:0}
 .lab .chip .ic{color:var(--lab-tekst)}
 .lab .seg{border-color:var(--lab-tekst)}.lab .seg button[aria-pressed=true]{background:var(--lab)}
 .keten{list-style:none;padding:0;margin:8px 0 28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:k}
@@ -242,7 +262,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 /* collectieve intelligentie */
 .badge.labbadge{background:var(--lab);border-color:var(--lab);color:#fff}
 .rol{font-size:13px;font-weight:600;color:var(--blauw-tekst)}
-.onderzoek.uitgelicht{border-color:var(--blauw-tekst);box-shadow:inset 0 0 0 1px var(--blauw-tekst)}
 .groeizin{background:var(--zacht);border-radius:12px;padding:14px 18px;margin:0 0 24px}
 .groeizin a{color:var(--blauw-tekst);font-weight:600}
 .groei{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:10px 0 30px}
@@ -300,3 +319,45 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .bronkaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .bronkaart{display:flex;flex-direction:column;gap:4px;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:18px;text-decoration:none}
 .bronkaart:hover{border-color:var(--blauw-tekst)}.bronkaart b{font:700 18px Figtree,sans-serif;color:var(--lab-tekst)}.bronkaart span:last-child{font-size:15px;color:var(--mute)}
+
+/* ---------- Programma: principes in de praktijk ---------- */
+.praktijk{margin-top:22px;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:6px 18px}
+.praktijk summary{cursor:pointer;font:700 17px Figtree,sans-serif;min-height:44px;display:flex;align-items:center}
+.praktijktabel{width:100%;border-collapse:collapse;margin:6px 0 14px}
+.praktijktabel th,.praktijktabel td{text-align:left;padding:8px 10px;border-top:1px solid var(--lijn);vertical-align:middle}
+.praktijktabel thead th{border-top:0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blauw-tekst)}
+.praktijktabel th[scope=row]{width:1%;white-space:nowrap}
+@media(max-width:560px){.praktijktabel thead{display:none}.praktijktabel tr{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--lijn)}.praktijktabel th,.praktijktabel td{border:0;padding:0}}
+
+/* ---------- Teken: echt contact ---------- */
+.vorm.kan{border-color:var(--blauw-tekst)}.vorm .btn{align-self:flex-start}
+.contactnoot{margin:10px 0 0;font-weight:600}
+
+/* ---------- Opvolging: observatorium en soorten grenzen ---------- */
+.observatorium{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.observatorium li{display:flex;gap:14px;align-items:flex-start;background:var(--zacht);border:1.5px solid var(--lijn);border-radius:14px;padding:14px 16px}
+.observatorium li.nu{border-color:var(--kleur-tekst);box-shadow:inset 0 0 0 1px var(--kleur-tekst);background:var(--kaart)}
+.observatorium li>div{display:flex;flex-direction:column;gap:2px}.observatorium b{font:700 17px Figtree,sans-serif}
+.observatorium a{font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.observatorium .pnr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.observatorium li:not(.nu) .pnr{opacity:.55}
+.soort{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
+.soort-wettelijk{color:var(--kleur-tekst)}.soort-eigen{color:var(--blauw-tekst);border-style:dashed}
+.soorten{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 18px}.soorten p{margin:0;font-size:14.5px}
+.vereisten section.eigen{grid-column:1/-1;background:var(--zacht);border-radius:var(--r);padding:18px 20px}
+
+/* ---------- Opvolging › Statuten ---------- */
+.dimensies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.dimensie{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
+.dimensie header{display:flex;gap:12px;align-items:flex-start}.dimensie header svg{flex:none;width:26px;height:26px;margin-top:8px;color:var(--blauw-tekst)}
+.dimensie h3{margin:0;font-size:20px}.dimensie .kop{margin:2px 0 0;color:var(--accent-tekst);font-weight:600}
+.dimensie p{margin:0}.dimensie .klein{margin-top:auto}
+.dimensie .pnr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 16px Figtree,sans-serif}
+
+/* ---------- Laboratorium: relateren, toetsen, medieren ---------- */
+.toets .stap-kop{margin:8px 0 0;font-size:14px}.toets .stap-kop .klein{margin-left:4px}
+.oordelen{list-style:none;padding:0!important;margin:0;display:grid;gap:6px!important}
+.oordelen li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;font-size:14px}
+.oordeel{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.o-steunt .oordeel{color:var(--kleur-tekst)}.o-spanning .oordeel{color:var(--accent-tekst);border-style:dashed}
+.mediatie{margin:0;font-size:14.5px;background:var(--zacht);border-left:3px solid var(--lab-tekst);border-radius:0 10px 10px 0;padding:8px 12px}

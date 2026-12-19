@@ -20,7 +20,12 @@ alle('[data-actueel]').forEach(e => e.textContent = datum(PARTIJ.laatsteActualis
 alle('#logoMerk,[data-logo-merk]').forEach(e => {
   if (PARTIJ.logo) e.innerHTML = `<img src="${esc(PARTIJ.logo)}" alt="">`; else e.textContent = PARTIJ.initiaal;
 });
-if (PARTIJ.contact) alle('[data-contact]').forEach(e => e.textContent = PARTIJ.contact);
+const mailto = PARTIJ.contact ? 'mailto:' + PARTIJ.contact : null;
+if (mailto) {
+  alle('[data-contact]').forEach(e => e.innerHTML = `<a href="${esc(mailto)}">${esc(PARTIJ.contact)}</a>`);
+  alle('[data-contact-link]').forEach(e => e.href = mailto);
+  alle('[data-contact-noot]').forEach(e => e.hidden = false);
+}
 if (TECHNIEK.privacyverklaring) alle('[data-privacy]').forEach(e => e.innerHTML = `<a href="${esc(TECHNIEK.privacyverklaring)}">Privacyverklaring</a>`);
 alle('[data-broncode]').forEach(e => e.href = TECHNIEK.broncode);
 alle('[data-sjabloon]').forEach(e => e.href = TECHNIEK.sjabloon);
@@ -86,7 +91,7 @@ function tekenPrincipes() {
   const p = principe(gekozenPrincipe);
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
   $('principeDetail').innerHTML = `${icoon(p.icoon)}<h3>${esc(p.naam)}</h3><p>${esc(p.betekenis)}</p>
-    <dl><dt>Concreet in de samenleving</dt><dd>${esc(p.toepassing)}</dd>
+    <dl><dt>Voorbeeld in de praktijk</dt><dd>${esc(p.praktijk)}</dd>
     <dt>In ons programma</dt><dd>${punten.length ? punten.map(pp => `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>`).join(', ') : 'Een algemeen principe, niet aan één programmapunt gebonden.'}</dd></dl>`;
 }
 function kiesPrincipe(id, scroll) {
@@ -101,6 +106,7 @@ function kiesPrincipe(id, scroll) {
 $('principesRooster').addEventListener('click', e => { const b = e.target.closest('[data-principe]'); if (b) kiesPrincipe(b.dataset.principe, false); });
 document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
 tekenPrincipes();
+$('praktijkTabel').innerHTML = PRINCIPES.map(p => `<tr><th scope="row">${PrincipleChip(p.id)}</th><td>${esc(p.praktijk)}</td></tr>`).join('');
 $('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
 $('spanningen').innerHTML = SPANNINGEN.map(([a, b, t]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}</p></div>`).join('');
 
@@ -114,7 +120,10 @@ function tekenHero() {
 }
 
 /* ---------- 4. Teken ---------- */
-$('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelijk ? 'wettelijk' : ''}"><b>${esc(v.titel)}</b><p>${esc(v.uitleg)}</p><p class="klein">${esc(v.gewicht)}</p>${v.beschikbaar ? StatusIndicator('gedaan', 'stand', 'Mogelijk') : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
+const kan = v => v.beschikbaar && (v.kanaal !== 'mail' || mailto);
+$('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelijk ? 'wettelijk' : ''} ${kan(v) ? 'kan' : ''}"><b>${esc(v.titel)}</b><p>${esc(v.uitleg)}</p><p class="klein">${esc(v.gewicht)}</p>${kan(v)
+  ? (v.kanaal === 'mail' ? `<a class="btn vol klein-btn" href="${esc(mailto)}" title="${esc(PARTIJ.contact)}">${icoon('pijl')}Stuur een e-mail</a>` : StatusIndicator('gedaan', 'stand', 'Mogelijk'))
+  : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
 
 function kkPaneel(el, k) {
   if (!k) { el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`; return; }
@@ -134,34 +143,14 @@ tGem.addEventListener('input', () => {
   $('tGemInfo').textContent = k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.';
 });
 
-/* Tekenvlak */
-const pad = $('tPad'), ctx = pad.getContext('2d');
-let tekent = false;
-const pasAan = () => {
-  const r = pad.getBoundingClientRect();
-  if (!r.width) return;
-  pad.width = r.width * devicePixelRatio; pad.height = r.height * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  Object.assign(ctx, { lineWidth: 2.4, lineCap: 'round', strokeStyle: getComputedStyle(document.body).color });
-};
-const padWaarnemer = new ResizeObserver(pasAan);
-padWaarnemer.observe(pad);
-const positie = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-pad.addEventListener('pointerdown', e => { tekent = true; pad.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...positie(e)); });
-pad.addEventListener('pointermove', e => { if (tekent) { ctx.lineTo(...positie(e)); ctx.stroke(); } });
-pad.addEventListener('pointerup', () => tekent = false);
-const wisPad = () => ctx.clearRect(0, 0, pad.width, pad.height);
-$('tWis').addEventListener('click', wisPad);
-
 /* Demonstratie: valideert, maar verstuurt en bewaart niets zolang er geen backend is. */
 $('fTeken').addEventListener('submit', e => {
   e.preventDefault();
-  const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim(), jaar: +$('tJaar').value };
-  const k = kieskringVan(tGem.value), nu = new Date().getFullYear(), fouten = [];
+  const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim() };
+  const k = kieskringVan(tGem.value), fouten = [];
   if (!v.voornaam || !v.naam) fouten.push('Vul je voornaam en naam in.');
   if (!k) fouten.push('Kies je gemeente uit de lijst.');
   if (!/^\S+@\S+\.\S+$/.test(v.mail)) fouten.push('Controleer je e-mailadres.');
-  if (!(v.jaar > 1900 && v.jaar <= nu)) fouten.push('Vul een geldig geboortejaar in.');
   $('tFout').textContent = fouten.join(' ');
   if (fouten.length) return;
   const melding = $('tResultaat');
@@ -169,8 +158,13 @@ $('fTeken').addEventListener('submit', e => {
   melding.innerHTML = TECHNIEK.backend
     ? '<b>Bedankt.</b> Je krijgt een e-mail om je steun te bevestigen.'
     : `<b>Het formulier werkt.</b> In de echte versie telt je belofte mee in de kieskring ${esc(KK[k].n)} nadat je ze per e-mail bevestigt, en sturen we je de link naar Martine. Nu is er niets verstuurd of bewaard.`;
-  $('fTeken').reset(); wisPad(); kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
+  $('fTeken').reset(); kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
   melding.scrollIntoView({ block: 'nearest' });
+});
+/* Testgegevens: het proces tonen zonder echte persoonsgegevens. */
+$('tTest').addEventListener('click', () => {
+  Object.entries({ tVoornaam: 'Test', tNaam: 'Persoon', tGemeente: 'Leuven', tMail: 'test@voorbeeld.be' }).forEach(([id, w]) => $(id).value = w);
+  tGem.dispatchEvent(new Event('input'));
 });
 
 /* itsme-demonstratie: geen echte authenticatie, niets bewaard. */
@@ -234,7 +228,9 @@ alle('#kieskringen .seg button').forEach(b => b.addEventListener('click', () => 
   tekenOpvolging();
 }));
 $('oRegelsNoot').textContent = `De vereisten zoals ze golden voor ${REGELS_GELDIG_VOOR}. De FOD Binnenlandse Zaken werkt ze bij voor 2029; we controleren ze opnieuw zodra die versie verschijnt. De status toont onze werkelijke stand.`;
-$('oVereisten').innerHTML = VEREISTEN.map(g => `<section><div class="kop-ic">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3></div><ul>${g.items.map(VereisteItem).join('')}</ul></section>`).join('');
+$('oSoorten').innerHTML = Object.keys(SOORTEN).map(k => `<p>${SoortLabel(k)} ${esc(SOORTEN[k].uitleg)}</p>`).join('');
+$('oVereisten').innerHTML = VEREISTEN.map(g => `<section class="${g.statuten ? 'eigen' : ''}"><div class="kop-ic">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3></div><ul>${g.items.map(VereisteItem).join('')}</ul>${g.statuten ? `<a class="visielink" href="#statuten">Lees het gedachtegoed achter onze statuten ${icoon('pijl')}</a>` : ''}</section>`).join('');
+$('oFasen').innerHTML = OBSERVATORIUM.map((f, i) => `<li class="${f.nu ? 'nu' : ''}"><span class="pnr">${i + 1}</span><div><b>${esc(f.titel)}</b>${f.nu ? ' <span class="rol">Vandaag</span>' : ''}<span>${esc(f.wat)}</span>${f.link ? `<a href="${esc(f.link)}">Meer ${icoon('pijl')}</a>` : ''}</div></li>`).join('');
 $('oDeadlines').innerHTML = DEADLINES.map(d => `<li><b>${esc(d.wat)}</b>${esc(d.wanneer)}${d.bron ? '<br>' + EvidenceReference(d.bron) : ''}</li>`).join('');
 const STAND_ICOON = { gedaan: 'vink', bezig: 'klok', open: 'spiraal' };
 $('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s]) => `<li class="t-${esc(s)}">${icoon(STAND_ICOON[s], STAND[s])}<span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('');
@@ -243,6 +239,21 @@ $('oBronnen').innerHTML = Object.keys(BRONNEN).map(EvidenceReference).join('');
 /* ---------- 6. Laboratorium ---------- */
 $('lNiveaus').innerHTML = KENNISNIVEAUS.map(([n, u]) => `<li><b>${esc(n)}</b><span>${esc(u)}</span></li>`).join('');
 $('lLijnen').innerHTML = ONDERZOEK.map(ResearchCard).join('');
+/* Details van een onderzoekslijn in een pop-up; links erin sluiten de pop-up. */
+const dialoog = $('lijnDialoog');
+$('lLijnen').addEventListener('click', e => {
+  const b = e.target.closest('[data-lijn]');
+  if (!b) return;
+  $('lijnInhoud').innerHTML = ResearchDetail(onderzoekslijn(b.dataset.lijn));
+  dialoog.showModal();
+});
+$('lijnSluit').addEventListener('click', () => dialoog.close());
+dialoog.addEventListener('click', e => { if (e.target === dialoog || e.target.closest('a, .chip')) dialoog.close(); });
+/* Carousel: native scroll-snap; de knoppen schuiven één kaart. */
+document.querySelectorAll('[data-schuif]').forEach(b => b.addEventListener('click', () => {
+  const rij = $('lLijnen'), kaart = rij.firstElementChild;
+  rij.scrollBy({ left: Number(b.dataset.schuif) * (kaart ? kaart.offsetWidth + 16 : rij.clientWidth), behavior: 'smooth' });
+}));
 
 /* De experimenten staan in js/experimenten/. */
 
@@ -255,7 +266,6 @@ function toonView(id) {
   alle('nav[aria-label=Hoofdmenu] a').forEach(a => a.toggleAttribute('aria-current', a.dataset.pijler === pijler));
   if (id === 'programma') tekenHero();
   if (id === 'opvolging') { verkiezing = document.querySelector('#kieskringen .seg [aria-pressed=true]').dataset.el; tekenOpvolging(); }
-  if (id === 'teken') pasAan();
 }
 function route() {
   const doel = $(decodeURIComponent(location.hash.slice(1))) || $('programma');

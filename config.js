@@ -19,7 +19,7 @@ const PARTIJ = {
   blauw: '#2D85C3',                 // blauw: vertrouwen, openheid; samen met groen de blend
   accent: '#e07a4a',                // accentkleur voor wat aandacht vraagt
   labKleur: '#1d4f86',              // diepblauw: eigen karakter van het Open Laboratorium
-  contact: null,                    // e-mailadres; null = nog niet beschikbaar
+  contact: 'yves@impute.be',        // e-mailadres; null = nog niet beschikbaar
   status: 'in oprichting',          // werkelijke juridische status
   motto: 'I am I, and I want you to be you.',
   laatsteActualisatie: '2026-12-19' // datum waarop deze site inhoudelijk werd nagekeken
@@ -52,15 +52,17 @@ const TRANSPARANTIE = [
     ['Zes programmarichtingen, nog geen uitgewerkte beleidsvoorstellen.', 'gedaan'],
     ['Deze website, als open broncode.', 'gedaan'],
     ['Een werkend prototype voor collectieve intelligentie, met fictieve bijdragen.', 'gedaan'],
-    ['Een demonstratie over publieke geldstromen, met fictieve gegevens.', 'gedaan']]},
+    ['Een demonstratie over publieke geldstromen, met fictieve gegevens.', 'gedaan'],
+    ['Een contactadres waarop je ons echt bereikt.', 'gedaan']]},
   { id: 'open-vragen', titel: 'Wat nog openstaat', items: [
     ['Definitieve naam, letterwoord en logo.', 'open'],
-    ['Juridische structuur (vzw of feitelijke vereniging) en statuten.', 'open'],
+    ['Juridische structuur (vzw of feitelijke vereniging) en statuten, vertrekkend van het soevereiniteitskompas.', 'bezig'],
     ['Kandidaten en lijsttrekkers per kieskring.', 'open'],
     ['Concrete beleidsvoorstellen per programmapunt.', 'open'],
+    ['Klassieke beleidsdomeinen (onderwijs, gezondheidszorg, economie, veiligheid, mobiliteit) vanuit hetzelfde gedachtegoed.', 'open'],
     ['De precieze verkiezingsregels en datum voor 2029.', 'open']]},
   { id: 'beperkingen', titel: 'Wat deze website nog niet kan', items: [
-    ['Er is geen backend: formulieren verzamelen niets en tellen niets.', 'open'],
+    ['Er is geen backend: formulieren verzamelen niets en tellen niets. Contact verloopt voorlopig per e-mail.', 'open'],
     ['De itsme-route is een demonstratie zonder echte authenticatie.', 'open'],
     ['Er zijn nog geen geverifieerde steunbetuigingen om te tonen.', 'open'],
     ['De gemeentelijst komt uit Wikidata en is niet officieel gecontroleerd.', 'open']]}

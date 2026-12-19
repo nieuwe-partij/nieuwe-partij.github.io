@@ -69,21 +69,54 @@ function ProgrammeCard(pp, nr) {
   </article>`;
 }
 
+/*
+ * Wat een onderzoekslijn al te bieden heeft: altijd dezelfde twee vakjes,
+ * gevuld (link) of leeg (gestippeld). Zo zie je meteen wat er is en wat niet.
+ */
+function ResearchOffers(o) {
+  const vak = (icoonNaam, href, label, leeg) => href
+    ? `<a class="aanbod aan" href="${esc(href)}">${icoon(icoonNaam)}<span>${esc(label)}</span></a>`
+    : `<span class="aanbod uit">${icoon(icoonNaam)}<span>${esc(leeg)}</span></span>`;
+  return `<div class="aanbiedingen">
+    ${vak('kolf', o.experiment && `#experiment-${o.experiment}`, o.status === 'prototype' ? 'Experiment' : 'Demonstratie', 'Nog geen experiment')}
+    ${vak('boek', o.visie && `#${o.visie}`, 'Visie', 'Nog geen visie')}
+  </div>`;
+}
+
+/* Beknopte kaart met een vaste opbouw; alle details staan in de pop-up (ResearchDetail). */
 function ResearchCard(o) {
-  const pp = programmapunt(o.programma);
-  return `<article class="onderzoek ${o.rol ? 'uitgelicht' : ''}" id="lijn-${esc(o.id)}">
+  return `<article class="onderzoek" id="lijn-${esc(o.id)}">
     <div class="rij">${StatusIndicator(o.status)}${o.rol ? `<span class="rol">${esc(o.rol)}</span>` : ''}</div>
     <h3>${esc(o.titel)}</h3>
+    <p class="vraag">${esc(o.vraag)}</p>
+    <button type="button" class="meer" data-lijn="${esc(o.id)}" aria-haspopup="dialog">Meer over deze lijn</button>
+    ${ResearchOffers(o)}
+  </article>`;
+}
+
+function ResearchDetail(o) {
+  const pp = programmapunt(o.programma);
+  return `<div class="rij">${StatusIndicator(o.status)}${o.rol ? `<span class="rol">${esc(o.rol)}</span>` : ''}</div>
+    <h2 id="lijnTitel">${esc(o.titel)}</h2>
     <p class="vraag">${esc(o.vraag)}</p>
     <p>${esc(o.beschrijving)}</p>
     ${o.statusNoot ? `<p class="klein">${esc(o.statusNoot)}</p>` : ''}
     <p class="klein">Hoort bij programmapunt: ${pp ? `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>` : 'nog geen'}</p>
     <div class="chips">${o.principes.map(PrincipleChip).join('')}</div>
-    ${o.experiment ? `<a class="btn klein-btn" href="#experiment-${esc(o.experiment)}">${icoon('kolf')}${o.status === 'prototype' ? 'Probeer het experiment' : 'Bekijk de demonstratie'}</a>` : ''}
-    ${o.visie ? `<a class="visielink" href="#${esc(o.visie)}">Lees onze visie op ${esc(o.titel.toLowerCase())} ${icoon('pijl')}</a>` : ''}
-  </article>`;
+    ${ResearchOffers(o)}`;
+}
+
+/* Een bron of inspiratie als klikbare kaart: { titel, rol, uitleg, url }. */
+function SourceCard(b) {
+  return `<a class="bronkaart" href="${esc(b.url)}" rel="noopener"><span class="rol">${esc(b.rol)}</span><b>${esc(b.titel)}</b><span>${esc(b.uitleg)}</span></a>`;
+}
+
+/* Wettelijk verplicht of zelf opgelegd: twee soorten grenzen. */
+function SoortLabel(sleutel) {
+  const s = SOORTEN[sleutel];
+  return s ? `<span class="soort soort-${esc(sleutel)}" title="${esc(s.uitleg)}">${esc(s.label)}</span>` : '';
 }
 
 function VereisteItem(v) {
-  return `<li class="vereiste st-${esc(v.status)}">${StatusIndicator(v.status, 'stand')}<div><b>${esc(v.tekst)}</b><p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</div></li>`;
+  return `<li class="vereiste st-${esc(v.status)}">${StatusIndicator(v.status, 'stand')}<div><b>${esc(v.tekst)}</b> ${SoortLabel(v.soort)}<p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</div></li>`;
 }

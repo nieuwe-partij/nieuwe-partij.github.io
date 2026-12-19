@@ -309,7 +309,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .identiteit li{display:grid;gap:4px;justify-items:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:22px}
 .identiteit .ic{width:32px;height:32px;color:var(--kleur-tekst);margin-bottom:6px}
 .identiteit b{font:800 24px/1.1 Figtree,sans-serif}.identiteit span:last-child{color:var(--mute);font-size:17px}
-.herolink{margin:-4px 0 22px}.herolink a{color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px;text-underline-offset:3px}.herolink .ic{width:18px;height:18px}
+.herolink{margin:4px 0 0}.herolink a{color:rgb(255 255 255/.8);text-underline-offset:3px;display:inline-block;padding-block:12px}.herolink a:hover{color:#fff}
 .visielink{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--lab-tekst);margin-top:4px;min-height:44px}
 .visielink .ic{width:18px;height:18px}
 .veld-kop{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;font:700 15px Figtree,sans-serif;margin:18px 0 8px}

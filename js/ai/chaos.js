@@ -87,8 +87,8 @@ const VISUALS = {
         <line x1="-22" y1="${y}" x2="-92" y2="${y - 8}"/><circle cx="-100" cy="${y - 8}" r="7" fill="#fff"/>
         <line x1="22" y1="${y}" x2="92" y2="${y + 6}"/><circle cx="100" cy="${y + 6}" r="7" ${i % 3 === 1 ? 'fill="none" stroke-dasharray="3 3"' : 'fill="#fff"'}/>`; }).join('');
     return `<line x1="0" y1="-140" x2="0" y2="140" stroke-width="3"/><g stroke="#fff" stroke-opacity=".55">${wervels}</g>
-      <text x="-100" y="-142" class="lbl">context en bewijs</text><text x="100" y="-142" class="lbl">verantwoordelijke en gevolg</text>
-      <text y="170" class="lbl">gestippeld: beschermd, niet voor iedereen zichtbaar</text>`;
+      <text x="-100" y="-142" class="lbl">bewijs en regel</text><text x="100" y="-142" class="lbl">wie mag het zien</text>
+      <text y="170" class="lbl">elk blok verwijst naar het vorige · gestippeld: privé</text>`;
   },
   'bee-hive': k => {
     const zeshoek = (cx, cy, r) => Array.from({ length: 6 }, (_, i) => { const h = Math.PI / 6 + i * Math.PI / 3; return `${f(cx + r * Math.cos(h))},${f(cy + r * Math.sin(h))}`; }).join(' ');
@@ -102,12 +102,20 @@ const VISUALS = {
       `${icoonIn('ster', 0, 0, 20, '#fff')}<text y="-150" class="lbl">elke cel zelfstandig, verbonden rond een doel</text><text y="168" class="lbl">gestippeld: AI-agent · zuil: organisatie</text>`;
   },
   vioras: k => {
-    const n = 22, punten = Array.from({ length: n }, (_, i) => { const t = i / (n - 1), h = t * 3.4 * Math.PI, s = 10 + 126 * t; return { x: s * Math.cos(h), y: s * Math.sin(h), t, i }; });
-    const pad = 'M' + punten.map(p => `${f(p.x)} ${f(p.y)}`).join('L');
-    return `<path d="${pad}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-      ${punten.map(p => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(3 + p.t * 6)}" fill="${p.i % 4 === 3 ? 'none' : p.i % 5 === 0 ? k : '#fff'}" stroke="#fff" ${p.i % 4 === 3 ? 'stroke-dasharray="2 2" stroke-opacity=".6"' : 'stroke-opacity="0"'}/>`).join('')}
-      <circle r="7" fill="${k}"/>
-      <text y="-150" class="lbl">ervaring wordt les, les wordt een nieuw begin</text><text y="168" class="lbl">gestippeld: bewust vergeten</text>`;
+    /* Een werkstroom als kroniek: stappen na elkaar, elk met een rol uit RACI, en één menselijke goedkeuring. */
+    const stappen = [['R', 'uitvoeren'], ['C', 'raadplegen'], ['A', 'goedkeuren'], ['R', 'uitvoeren'], ['I', 'informeren']];
+    const pos = stappen.map((_, i) => ({ x: -130 + i * 65, y: i % 2 ? 22 : -22 }));
+    const pijlen = pos.slice(1).map((q, i) => `<line x1="${f(pos[i].x + 22)}" y1="${f(pos[i].y)}" x2="${f(q.x - 22)}" y2="${f(q.y)}" marker-end="url(#vpijl)"/>`).join('');
+    const kroniek = Array.from({ length: 14 }, (_, i) => `<line x1="${f(-150 + i * 23)}" y1="112" x2="${f(-150 + i * 23)}" y2="${i % 3 ? 122 : 130}"/>`).join('');
+    return `<defs><marker id="vpijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#fff"/></marker></defs>
+      <g stroke="#fff" stroke-opacity=".6" stroke-width="2">${pijlen}</g>
+      ${pos.map((p, i) => { const [rol, wat] = stappen[i], mens = rol === 'A';
+        return `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="21" fill="${mens ? PARTIJ.accent : k}" fill-opacity="${mens ? .9 : .55}" stroke="#fff" stroke-opacity=".8"/>
+          <text x="${f(p.x)}" y="${f(p.y + 5)}" class="rol">${rol}</text><text x="${f(p.x)}" y="${f(p.y + (i % 2 ? 42 : -32))}" class="lbl">${wat}</text>`; }).join('')}
+      <line x1="-155" y1="112" x2="155" y2="112" stroke="#fff" stroke-opacity=".5"/><g stroke="#fff" stroke-opacity=".5">${kroniek}</g>
+      <text y="152" class="lbl">kroniek: wat gebeurde, door wie, wanneer</text>
+      <text y="-130" class="lbl">R voert uit · A beslist · C denkt mee · I wordt geïnformeerd</text>
+      <text y="-110" class="lbl">oranje: een mens keurt goed</text>`;
   }
 };
 const visual = s => `<svg class="sysvisual" viewBox="-180 -180 360 370" role="img" aria-label="${esc(s.naam)}: ${esc(s.concept)}">${VISUALS[s.id](s.kleur)}</svg>`;
@@ -193,7 +201,8 @@ function onepager(s, i) {
     ${visual(s)}
   </div></div>
   <div class="band"><div class="wrap twee">
-    <div><h2>Waarom het bestaat</h2><p>${esc(s.waarom)}</p></div>
+    <div><h2>Waarom het bestaat</h2><p>${esc(s.waarom)}</p>
+      ${s.naamHerkomst ? `<h3>Waar de naam vandaan komt</h3><p>${esc(s.naamHerkomst)}</p>` : ''}</div>
     <div><h2>Wat het is</h2><p>${esc(s.identiteit)}</p>
       <aside class="sysvannaar"><p class="klein">Verder dan de wet</p><p><b>Van ${esc(s.vannaar[0])} naar ${esc(s.vannaar[1])}.</b> ${esc(s.vannaar[2])}</p><a class="visielink" href="#ai-ontplooiing">Van wettelijke bescherming naar ontplooiing ${icoon('pijl')}</a></aside></div>
   </div></div>

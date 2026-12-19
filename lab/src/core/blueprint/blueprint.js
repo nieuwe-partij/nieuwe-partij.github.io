@@ -7,7 +7,7 @@ export const BLUEPRINT = [
   { n: 1, naam: 'Blueprint', burger: 'Eén gedeelde taal', symbool: 'cirkel',
     uitleg: 'Hetzelfde patroon keert terug op elke schaal: bij één idee, een voorstel, de partij en het platform zelf.', stappen: [] },
   { n: 1, naam: 'Context', burger: 'Het veld', symbool: 'veld',
-    uitleg: 'Een voorstel heeft een identiteit, maar bestaat altijd in een veld van mensen, regels en middelen. Het veld mag groeien zonder dat de identiteit verandert.', stappen: ['a', 'b'] },
+    uitleg: 'Een voorstel heeft een identiteit en bestaat altijd in een veld van mensen, regels en middelen. Het veld mag groeien zonder dat de identiteit verandert.', stappen: ['a', 'b'] },
   { n: 2, naam: 'Tensions', burger: 'Spanningen', symbool: 'vectoren',
     uitleg: 'Twee of meer krachten die elkaar tegenwerken of aanvullen. Een spanning is niet altijd een probleem; soms is ze de voorwaarde voor evenwicht.', stappen: ['c'] },
   { n: 3, naam: 'Manifestations', burger: 'Luisteren, afwegen, bijsturen', symbool: 'driehoek',

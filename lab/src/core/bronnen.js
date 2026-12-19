@@ -1,6 +1,6 @@
 /*
  * Toegang tot de gegevens die het labo deelt met de partijsite (klassieke scripts in /config en /data).
- * Eén bron van waarheid: de principes en de identiteit staan maar op één plaats.
+ * Eén bron van waarheid: de principes en de identiteit staan op één plaats.
  */
 export const partij = () => (typeof PARTIJ !== 'undefined' ? PARTIJ : { naam: 'Een levende democratie', contact: null, motto: '' });
 export const principes = () => (typeof PRINCIPES !== 'undefined' ? PRINCIPES : []);

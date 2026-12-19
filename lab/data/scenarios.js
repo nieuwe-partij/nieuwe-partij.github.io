@@ -7,7 +7,7 @@
 export const SCENARIOS = [
   {
     id: 'eenmalige-gegevens', herkomst: 'fictief', uitdaging: 'efficiente-overheid',
-    titel: 'Gegevens maar één keer opgeven',
+    titel: 'Gegevens één keer opgeven',
     vraag: 'Waarom moeten burgers dezelfde gegevens meerdere keren aan verschillende overheidsdiensten bezorgen?',
     trefwoorden: ['gegevens', 'opnieuw', 'meerdere keren', 'telkens', 'attest', 'formulier', 'diensten', 'dubbel', 'administratie', 'invullen', 'papieren'],
     signaal: {
@@ -25,14 +25,14 @@ export const SCENARIOS = [
       }
     },
     context: {
-      identiteit: 'Eenmalige gegevensopvraging: de overheid vraagt een gegeven maar één keer en hergebruikt het met toestemming.',
+      identiteit: 'Eenmalige gegevensopvraging: de overheid vraagt een gegeven één keer en hergebruikt het met toestemming.',
       veld: [['Burgers', 'leveren gegevens en willen controle'], ['Gemeente', 'eerste aanspreekpunt, vraagt vaak attesten op'], ['Vlaamse en federale diensten', 'beheren de basisregisters'], ['Toezichthouder gegevensbescherming', 'bewaakt doelbinding en minimale gegevens'], ['Wetgever', 'bepaalt wie welke gegevens mag gebruiken'], ['IT-leveranciers', 'bouwen en onderhouden de koppelingen'], ['Budget', 'koppelingen en loketpersoneel kosten geld']],
       procedures: ['Aanvraag van een premie of tegemoetkoming', 'Melding van een verhuis', 'Inschrijving in een school of kinderopvang'],
       beperkingen: ['Doelbinding: een gegeven mag niet voor elk doel hergebruikt worden.', 'Bevoegdheden zijn verdeeld over gemeente, gewest en federale overheid.', 'Niet iedereen gebruikt digitale kanalen.']
     },
     bronnen: [
       { titel: 'Wettelijk principe van eenmalige gegevensopvraging (only once)', datum: null, soort: 'wetgeving', feit: 'Er bestaat in België een wettelijk principe dat overheden gegevens die ze al hebben niet opnieuw mogen opvragen.', interpretatie: 'Het principe wordt in de praktijk niet overal toegepast.', beperking: 'De precieze tekst en reikwijdte zijn voor deze demonstratie niet opnieuw nagekeken.', herkomst: 'onzeker' },
-      { titel: 'Ervaringen van burgers', datum: null, soort: 'bijdragen', feit: 'Vier fictieve bijdragen beschrijven dubbele aanvragen.', interpretatie: 'Het probleem is herkenbaar, maar de omvang is onbekend.', beperking: 'Verzonnen voor de demonstratie.', herkomst: 'fictief' }
+      { titel: 'Ervaringen van burgers', datum: null, soort: 'bijdragen', feit: 'Vier fictieve bijdragen beschrijven dubbele aanvragen.', interpretatie: 'Het probleem is herkenbaar; de omvang is onbekend.', beperking: 'Verzonnen voor de demonstratie.', herkomst: 'fictief' }
     ],
     spanningen: [
       { links: 'Gegevens delen', rechts: 'Privacy', principes: ['samenwerking', 'vrijheid'], belanghebbenden: 'Burgers, diensten, toezichthouder',
@@ -46,8 +46,8 @@ export const SCENARIOS = [
         risicos: 'Eén standaard kan lokale noden negeren.', criteria: 'Aantal gemeenten dat aansluit; tevredenheid van burgers per gemeente.' }
     ],
     mediatie: {
-      luisteren: 'Burgers willen minder dubbel werk, maar ook weten wie hun gegevens gebruikt. Loketmedewerkers zien wie digitaal afhaakt.',
-      afwegen: 'Snelheid en eenvoud wegen zwaar, maar mogen de keuzevrijheid en de bescherming van gegevens niet wegnemen.',
+      luisteren: 'Burgers willen minder dubbel werk en ook weten wie hun gegevens gebruikt. Loketmedewerkers zien wie digitaal afhaakt.',
+      afwegen: 'Snelheid en eenvoud wegen zwaar en mogen toch de keuzevrijheid en de bescherming van gegevens niet wegnemen.',
       bijsturen: 'Begin klein bij één procedure, meet, en breid pas uit als bezwaren en fouten beheersbaar blijven.',
       perspectieven: [
         { wie: 'Burgers die vaak aanvragen doen', zegt: 'Vul het één keer in en laat de diensten het onderling regelen.' },
@@ -65,7 +65,7 @@ export const SCENARIOS = [
     },
     ontwerp: {
       titel: 'Hergebruik met toestemming, met een menselijke route',
-      doel: 'Burgers leveren een gegeven maar één keer aan, en houden zicht op wie het gebruikt.',
+      doel: 'Burgers leveren een gegeven één keer aan, en houden zicht op wie het gebruikt.',
       mechanisme: 'Bij elke aanvraag kiest de burger: gegevens ophalen bij de bron, of zelf aanleveren. Een overzicht toont wie welk gegeven wanneer gebruikte. Wie niet digitaal kan, krijgt dezelfde dienst aan het loket.',
       kosten: 'Hypothese: vooral koppelingen en opleiding van loketpersoneel; geen raming beschikbaar.',
       voordelen: ['Minder tijdverlies voor burgers', 'Minder fouten door overtypen', 'Meer mensen krijgen waar ze recht op hebben'],
@@ -105,7 +105,7 @@ export const SCENARIOS = [
       tegenstrijdigheden: ['Ouders vragen meer veiligheid; sommige handelaars vrezen minder bereikbaarheid.'],
       onzekerheden: ['De ongevallencijfers van 2026 zijn nog niet gepubliceerd.'],
       oorsprong: {
-        waarom: 'Burgers zien werken in hun straat, maar niet wat ze kosten of opleveren.',
+        waarom: 'Burgers zien werken in hun straat, niet wat ze kosten of opleveren.',
         doel: 'Kosten, beslissingen en resultaten van één project naast elkaar leggen.',
         betrokken: 'Gemeenteraad, dienst mobiliteit, scholen, ouders, buurtbewoners, handelaars.',
         beschikbaar: 'Begroting, gunningsbesluit, betalingen en twee tellingen (alles fictief).',
@@ -136,7 +136,7 @@ export const SCENARIOS = [
     ],
     mediatie: {
       luisteren: 'Ouders willen veiligheid, handelaars bereikbaarheid, de gemeente wil binnen budget blijven. Eén school botst op bezwaar van de buurt.',
-      afwegen: 'Veiligheid van kinderen weegt zwaar, maar de oplossing moet ook werken voor wie in de straat woont of werkt.',
+      afwegen: 'Veiligheid van kinderen weegt zwaar. De oplossing moet ook werken voor wie in de straat woont of werkt.',
       bijsturen: 'Bij de vierde school loopt een bemiddeling. De evaluatie in 2027 beslist over uitbreiding of aanpassing.',
       perspectieven: [
         { wie: 'Ouders', zegt: 'Mijn kind fietst nu wel alleen naar school.' },
@@ -145,7 +145,7 @@ export const SCENARIOS = [
         { wie: 'Gemeentebestuur', zegt: 'We blijven binnen het budget en zijn op schema voor drie scholen.' },
         { wie: 'Oppositie', zegt: 'De onderhoudskosten na 2027 staan nergens.' }
       ],
-      ondervertegenwoordigd: ['Kinderen zelf worden niet bevraagd.', 'Mensen die door de werken omrijden, maar niet in de buurt wonen.'],
+      ondervertegenwoordigd: ['Kinderen zelf worden niet bevraagd.', 'Mensen die door de werken omrijden zonder in de buurt te wonen.'],
       opties: [
         { id: 'doorgaan', titel: 'Afwerken zoals gepland', mechanisme: 'De vierde schoolstraat volgt na de bemiddeling.', voordelen: 'Binnen budget en planning.', risicos: 'Weerstand in de buurt blijft.' },
         { id: 'aanpassen', titel: 'Vierde school anders aanpakken', mechanisme: 'Een zone 30 met begeleiders in plaats van een schoolstraat.', voordelen: 'Minder hinder voor de buurt.', risicos: 'Mogelijk minder veilig.' },

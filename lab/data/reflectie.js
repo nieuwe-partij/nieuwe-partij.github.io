@@ -22,7 +22,7 @@ export const REFLECTIE = [
 /* Waar de implementatie afwijkt van de bedoeling. */
 export const AFWIJKINGEN = [
   'Het beleidslab analyseert niets: het toont vooraf geschreven scenario\'s. De vrije vraag wordt alleen aan een scenario gekoppeld.',
-  'Een bezoeker kan argumenten toevoegen en stappen goedkeuren, maar niemand anders ziet dat. Collectieve intelligentie is dus nog niet collectief.',
-  'Afwijkende perspectieven zijn zichtbaar, maar door de initiatiefnemer verwoord.',
+  'Een bezoeker kan argumenten toevoegen en stappen goedkeuren. Niemand anders ziet dat. Collectieve intelligentie is dus nog niet collectief.',
+  'Afwijkende perspectieven zijn zichtbaar, wel verwoord door de initiatiefnemer.',
   'Er is geen onafhankelijke controle op het platform zelf.'
 ];

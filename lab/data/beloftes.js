@@ -82,7 +82,7 @@ export const BELOFTES = [
     belofte: 'Een nieuwe sporthal, binnen het budget van 4 miljoen euro.',
     wie: 'Bestuursmeerderheid', verantwoordelijk: 'Schepen van sport',
     status: 'betwist', bijgewerkt: '2026-11-15',
-    waarom: 'De sporthal is open, maar of ze binnen budget bleef, hangt af van wat je meetelt. Het bestuur rekent de parking apart; de oppositie niet. Daarom staat de status op betwist.',
+    waarom: 'De sporthal is open. Of ze binnen budget bleef, hangt af van wat je meetelt. Het bestuur rekent de parking apart; de oppositie niet. Daarom staat de status op betwist.',
     keten: [
       { fase: 'Belofte', datum: '2024-09-15', tekst: 'Sporthal voor 4 miljoen euro.' },
       { fase: 'Beleidsvoornemen', datum: '2024-12-16', tekst: 'In het meerjarenplan.' },

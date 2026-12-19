@@ -28,7 +28,7 @@ export default {
       <p>Gemeente ${esc(PROJECT.gemeente)} · Verantwoordelijk: ${esc(PROJECT.verantwoordelijk)} · Stand op ${esc(datum(PROJECT.bijgewerkt))}</p>
       <div class="tegels">${elk(FASEN, ([f, label, uitleg]) => `<div class="tegel"><span class="klein">${esc(label)}</span><b>${esc(euro(totaal(f)))}</b><span class="klein">${esc(uitleg)}</span>${f !== 'gepland' ? `<span class="tegel-balk"><i style="width:${procent(totaal(f), tot.gepland)}%"></i></span>` : ''}</div>`)}
         <div class="tegel"><span class="klein">Resultaat gemeten</span><b>${PROJECT.posten.filter(p => p.resultaat.gemeten).length} van ${PROJECT.posten.length}</b><span class="klein">posten met een meting</span></div></div>
-      <p class="klein">Toegekend is niet uitgegeven, en uitgegeven is niet gecontroleerd. ${esc(euro(totaal('uitgegeven') - totaal('geverifieerd')))} is betaald maar nog niet gecontroleerd tegen oplevering.</p>
+      <p class="klein">Toegekend is niet uitgegeven, en uitgegeven is niet gecontroleerd. ${esc(euro(totaal('uitgegeven') - totaal('geverifieerd')))} is betaald en nog niet gecontroleerd tegen oplevering.</p>
     </div></div>
     <div class="band zacht"><div class="wrap twee">
       <div><h2>Waar het geld vandaan komt</h2>

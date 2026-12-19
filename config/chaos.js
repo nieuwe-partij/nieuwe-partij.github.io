@@ -178,6 +178,7 @@ const CHAOS = {
       identiteit: 'De vertrouwensarchitectuur en historische ruggengraat van het ecosysteem. Hier worden relevante gebeurtenissen, handelingen, beslissingen en wijzigingen geregistreerd en controleerbaar gemaakt, met hun herkomst en bewijs. Git, blockchain en verwante bewijsstructuren zijn mogelijke technische vormen, waar hun eigenschappen passen; ze zijn niet de definitie.',
       spanning: ['Transparantie', 'Privacy en menselijke waardigheid', 'Openheid over hoe macht werkt, bescherming van wie er geen heeft. Transparant betekent niet dat alles voor iedereen zichtbaar is.'],
       bescherming: 'Het concept van de Trust Spine is vastgelegd met een i-DEPOT, een gedateerd bewijs bij het Benelux-Bureau voor de Intellectuele Eigendom. Zo blijft het een gemeenschappelijk goed, ook tegenover instellingen die al met blockchain werken, zoals KBC.',
+      beschermingUitleg: 'https://www.chatgpt.com/?q=licht-dit-even-toe-https://github.com/concordia-field/KBC-systemisch-falen',
       onderscheid: [
         ['Traceerbaar', 'We kunnen nagaan hoe het gebeurde.'],
         ['Rechtmatig', 'Het gebeurde volgens de wet.'],

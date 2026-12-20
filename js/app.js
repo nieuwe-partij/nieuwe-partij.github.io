@@ -299,7 +299,7 @@ alle('nav.sub').forEach(nav => {
   const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(a => [a.hash.slice(1), a]));
   const waarnemer = new IntersectionObserver(items => items.forEach(i => {
     if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
-  }), { rootMargin: `-${Math.round(140 * (parseFloat(getComputedStyle(document.documentElement).zoom) || 1))}px 0px -70% 0px` }); // in schermpixels, ook in de AI-browser (zoom)
+  }), { rootMargin: `-${Math.round(8.75 * parseFloat(getComputedStyle(document.documentElement).fontSize))}px 0px -70% 0px` }); // 8.75rem, in pixels: volgt de gekozen grootte
   links.forEach((a, id) => { const doel = $(id); if (doel) waarnemer.observe(doel); });
 });
 

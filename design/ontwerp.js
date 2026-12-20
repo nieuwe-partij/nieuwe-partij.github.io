@@ -71,11 +71,11 @@ function Portaal() {
     <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
   /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
-   * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 89px). */
+   * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 5.5625rem). */
   const links = new Map([...inhoud.querySelectorAll('.o-inhoud a')].map(a => [a.hash.slice(1), a]));
   const waarnemer = new IntersectionObserver(items => items.forEach(i => {
     if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
-  }), { rootMargin: `-${Math.round(89 * (parseFloat(getComputedStyle(document.documentElement).zoom) || 1))}px 0px -80% 0px` }); // in schermpixels, ook in de AI-browser (zoom)
+  }), { rootMargin: `-${Math.round(5.5625 * parseFloat(getComputedStyle(document.documentElement).fontSize))}px 0px -80% 0px` }); // 5.5625rem (89px), in pixels: volgt de gekozen grootte
   inhoud.querySelectorAll('.o-sectie').forEach(s => waarnemer.observe(s));
 }
 

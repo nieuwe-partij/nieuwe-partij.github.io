@@ -2,15 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script>
-/* Vier weergaven: laptop, tablet, mobiel en AI-browser. Het browserpaneel van een AI-app (Claude, Codex) krijgt de
-   weergave "ai": 70% zoom, zodat de verhoudingen die van een laptop zijn. ?weergave=ai of ?weergave=gewoon zet het
-   vast in deze browser. Een gewone browser merkt niets. */
-(() => { const v = new URLSearchParams(location.search).get('weergave');
-  if (v) localStorage.setItem('weergave', v);
-  const w = localStorage.getItem('weergave') || (/\b(Claude|Codex)\//.test(navigator.userAgent) ? 'ai' : 'gewoon');
-  if (w === 'ai') document.documentElement.dataset.weergave = 'ai'; })();
-</script>
+<script src="js/weergave-start.js?v=20261223h"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Een levende democratie</title>
 <meta name="claude:search" content="Website van een Belgische politieke partij in oprichting met werktitel Een levende democratie. Bezoekers lezen het programma met dertien principes en zes programmapunten over transparantie en de rol van AI, geven hun steun per gemeente en kieskring, volgen de oprichting op een kaart en checklist, en bekijken een Open Laboratorium met een demonstratie over publieke geldstromen. Warme diepgroene en abrikooskleurige vlakken met lijniconen en een spiraalmotief.">
@@ -18,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261222t">
+<link rel="stylesheet" href="css/site.css?v=20261223h">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -640,7 +632,8 @@
 <script src="js/programma/beleidsmatrix.js?v=20261222l"></script>
 <script src="js/constellatie.js?v=20261222l"></script>
 <script src="js/ai/chaos.js?v=20261222l"></script>
-<script src="js/beweging.js?v=20261222l"></script>
-<script src="js/app.js?v=20261222l"></script>
+<script src="js/beweging.js?v=20261223h"></script>
+<script src="js/app.js?v=20261223h"></script>
+<script src="js/weergave.js?v=20261223h"></script>
 </body>
 </html>

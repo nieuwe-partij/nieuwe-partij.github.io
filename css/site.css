@@ -249,7 +249,9 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* leren */
 /* Slot: de laatste band van een pagina wordt donker en loopt over in een nog donkerdere voet. Het einde komt eraan.
    De titel spreekt zachter, op de maat van de naam in de kop. Inhoud uit config/sloten.js. */
-.donker{background:linear-gradient(125deg,#163b36,#14334d);color:#eef3f1}
+.donker{background:linear-gradient(125deg,#163b36,#14334d);color:#eef3f1;
+  /* Op donker eigen tinten: grijze tekst en lijnen die bij een lichte achtergrond horen, verdwijnen hier anders. */
+  --mute:rgb(238 243 241/.72);--lijn:rgb(255 255 255/.16);--zacht:rgb(255 255 255/.08)}
 .slot h2{font:700 20px/1.3 Figtree,sans-serif;margin:0}.slot .kop-ic{margin-bottom:var(--s1)}.slot .kop-ic+p{margin-bottom:var(--s3)}.slot .kop-ic:last-of-type{margin-bottom:var(--s3)}
 .donker .kop-ic .ic{color:rgb(255 255 255/.7)}
 .leerkaart{display:flex;flex-direction:column;gap:6px;background:rgb(255 255 255/.07);border-radius:var(--r);padding:22px;text-decoration:none}

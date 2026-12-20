@@ -11,7 +11,7 @@ export const REFLECTIE = [
   { id: 'verantwoordelijkheid', oordeel: 'deels', bevinding: 'Elke AI-uitvoer vraagt een menselijk oordeel, en de wijzigingshistoriek zegt wie wat deed. Dat oordeel wordt nergens bewaard.' },
   { id: 'rechtvaardigheid', oordeel: 'zwak', bevinding: 'Bezwaar kan alleen per e-mail, zonder termijn of procedure. Er is geen impactanalyse op het labo zelf.' },
   { id: 'wijsheid', oordeel: 'goed', bevinding: 'Indicatoren en onzekerheden zijn expliciet; ook wat niet gemeten is, staat er.' },
-  { id: 'zorg', oordeel: 'deels', bevinding: 'Werkt met toetsenbord, op gsm en in donkere modus. Niet getest met een schermlezer of door mensen met weinig digitale vaardigheden.' },
+  { id: 'zorg', oordeel: 'deels', bevinding: 'Werkt met toetsenbord en op gsm, met een keuze voor hoog contrast. Niet getest met een schermlezer of door mensen met weinig digitale vaardigheden.' },
   { id: 'transparantie', oordeel: 'goed', bevinding: 'Broncode, contracten, datasets en beperkingen zijn openbaar. De correctiehistoriek is leeg, en dat staat er ook.' },
   { id: 'samenwerking', oordeel: 'deels', bevinding: 'Open broncode onder de Fountain of Love-licentie. Er zijn nog geen andere bijdragers.' },
   { id: 'creativiteit', oordeel: 'goed', bevinding: 'Twee kleine, omkeerbare scenario\'s in plaats van een groot platform.' },

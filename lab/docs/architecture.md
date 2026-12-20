@@ -75,7 +75,7 @@ Elk specimen exporteert een `meta` (identiteit, intentie, grenzen, relaties, fee
 
 ### Design system
 
-- **Kleuren**: uit `config.js`. Het labo draagt het blauw-diepblauw van het laboratorium (`--labblend`); accent abrikoos voor acties. Light en dark mode via `light-dark()` uit `css/site.css`.
+- **Kleuren**: uit `config.js`. Het labo draagt het blauw-diepblauw van het laboratorium (`--labblend`); accent abrikoos voor acties. Altijd licht: `css/site.css` zet `color-scheme: light`, ook bij een donkere systeemstand. Wie meer contrast nodig heeft, kiest Hoog contrast.
 - **Typografie**: Figtree voor koppen, Inter voor tekst.
 - **Herkomstlabels**: Geverifieerd (groen kader), Fictief voorbeeld (abrikoos vlak), Gesimuleerde AI (blauw, gestippeld), Onzeker (grijs, gestippeld), Jouw invoer (abrikoos kader).
 - **Visuele grammatica**: cirkel = identiteit, veld = context, vectoren = spanning, driehoek = mediator, vijf = functies, oog = governance, spiraal = ontwikkeling, terugkoppeling = bijsturen.

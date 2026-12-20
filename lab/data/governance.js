@@ -50,7 +50,7 @@ export const GOVERNANCE = {
     'Er worden geen echte bijdragen verzameld, dus collectieve intelligentie is nog niet getest met echte mensen.',
     'De scenario\'s zijn vooraf geschreven; het beleidslab analyseert je vraag niet echt.',
     'De woordvergelijking herkent alleen onderwerpen uit twee scenario\'s en drie programmapunten.',
-    'Toegankelijkheid is nagekeken met toetsenbord en in donkere modus, niet met een schermlezer of door een externe audit.'
+    'Toegankelijkheid is nagekeken met toetsenbord, niet met een schermlezer of door een externe audit.'
   ],
 
   /* Wat we ontvingen en corrigeerden. Leeg is een eerlijk antwoord. */

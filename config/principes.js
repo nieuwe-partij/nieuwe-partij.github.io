@@ -79,7 +79,7 @@ const PRINCIPES = [
     praktijk: 'Ook iemand zonder digitale vaardigheden kan gebruikmaken van overheidsdiensten.',
     vraag: "Voor wie werkt dit niet?",
     verwant: ["rechtvaardigheid", "verbinding", "evenwicht"],
-    gedrag: ["Er is altijd een menselijke route naast de digitale.", "Taal is eenvoudig.", "De site werkt met toetsenbord, op gsm en in donkere modus."],
+    gedrag: ["Er is altijd een menselijke route naast de digitale.", "Taal is eenvoudig.", "De site werkt met toetsenbord en op gsm, en biedt hoog contrast wie dat nodig heeft."],
     bescherming: "Door elke digitale route een menselijke route te geven, en de site bruikbaar te maken voor wie minder ziet of minder digitaal is.",
     inLabo: ["Het voorstel in scenario 1", "#beleidslab"],
     verderDanDeWet: { beschermt: "Welzijn en waardigheid, vooral van wie kwetsbaar is.", architectuur: "Preventie, menselijke tussenkomst en herstel.", ontplooiing: "Welzijn.", toets: "Zijn menselijke tussenkomst en herstel mogelijk?" } },

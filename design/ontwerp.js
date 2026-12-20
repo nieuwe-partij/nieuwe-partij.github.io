@@ -80,26 +80,40 @@ function Portaal() {
 }
 
 /* Glijden: een link binnen de pagina springt niet. Alsof iemand naast je zit: "Je wil dat zien? Laten we
- * er even heen gaan." Het tempo is dat van de ademhaling in design.css: een volle teug duurt
- * --inademen plus --uitademen. Een korte rit neemt minstens zo lang als inademen, de langste één volle teug.
- * Ook de vorm ademt: de beweging vertrekt zacht, haalt haar hoogste snelheid bij twee vijfde (2 : 3),
- * en neemt de rest van de tijd om uit te bollen. Onderweg kun je lezen waar je langs komt.
+ * er even heen gaan." Het is een rit zoals met een lift of een trein:
+ *   optrekken  in --inademen tot de kruissnelheid (--kruis, in schermhoogtes per seconde),
+ *   rijden     aan die snelheid zolang het nodig is,
+ *   remmen     in --uitademen, langer dan optrekken (2 : 3).
+ * Optrekken en remmen verlopen zacht (smoothstep in de snelheid): geen schok bij vertrek of aankomst.
+ * Een korte rit haalt de kruissnelheid niet: ze trekt even zacht op, piekt lager en remt eerder.
  * Wie zelf scrolt, neemt het over; wie minder beweging vraagt, gaat meteen. */
-const seconden = naam => parseFloat(getComputedStyle(document.body).getPropertyValue(naam)) * 1000 || 0;
-/* Tijd zo vervormen dat het midden van de rit op 2/5 valt, dan een zachte S-curve met rust aan beide uiteinden. */
-const adem = t => { const w = t + 5 / 12 * t * (1 - t); return w ** 3 * (w * (6 * w - 15) + 10); };
+const css = naam => parseFloat(getComputedStyle(document.body).getPropertyValue(naam));
+function Rit(afstand) {
+  const vmax = (css('--kruis') || 1.4) * innerHeight, inn = css('--inademen') || 2, uit = css('--uitademen') || 3;
+  const vol = vmax * (inn + uit) / 2;                              // afstand van een rit die net de kruissnelheid haalt
+  const k = Math.min(1, Math.sqrt(afstand / vol));                 // korter: lagere piek, kortere fasen
+  const v = vmax * k, A = inn * k, B = uit * k, C = Math.max(0, (afstand - vol) / vmax);
+  const duur = A + C + B;
+  /* Afgelegde weg op tijdstip t (seconden). Snelheid stijgt als smoothstep, blijft, en daalt als smoothstep. */
+  const weg = t => {
+    if (t <= A) { const x = t / A; return v * A * (x ** 3 - x ** 4 / 2); }
+    if (t <= A + C) return v * A / 2 + v * (t - A);
+    const y = Math.min(1, (t - A - C) / B);
+    return v * A / 2 + v * C + v * B * (y - y ** 3 + y ** 4 / 2);
+  };
+  return { duur, weg, piek: v };
+}
 let rit = 0;
 function glijd(doel) {
   const marge = parseFloat(getComputedStyle(doel).scrollMarginTop) || 0;
   const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - marge, document.documentElement.scrollHeight - innerHeight);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, naar); return; }
-  const inn = seconden('--inademen') || 2000, teug = inn + (seconden('--uitademen') || 3000);
-  const duur = Math.min(teug, Math.max(inn, inn * .6 + Math.abs(naar - van) * .9)), start = performance.now(), deze = ++rit;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || naar === van) { scrollTo(0, naar); return; }
+  const r = Rit(Math.abs(naar - van)), richting = Math.sign(naar - van), start = performance.now(), deze = ++rit;
   const stap = nu => {
     if (deze !== rit) return;
-    const t = Math.min(1, (nu - start) / duur);
-    scrollTo(0, van + (naar - van) * adem(t));
-    if (t < 1) requestAnimationFrame(stap);
+    const t = Math.min(r.duur, (nu - start) / 1000);
+    scrollTo(0, van + richting * r.weg(t));
+    if (t < r.duur) requestAnimationFrame(stap); else scrollTo(0, naar);
   };
   requestAnimationFrame(stap);
 }

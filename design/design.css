@@ -5,7 +5,8 @@
  * Gedocumenteerd in design/stijl.html.
  */
 /* Het ademtempo: uitademen duurt langer dan inademen (2 : 3). Gebruikt door overgangen en door het glijden in ontwerp.js. */
-.ontwerp{--adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
+/* --kruis: de kruissnelheid van het glijden, in schermhoogtes per seconde (zie ontwerp.js). */
+.ontwerp{--adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s;--kruis:1.4}
 .ontwerp h1{font-weight:700}.ontwerp h2{font-weight:600}.ontwerp h3{font-weight:600}
 .ontwerp code{font:13px ui-monospace,Menlo,monospace;background:var(--zacht);padding:2px 6px;border-radius:6px}
 

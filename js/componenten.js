@@ -103,6 +103,14 @@ function Tension([a, b, tekst, link]) {
     <p class="bemiddeling">${esc(tekst)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`;
 }
 
+/* Slotband: de donkere afsluiting van een pagina, met ten hoogste drie wegen verder (config/sloten.js). */
+function SlotBand(s) {
+  return `<div class="wrap">
+    <div class="kop-ic">${s.icoon ? icoon(s.icoon) : ''}<h2>${esc(s.titel)}</h2></div>${s.intro ? `<p>${esc(s.intro)}</p>` : ''}
+    <div class="drie">${s.wegen.map(([href, ic, titel, tekst, meer]) => `<a class="leerkaart" href="${esc(href)}">${icoon(ic)}<h3>${esc(titel)}</h3><p>${esc(tekst)}</p><span class="meer">${esc(meer)}</span></a>`).join('')}</div>
+  </div>`;
+}
+
 /* Een pijler als tegel in het keuzevak: nummer, titel en kernzin. */
 function ProgrammeTile(pp, nr) {
   return `<button type="button" class="pijler" id="punt-${esc(pp.id)}" data-kies="${esc(pp.id)}" aria-pressed="false">

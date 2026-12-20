@@ -127,6 +127,7 @@ const pijlerUitAdres = () => { const m = location.hash.match(/^#punt-(.+)$/); to
 addEventListener('hashchange', pijlerUitAdres);
 pijlerUitAdres();
 $('spanningen').innerHTML = SPANNINGEN.map(Tension).join('');
+document.querySelectorAll('[data-slot]').forEach(e => { e.innerHTML = SlotBand(SLOTEN[e.dataset.slot]); });
 
 function tekenHero() {
   verkiezing = 'kamer';

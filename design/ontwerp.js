@@ -135,7 +135,7 @@ const SLOT = [
 ];
 function Slot() {
   const ontwerp = ['principe', 'gedraging', 'component', 'schrijfregel', 'les', 'hefboom'].map(s => `<a href="${SOORTEN[s].pagina}">${esc(SOORTEN[s].meervoud)}</a>`).join('');
-  document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band donker"><div class="wrap">
+  document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band donker slot"><div class="wrap">
     <h2>Waar wil je verder?</h2>
     <div class="drie">${SLOT.map(([href, ic, titel, tekst, meer]) => `<a class="leerkaart" href="${href}">${icoon(ic)}<h3>${esc(titel)}</h3><p>${esc(tekst)}</p><span class="meer">${esc(meer)}</span></a>`).join('')}</div>
   </div></div>

@@ -70,22 +70,35 @@ function Portaal() {
   inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="o-boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
     <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
+  /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
+   * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 89px). */
+  const links = new Map([...inhoud.querySelectorAll('.o-inhoud a')].map(a => [a.hash.slice(1), a]));
+  const waarnemer = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
+  }), { rootMargin: '-89px 0px -80% 0px' });
+  inhoud.querySelectorAll('.o-sectie').forEach(s => waarnemer.observe(s));
 }
 
-/* Glijden: een link binnen de pagina springt niet. Zoals een lift vertrekt de beweging zacht, versnelt,
- * en komt zacht aan (ease-in-out). Hoe verder, hoe langer, binnen 0,6 tot 1,4 seconden.
+/* Glijden: een link binnen de pagina springt niet. Alsof iemand naast je zit: "Je wil dat zien? Laten we
+ * er even heen gaan." Het tempo is dat van de ademhaling in design.css: een volle teug duurt
+ * --inademen plus --uitademen. Een korte rit neemt minstens zo lang als inademen, de langste één volle teug.
+ * Ook de vorm ademt: de beweging vertrekt zacht, haalt haar hoogste snelheid bij twee vijfde (2 : 3),
+ * en neemt de rest van de tijd om uit te bollen. Onderweg kun je lezen waar je langs komt.
  * Wie zelf scrolt, neemt het over; wie minder beweging vraagt, gaat meteen. */
-const zacht = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+const seconden = naam => parseFloat(getComputedStyle(document.body).getPropertyValue(naam)) * 1000 || 0;
+/* Tijd zo vervormen dat het midden van de rit op 2/5 valt, dan een zachte S-curve met rust aan beide uiteinden. */
+const adem = t => { const w = t + 5 / 12 * t * (1 - t); return w ** 3 * (w * (6 * w - 15) + 10); };
 let rit = 0;
 function glijd(doel) {
   const marge = parseFloat(getComputedStyle(doel).scrollMarginTop) || 0;
   const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - marge, document.documentElement.scrollHeight - innerHeight);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, naar); return; }
-  const duur = Math.min(1400, Math.max(600, 400 + Math.abs(naar - van) * .35)), start = performance.now(), deze = ++rit;
+  const inn = seconden('--inademen') || 2000, teug = inn + (seconden('--uitademen') || 3000);
+  const duur = Math.min(teug, Math.max(inn, inn * .6 + Math.abs(naar - van) * .9)), start = performance.now(), deze = ++rit;
   const stap = nu => {
     if (deze !== rit) return;
     const t = Math.min(1, (nu - start) / duur);
-    scrollTo(0, van + (naar - van) * zacht(t));
+    scrollTo(0, van + (naar - van) * adem(t));
     if (t < 1) requestAnimationFrame(stap);
   };
   requestAnimationFrame(stap);

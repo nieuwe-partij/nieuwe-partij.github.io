@@ -4,6 +4,8 @@
  * lichtere titels, haarlijnen, genummerde deuren, een vaste inhoudskolom en een zachte overgang.
  * Gedocumenteerd in design/stijl.html.
  */
+/* Het ademtempo: uitademen duurt langer dan inademen (2 : 3). Gebruikt door overgangen en door het glijden in ontwerp.js. */
+.ontwerp{--adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
 .ontwerp h1{font-weight:700}.ontwerp h2{font-weight:600}.ontwerp h3{font-weight:600}
 .ontwerp code{font:13px ui-monospace,Menlo,monospace;background:var(--zacht);padding:2px 6px;border-radius:6px}
 
@@ -28,7 +30,10 @@
 @media(max-width:820px){.o-portaal{grid-template-columns:minmax(0,1fr)}.o-inhoud{display:none}}
 .o-inhoud{position:sticky;top:89px;align-self:start}
 .o-inhoud ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.o-inhoud a{display:flex;gap:var(--s2);font-size:14px;color:var(--mute);text-decoration:none;padding:4px 0}.o-inhoud a:hover{color:var(--ink)}
+.o-inhoud a{display:flex;gap:var(--s2);font-size:14px;color:var(--mute);text-decoration:none;padding:4px 0;transition:color var(--uitademen) var(--adem)}.o-inhoud a:hover{color:var(--ink)}
+/* De sectie die je passeert, kleurt rustig mee: inademen bij aankomst, uitademen bij vertrek. */
+.o-inhoud a.hier{color:var(--ink);transition-duration:var(--inademen)}
+@media(prefers-reduced-motion:reduce){.o-inhoud a{transition:none}}
 .o-sectie{padding-bottom:var(--s5);max-width:760px;scroll-margin-top:89px}
 .o-sectie h2{display:flex;align-items:baseline;gap:var(--s2)}
 
@@ -50,7 +55,6 @@
    een tip in ons groen, links ernaast op dezelfde rij, zodat ze geen tekst bedekt.
    Tempo van een rustige ademhaling: uitademen duurt langer dan inademen (2 : 3), en alles verloopt zacht in en uit.
    De tip ademt een volle teug (2 s in, 3 s uit); de link een halve (0,6 s in, zodat je reactie meteen voelt, 1,5 s uit). */
-.ontwerp{--adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
 .o-doorgang{display:flex;justify-content:flex-end;margin:var(--s3) 0 0}
 .o-doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 15px Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:999px;transition:background 1.5s var(--adem)}
 .o-doorgang a:hover,.o-doorgang a:focus-visible{background:var(--zacht);transition-duration:.6s}

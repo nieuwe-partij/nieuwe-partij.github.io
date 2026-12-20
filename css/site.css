@@ -106,14 +106,6 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
   .scherm{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
   /* .start: de inhoud begint bovenaan, zodat het begin binnenpiept onder de band ervoor. */
   .scherm.start{align-content:start;padding-top:var(--s4)}
-  /* .vult: de inhoud neemt het scherm in. Tussenruimte en velden groeien mee met de schermhoogte (--open),
-     zodat een hoog scherm niet half leeg blijft. */
-  .vult{--open:clamp(var(--s3),calc(4.2 * var(--svh)),var(--s5))}
-  .vult .demo,.vult .veld{margin-bottom:var(--open)}
-  .vult h2{margin-bottom:var(--open)}
-  .vult .twee-v{column-gap:var(--open)}
-  .vult input{min-height:clamp(46px,calc(5.6 * var(--svh)),60px);font-size:17px}
-  .vult label{font-size:16px}
   /* .piekt: een band vult het scherm op het binnenpiepen na; de inhoud staat in het midden, met ruimte. */
   .piekt{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
   .scherm>.wrap,.piekt>.wrap{width:100%}
@@ -297,6 +289,11 @@ input{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5
 .fout{color:var(--accent-tekst);font-weight:500;min-height:1em}
 .melding{background:var(--kaart);border:1.5px solid var(--kleur-tekst);border-radius:14px;padding:18px;margin-top:18px}
 .kkpaneel{background:var(--blend);color:#fff;border-radius:var(--r);padding:22px;position:sticky;top:96px}
+/* Formulierkaart: het formulier en zijn paneel samen in één kaart, in het midden van het scherm. Zo houdt het
+   samenhang en kleeft het niet linksboven. */
+.formkaart{max-width:1040px;background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);padding:clamp(var(--s3),calc(2.4 * var(--vw)),var(--s4))}
+.formkaart .subtabs{margin-bottom:var(--s2)}.formkaart .demo{font-size:14px}
+.formkaart .kkpaneel{position:static}
 .kkpaneel .klein{color:rgb(255 255 255/.82)}
 .kkpaneel .groot{font:800 44px/1 Figtree,sans-serif;display:block;margin:6px 0}
 .kkpaneel .balk{background:rgb(255 255 255/.22)}.kkpaneel .balk i{background:var(--accent)}

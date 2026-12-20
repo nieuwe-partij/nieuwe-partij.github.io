@@ -11,12 +11,15 @@ const vind = (soort, id) => SOORTEN[soort].lijst.find(x => x.id === id);
 const pagina = document.body.dataset.pagina || 'vrij';
 const inhoud = document.getElementById('inhoud');
 
-/* Kop: het merk links, één weg terug rechts. */
+/* Kop: dezelfde als op de site, met één weg terug. */
 const terug = pagina === 'portaal' ? ['../', 'Naar de site'] : ['./', 'Terug naar het ontwerp'];
-document.body.insertAdjacentHTML('afterbegin', `<header class="o-kop"><a class="o-merk" href="./"><img src="../img/logo.svg" alt=""><span>Een levende democratie</span><small>Ontwerp</small></a>
-  <a class="o-pil" href="${terug[0]}">${icoon('pijl')}${terug[1]}</a></header>`);
+document.body.insertAdjacentHTML('afterbegin', `<header class="top"><div class="wrap"><a class="logo" href="../"><i><img src="../img/logo.svg" alt=""></i><span>Een levende democratie</span></a><span class="badge">Ontwerp</span>
+  <a class="o-terug" href="${terug[0]}">${icoon('pijl')}${terug[1]}</a></div></header>`);
 
-const kopblok = (bovenschrift, titel, intro) => `<p class="o-boven">${esc(bovenschrift)}</p><h1>${esc(titel)}</h1>${intro ? `<p class="o-intro">${esc(intro)}</p>` : ''}`;
+/* Hero in de kleurovergang van de partij, met de spiraal van dertien als achtergrond. */
+const kopblok = (bovenschrift, titel, intro) => `<div class="band hero o-hero"><img class="o-spiraal" src="../img/logo.svg" alt=""><div class="wrap">
+  <p class="o-boven">${esc(bovenschrift)}</p><h1>${esc(titel)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></div>`;
+const band = (html, smal = true) => `<div class="band"><div class="wrap${smal ? ' o-smal' : ''}">${html}</div></div>`;
 const status = (soort, st) => SOORTEN[soort].statussen && st ? `<span class="o-status ${st}">${SOORTEN[soort].statussen[st]}</span>` : '';
 
 /* Een genummerde rij deuren: nummer, naam, één regel, en een pijltje. */
@@ -29,7 +32,7 @@ function Deuren(soort, items = SOORTEN[soort].lijst) {
 function Veld(soort, veld, waarde) {
   if (!waarde || (Array.isArray(waarde) && !waarde.length)) return '';
   const naar = VERWIJST[veld];
-  if (naar) return `<ul class="o-verwijzingen">${waarde.map(id => `<li><a href="${deurLink(naar, id)}">${esc(vind(naar, id).label)}</a></li>`).join('')}</ul>`;
+  if (naar) return `<ul class="o-verwijzingen">${waarde.map(id => `<li><a class="chip" href="${deurLink(naar, id)}">${esc(vind(naar, id).label)}</a></li>`).join('')}</ul>`;
   if (Array.isArray(waarde)) return `<dl class="o-paren">${waarde.map(([a, b]) => veld === 'vastgehouden' ? `<dt><code>${esc(a)}</code></dt><dd>${esc(b)}</dd>` : `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
   return `<p>${esc(waarde)}</p>`;
 }
@@ -41,31 +44,31 @@ function Deur() {
   document.title = `${x.label} · Ontwerp · Een levende democratie`;
   const i = S.lijst.indexOf(x), vorige = S.lijst[i - 1], volgende = S.lijst[i + 1];
   const proef = x.proef ? `<div class="o-proef">${x.proef.replace(/\{(\w+)\}/g, (_, n) => icoon(n))}</div>` : '';
-  inhoud.innerHTML = `<div class="o-smal">
+  /* Een deur opent rustig: een zacht vlak in plaats van de hero, zodat de inhoud het woord heeft. */
+  inhoud.innerHTML = `<div class="band zacht o-deurkop"><div class="wrap o-smal">
     <p class="o-boven"><a href="${S.pagina}">${esc(S.meervoud)}</a> · ${nr(i)}</p>
     <h1>${esc(x.label)}</h1>${status(soort, x.status)}
-    ${x.regel ? `<p class="o-intro">${esc(x.regel)}</p>` : ''}${proef}
+    ${x.regel ? `<p class="lead">${esc(x.regel)}</p>` : ''}</div></div>
+  <div class="band"><div class="wrap o-smal">${proef}
     ${S.velden.map(([veld, label]) => { const v = Veld(soort, veld, x[veld]); return v ? `<section class="o-veld"><h2>${label}</h2>${v}</section>` : ''; }).join('')}
     <nav class="o-buren" aria-label="Vorige en volgende">${vorige ? `<a href="${deurLink(soort, vorige.id)}"><small>Vorige</small>${esc(vorige.label)}</a>` : '<span></span>'}${volgende ? `<a class="volgende" href="${deurLink(soort, volgende.id)}"><small>Volgende</small>${esc(volgende.label)}</a>` : ''}</nav>
-  </div>`;
+  </div></div>`;
   scrollTo(0, 0);
 }
 
 function Lijst(soort) {
   const S = SOORTEN[soort];
-  inhoud.innerHTML = `<div class="o-smal">${kopblok(S.meervoud, S.titel, S.intro)}
-    ${inhoud.innerHTML}
+  inhoud.innerHTML = kopblok(S.meervoud, S.titel, S.intro) + band(`${inhoud.innerHTML}
     <p class="o-telling">${esc(S.telling)}</p>${Deuren(soort)}
-    ${S.slot ? `<p class="o-slot">${esc(S.slot)}</p>` : ''}</div>`;
+    ${S.slot ? `<p class="o-slot">${esc(S.slot)}</p>` : ''}`);
 }
 
 /* Het portaal: een vaste inhoudskolom links, genummerde secties rechts. Elke sectie is een drempel naar een deur. */
 function Portaal() {
   const secties = [...inhoud.querySelectorAll('[data-sectie]')];
   const kop = inhoud.querySelector('[data-kop]');
-  inhoud.innerHTML = `<div class="o-breed">${kop.innerHTML}</div>
-    <div class="o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="o-boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
-    <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div>`;
+  inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="o-boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
+    <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
 }
 

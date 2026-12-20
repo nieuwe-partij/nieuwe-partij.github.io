@@ -34,20 +34,11 @@ function tekenHeroVeld() {
     <text x="40" y="192">één gedeeld veld</text></g>`;
 }
 
-/* chaOS: vijf gelijkwaardige systemen in een vijfhoek, allemaal met elkaar verbonden. */
+/* chaOS: vijf gelijkwaardige systemen in een vijfhoek, allemaal met elkaar verbonden (js/constellatie.js). */
 function tekenConstellatie() {
-  const r = 150, pos = C.systemen.map((s, i) => { const h = -Math.PI / 2 + i * 2 * Math.PI / 5; return { s, x: r * Math.cos(h), y: r * Math.sin(h) }; });
-  const lijnen = pos.flatMap((a, i) => pos.slice(i + 1).map(b => `<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}"/>`)).join('');
-  const knopen = pos.map(({ s, x, y }) => {
-    const onder = y > 0, ly = y + (onder ? 58 : -50);
-    return `<a href="${adres(s)}" class="knoop" aria-label="${esc(s.naam)}: ${esc(s.kern)}">
-      <circle cx="${f(x)}" cy="${f(y)}" r="36" fill="${s.kleur}" fill-opacity=".18" stroke="${s.kleur}" stroke-width="2"/>
-      ${icoonIn(s.icoon, x, y, 34, s.kleur)}
-      <text x="${f(x)}" y="${f(ly)}" class="naam">${esc(s.naam)}</text>
-      <text x="${f(x)}" y="${f(ly + 16)}" class="kern">${esc(s.werkwoord)}</text></a>`;
-  }).join('');
-  const kern = veld(60, 62).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#fff" opacity=".35"/>`).join('');
-  $('aiConstellatie').innerHTML += `<g class="verbindingen">${lijnen}</g>${kern}<text y="6" class="chaosnaam">chaOS</text>${knopen}`;
+  const svg = $('aiConstellatie');
+  svg.setAttribute('viewBox', CONSTELLATIE_VIEWBOX);
+  svg.innerHTML += Constellatie(C.systemen, { adres });
 }
 
 /* Samen aan het werk: de burger in het midden, de vijf systemen eromheen, alles verbonden. */

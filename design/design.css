@@ -96,3 +96,9 @@
   .ontwerp details[open]>:not(summary){animation:o-adem .9s ease both}
 }
 @keyframes o-adem{from{opacity:0}to{opacity:1}}
+
+/* Constellatie op vier formaten (design/constellatie.html). */
+.o-formaten{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start;margin-top:var(--s3)}
+.o-formaat{margin:0;display:grid;gap:var(--s1)}
+.o-formaatvlak{border-radius:var(--r);padding:var(--s3);max-width:100%}
+.o-formaat figcaption{font-size:14px;color:var(--mute)}.o-formaat figcaption b{color:var(--ink)}

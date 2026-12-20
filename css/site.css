@@ -239,9 +239,9 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .evenwichtig>*{grid-column:span 2}
 .evenwichtig>:nth-child(4):nth-last-child(2){grid-column:2/span 2}
 @container pagina (max-width:900px){.evenwichtig{grid-template-columns:minmax(0,1fr)}.evenwichtig>*,.evenwichtig>:nth-child(4):nth-last-child(2){grid-column:auto}}
-/* Getint vlak: leestekst die één eenheid vormt (een spanning, een beweging), in een zacht vlak zonder rand,
+/* Getint vlak: leestekst die één eenheid vormt (een spanning, een beweging, een laag), in een zacht vlak zonder rand,
    zoals de kaartjes in de slotband. */
-.spanning,.pijn{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3)}
+.spanning,.pijn,.lagen li{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3)}
 .spanning .paar{display:grid;grid-template-columns:auto minmax(var(--s4),1fr) auto;gap:var(--s2);align-items:center;margin:0;font:700 17px Figtree,sans-serif;max-width:none}
 .spanning .paar i{height:2px;background:var(--accent)}
 .spanning .bemiddeling{margin:var(--s2) auto 0;max-width:34ch;text-align:center;font-size:15px;color:var(--mute)}
@@ -596,10 +596,13 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .aispanningen{margin-top:var(--s3)}
 .chaos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,calc(4 * var(--vw)),48px);align-items:center;margin:14px 0 18px}
 @container pagina (max-width:900px){.chaos{grid-template-columns:minmax(0,1fr)}}
-.constellatie{width:100%;max-width:520px;height:auto;justify-self:center;overflow:visible}
+.constellatie{width:100%;max-width:600px;height:auto;justify-self:center;overflow:visible}
 .constellatie .verbindingen line,.samenveld .verbindingen line{stroke:currentColor;stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:4 5}
-.constellatie text{text-anchor:middle;font-family:Figtree,Inter,sans-serif;fill:#eef3f1}
-.constellatie .naam{font-size:15px;font-weight:800}.constellatie .kern{font-size:12px;opacity:.8}
+/* Uitlijning per label komt uit js/constellatie.js (text-anchor), niet uit de CSS. */
+.constellatie text{font-family:Figtree,Inter,sans-serif;fill:#eef3f1}
+.constellatie .naam{font-size:17px;font-weight:800}.constellatie .kern{font-size:14px;opacity:.8}
+/* Te klein om te lezen (labels onder 11 pixels): dan volstaat de lijst van de vijf systemen ernaast. */
+@container pagina (max-width:640px){.constellatie{display:none}}
 .constellatie .chaosnaam{font-size:20px;font-weight:800;opacity:.9}
 .constellatie .knoop circle{transition:fill-opacity .2s}.constellatie .knoop:hover circle,.constellatie .knoop:focus-visible circle{fill-opacity:.42}
 .constellatie .knoop:focus-visible{outline:none}.constellatie .knoop:focus-visible circle{stroke-width:4}
@@ -616,9 +619,10 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .samenveld .burger{fill:var(--kaart);stroke:var(--ink);stroke-width:1.5}
 .samenrollen li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;border-top:1px solid var(--lijn);padding:13px 0}
 .samenrollen a{color:inherit}.samenrollen .sysic,.sysrelaties .sysic{color:var(--sys-tekst,var(--sys))}
-.lagen{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.lagen li{display:grid;gap:6px;justify-items:start;border-top:1px solid var(--lijn);padding:13px 0}
-.lagen li.volgende{border-top-style:dashed}
+.lagen{list-style:none;padding:0;margin:var(--s3) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s3)}
+.lagen li{display:grid;gap:6px;justify-items:start;align-content:start}
+/* Wat nog komt: geen tint, een gestippelde rand. */
+.lagen li.volgende{background:transparent;border:1.5px dashed var(--lijn)}
 .lagen b{font:700 17px Figtree,sans-serif}.lagen li>span:last-child{font-size:15px;color:var(--mute)}
 .syshero{background:linear-gradient(125deg,color-mix(in srgb,var(--sys) 55%,#0d2a33) 0%,color-mix(in srgb,var(--sys) 22%,#12324a) 95%)}
 .chaossysteem h2{font-size:clamp(23px,calc(2.6 * var(--vw)),30px)}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script>
+/* Vier weergaven: laptop, tablet, mobiel en AI-browser. Het browserpaneel van een AI-app (Claude, Codex) krijgt de
+   weergave "ai": 70% zoom, zodat de verhoudingen die van een laptop zijn. ?weergave=ai of ?weergave=gewoon zet het
+   vast in deze browser. Een gewone browser merkt niets. */
+(() => { const v = new URLSearchParams(location.search).get('weergave');
+  if (v) localStorage.setItem('weergave', v);
+  const w = localStorage.getItem('weergave') || (/\b(Claude|Codex)\//.test(navigator.userAgent) ? 'ai' : 'gewoon');
+  if (w === 'ai') document.documentElement.dataset.weergave = 'ai'; })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellatie · Ontwerp · Een levende democratie</title>
+<meta name="description" content="De chaOS-constellatie op vier formaten, met een controle op overlap en leesbaarheid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=20261222m">
+<link rel="stylesheet" href="design.css?v=20261222k">
+</head>
+<body class="ontwerp" data-pagina="vrij">
+<main id="inhoud">
+<div class="band hero o-hero"><img class="o-spiraal" src="../img/logo.svg" alt=""><div class="wrap">
+  <p class="boven">Componenten · Constellatie</p>
+  <h1>Vijf systemen, één veld</h1>
+  <p class="lead">De constellatie toont dat de vijf systemen gelijkwaardig zijn en allemaal met elkaar verbonden. Ze moet op elk formaat even rustig blijven.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Op elk formaat</h2>
+  <p>Dezelfde tekening als in het AI-portaal, op de breedtes die de site haar echt geeft. Onder elk formaat staat wat de pagina zelf nakijkt.</p>
+  <div class="o-formaten" id="formaten"></div>
+</div></div>
+
+<div class="band zacht"><div class="wrap o-smal">
+  <h2>Richtlijnen</h2>
+  <ul class="o-lijst">
+    <li><b>Lijnen van rand tot rand.</b> Een verbinding stopt net buiten de cirkel en loopt er nooit door.</li>
+    <li><b>Labels waar geen lijn komt.</b> De top erboven, de twee zijknopen schuin erboven naar buiten, de onderste twee eronder.</li>
+    <li><b>Ruimte voor de naam.</b> Het veld in het midden laat het woord chaOS vrij.</li>
+    <li><b>Leesbaar op elk formaat.</b> Het kleinste label is minstens 11 pixels groot. Onder een paginabreedte van 640 pixels tonen we de vijf systemen als lijst.</li>
+  </ul>
+  <p class="klein">Code: <code>Constellatie()</code> in js/constellatie.js, gebruikt door js/ai/chaos.js en door deze pagina.</p>
+</div></div>
+</main>
+<script src="../js/iconen.js?v=20261222k"></script>
+<script src="../config/chaos.js?v=20261222k"></script>
+<script src="../js/constellatie.js?v=20261222l"></script>
+<script src="inhoud.js?v=20261222o"></script>
+<script src="../js/beweging.js?v=20261222e"></script>
+<script src="ontwerp.js?v=20261222f"></script>
+<script>
+/* Vier formaten, en per formaat een controle: overlap tussen labels, lijnen en cirkels, en de kleinste lettergrootte. */
+{
+/* De breedtes die de site echt gebruikt: 600 op laptop, tablet en in de AI-browser (die op 70% toont); net boven het
+   breekpunt van 640 pixels zo'n 576; op een gsm zou ze 330 zijn, en daar toont de site de lijst. */
+const FORMATEN = [['Laptop, tablet en AI-browser', 600], ['Smalste venster met tekening', 576], ['Mobiel', 330]];
+const doos = document.getElementById('formaten');
+doos.innerHTML = FORMATEN.map(([naam, breed]) => `<figure class="o-formaat">
+  <div class="donker o-formaatvlak" style="width:${breed}px"><svg class="constellatie" viewBox="${CONSTELLATIE_VIEWBOX}" role="img" aria-label="Constellatie op ${naam}">${Constellatie(CHAOS.systemen, { adres: s => `../#ai-${s.id}` })}</svg></div>
+  <figcaption><b>${naam}</b> · ${breed} pixels<span class="o-controle"></span></figcaption></figure>`).join('');
+
+const snijdt = (r, [x1, y1, x2, y2]) => {           // raakt de lijn de rechthoek?
+  for (let t = 0; t <= 1; t += 0.02) { const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+    if (x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height) return true; }
+  return false;
+};
+const overlapt = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+doos.querySelectorAll('.o-formaat').forEach(fig => {
+  const svg = fig.querySelector('svg');
+  const teksten = [...svg.querySelectorAll('text')].map(t => t.getBBox());
+  const lijnen = [...svg.querySelectorAll('line')].map(l => ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)));
+  const cirkels = [...svg.querySelectorAll('circle[r="36"]')].map(c => ({ x: c.cx.baseVal.value - 36, y: c.cy.baseVal.value - 36, width: 72, height: 72 }));
+  let botsingen = 0;
+  teksten.forEach((t, i) => { if (lijnen.some(l => snijdt(t, l))) botsingen++; if (cirkels.some(c => overlapt(t, c))) botsingen++;
+    teksten.slice(i + 1).forEach(u => { if (overlapt(t, u)) botsingen++; }); });
+  const schaal = svg.getBoundingClientRect().width / 600 / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
+  const kleinste = Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize))) * schaal;
+  /* Onder 11 pixels toont de site de lijst van de vijf systemen in plaats van de tekening. */
+  const leesbaar = kleinste >= 11, oordeel = botsingen ? ['beter', 'Na te kijken'] : leesbaar ? ['goed', 'In orde'] : ['nieuw', 'Lijst in de plaats'];
+  fig.querySelector('.o-controle').innerHTML = ` · ${botsingen === 0 ? 'geen overlap' : `${botsingen} keer overlap`} · kleinste label ${kleinste.toFixed(1).replace('.', ',')} px <span class="o-status ${oordeel[0]}">${oordeel[1]}</span>`;
+});
+}
+</script>
+</body>
+</html>

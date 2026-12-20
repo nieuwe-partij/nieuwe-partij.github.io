@@ -239,8 +239,9 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .evenwichtig>*{grid-column:span 2}
 .evenwichtig>:nth-child(4):nth-last-child(2){grid-column:2/span 2}
 @container pagina (max-width:900px){.evenwichtig{grid-template-columns:minmax(0,1fr)}.evenwichtig>*,.evenwichtig>:nth-child(4):nth-last-child(2){grid-column:auto}}
-/* Elke spanning is een eenheid: een zacht getint vlak zonder rand, zoals de kaartjes in de slotband. */
-.spanning{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3) var(--s3) var(--s3)}
+/* Getint vlak: leestekst die één eenheid vormt (een spanning, een beweging), in een zacht vlak zonder rand,
+   zoals de kaartjes in de slotband. */
+.spanning,.pijn{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3)}
 .spanning .paar{display:grid;grid-template-columns:auto minmax(var(--s4),1fr) auto;gap:var(--s2);align-items:center;margin:0;font:700 17px Figtree,sans-serif;max-width:none}
 .spanning .paar i{height:2px;background:var(--accent)}
 .spanning .bemiddeling{margin:var(--s2) auto 0;max-width:34ch;text-align:center;font-size:15px;color:var(--mute)}
@@ -583,7 +584,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .sysvisual{stroke:#fff}.sysvisual text{stroke:none}.sysvisual .lbl{opacity:.88}.sysvisual .rol{font:800 16px Figtree,sans-serif}
 #ai-identiteit .identiteit{margin-top:20px}
 .pijnen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:18px 0}
-.pijn{border-top:1px solid var(--lijn);padding-top:var(--s2);display:flex;flex-direction:column;gap:10px}
+.pijn{display:flex;flex-direction:column;gap:10px}
 .pijnketen{list-style:none;margin:2px 0 4px 6px;padding:0 0 0 16px;display:grid;gap:6px;border-left:2px solid var(--lijn)}
 .pijnketen li{position:relative;font-size:14.5px;line-height:1.35}
 .pijnketen li::before{content:"";position:absolute;left:-23px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--kaart);border:2px solid var(--mute)}

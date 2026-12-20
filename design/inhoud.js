@@ -38,9 +38,10 @@ const ONTWERPPRINCIPES = [
     waarom: 'Een kader belooft een handeling. Wie overal kaders ziet, weet niet meer waar hij iets kan doen, en de pagina oogt drukker dan ze is.',
     verschijnt: [
       ['Kaarten voor wat klikt', 'Programmapunten, tegels, portalen.'],
-      ['Lijnen voor wat je leest', 'Spanningen, dimensies, de drie bewegingen in het AI-portaal.']],
-    vastgehouden: [['css/site.css', 'Lijsten met scheidingslijn: .spanning, .dimensie, .pijn, .ladder.']],
-    kost: 'Sommige lezers zoeken houvast in kaders. De witruimte moet die rol overnemen. Twee bewuste uitzonderingen, waar een vlak een eenheid toont: de kaarten op een bord (taken) en de spanningen (een zacht getint vlak zonder rand).',
+      ['Lijnen voor wat je leest', 'De dimensies van de statuten, de ladder, de lijsten.'],
+      ['Een getint vlak voor een eenheid', 'Een spanning of een van de drie bewegingen: leestekst die bij elkaar hoort, in een zacht vlak zonder rand.']],
+    vastgehouden: [['css/site.css', 'Lijsten met scheidingslijn: .dimensie, .ladder. Getinte vlakken zonder rand: .spanning, .pijn.']],
+    kost: 'Sommige lezers zoeken houvast in kaders. De witruimte moet die rol overnemen. Twee bewuste uitzonderingen, waar een vlak een eenheid toont: de kaarten op een bord (taken), en een zacht getint vlak zonder rand dat leestekst groepeert (de spanningen, de drie bewegingen).',
     verwant: ['kleur-is-verschil', 'een-onderdeel-een-vorm'] },
 
   { id: 'kleur-is-verschil', label: 'Kleur betekent: dit verschilt',

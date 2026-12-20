@@ -67,8 +67,8 @@ const CHAOS = {
   hero: {
     titel: 'Menselijke en artificiële intelligentie in harmonie.',
     vraag: 'Hoe kunnen we als samenleving intelligenter worden zonder onze menselijke autonomie te verliezen?',
-    intro: 'AI is geen doel op zich. Het is een vermogen dat mensen helpt kennis te begrijpen, samen te werken, mogelijkheden te ontdekken en beslissingen beter te onderbouwen. Wij willen een samenleving waarin menselijke en artificiële intelligentie elkaar versterken, zonder dat iemand zijn vrijheid, eigenheid of verantwoordelijkheid verliest.',
-    grens: 'AI wordt nooit een centrale autoriteit die bepaalt wat waar is, wat mensen nodig hebben of welke beslissingen een samenleving neemt.'
+    intro: 'AI is geen doel op zich. Het is een vermogen dat mensen helpt. Wij willen een samenleving waarin menselijke en artificiële intelligentie elkaar versterken, zonder verlies.',
+    grens: 'AI wordt nooit een centrale autoriteit in onze samenleving.'
   },
 
   /* Wat we op ons af zien komen. Bewust in de voorwaardelijke wijs: mogelijkheden, geen voorspellingen. */
@@ -99,9 +99,9 @@ const CHAOS = {
   ],
 
   chaos: {
-    intro: 'chaOS is het gemeenschappelijke kader waarin vijf zelfstandige systemen samenwerken. Het zijn geen vijf stappen na elkaar. Het zijn vijf gelijkwaardige entiteiten, elk met een eigen verantwoordelijkheid, die elkaar aanvullen en controleren.',
+    intro: 'chaOS is het kader waarin vijf zelfstandige systemen samenwerken. Gelijkwaardig, elk met een eigen verantwoordelijkheid. Ze vullen elkaar aan en controleren elkaar.',
     naam: 'De naam komt van chaos: de ruimte waaruit patronen ontstaan. OS maakt er een fundament van, zoals een besturingssysteem.',
-    functies: 'Binnen elk systeem keren dezelfde vijf functies terug: begrijpen, ontwerpen, afstemmen, plannen en uitvoeren. Ze horen niet elk bij één systeem; elk systeem gebruikt ze op zijn eigen manier.'
+    functies: 'In elk systeem keren dezelfde vijf functies terug: begrijpen, ontwerpen, afstemmen, plannen en uitvoeren.'
   },
 
   /*
@@ -146,7 +146,7 @@ const CHAOS = {
       vannaar: ['informatie verstrekken', 'zelfstandig inzicht', 'Kennis, definities, protocollen en hun versies worden toegankelijk en toetsbaar, en wat we leerden blijft bewaard, zodat ieder zelf kan nadenken.'],
       zin: 'Waar niemand de waarheid bezit of manipuleert.',
       vraag: 'Wat als iedereen toegang heeft tot dezelfde kennis, en niemand ze voor zich alleen kan houden?',
-      waarom: 'Kennis is macht. Wie de regels kent, heeft een voorsprong. Vandaag zit kennis verspreid: in wetteksten die weinigen lezen, achter betaalmuren, of in hoofden die vertrekken. The Lantern Library maakt kennis toegankelijk, verbindt perspectieven en helpt nieuwe kennis ontwikkelen. Door informatieasymmetrie te verkleinen, vergroten we het vermogen van mensen om zelfstandig te begrijpen, te handelen en beslissingen te betwisten.',
+      waarom: 'Kennis is macht. Vandaag zit ze verspreid: in wetteksten, achter betaalmuren, in hoofden die vertrekken. The Lantern Library maakt kennis toegankelijk. Zo verkleint de informatieasymmetrie, en kunnen mensen zelf begrijpen, handelen en betwisten.',
       identiteit: 'De levende bibliotheek van het ecosysteem: de kennis, betekenis, relaties, context en protocollen waarop de andere systemen steunen. Ze maakt die kennis toegankelijk, toetsbaar, herbruikbaar en evolueerbaar. Ze voert zelf niets uit: een protocol beschrijft hoe iets kan of hoort te werken; Vioras gebruikt het om de werking te operationaliseren. Neutraliteit is een ontwerpintentie, geen garantie; daarom heeft de bibliotheek controlemechanismen nodig.',
       soorten: [
         ['Definitie', 'Wat een begrip betekent, en in welke context.'],
@@ -253,7 +253,7 @@ const CHAOS = {
       zin: 'Zodat de werking kan evolueren zonder telkens opnieuw te moeten beginnen.',
       vraag: 'Wat als een organisatie blijft werken en kan veranderen, zonder dat mensen in administratie verdrinken?',
       waarom: 'Veel tijd gaat naar opvolgen: wie doet wat, tegen wanneer, wie moet het weten? Taken vallen tussen twee stoelen en kennis over de werking zit in een paar hoofden. Vioras brengt alles samen in een concrete werking.',
-      identiteit: 'De Virtual Organisation Assistant. Vioras brengt de beschikbare kennis, protocollen, capaciteiten, context en geldende intenties samen in een concrete werking. Ze bezit die zelf niet: kennis en protocollen komen uit de bibliotheek, historiek uit de spine, capaciteiten uit Bee Hive, richting uit Fountain of Love. Een werkstroom kan maanden duren, onderbroken worden en later hervat. Vioras houdt de actieve uitvoering bij; de context om ze te hervatten is altijd te reconstrueren uit de bibliotheek en de spine. Juist omdat ze steunt op wat onafhankelijk van haar bestaat, kan de werking verder zonder opnieuw te beginnen.',
+      identiteit: 'De Virtual Organisation Assistant. Vioras zet kennis, protocollen, capaciteiten en intenties om in een concrete werking. Ze bezit die zelf niet. Een werkstroom kan maanden duren, onderbroken worden en later hervat: de context is altijd te reconstrueren uit de bibliotheek en de spine.',
       spanning: ['Automatisering', 'Verantwoordelijkheid', 'Het werk loopt automatisch; de keuzes en de menselijke verantwoordelijkheid blijven bij mensen, en iedereen weet wie aanspreekbaar is.'],
       verantwoordelijk: [
         ['Invocatie en context', 'Welke vraag, en welke context geldt hier?'],

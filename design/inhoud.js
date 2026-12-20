@@ -326,6 +326,11 @@ const HEFBOMEN = [
 
 /* Schrijfregels: hoe de site spreekt. `voorbeeld` is [['Niet', …], ['Wel', …]]. */
 const SCHRIJFREGELS = [
+  { id: 'kort-en-open', label: 'Kort en open',
+    regel: 'Schrijf de essentie, in korte zinnen, en laat ruimte voor interpretatie.',
+    waarom: 'Hoe meer we uitleggen, hoe meer we op onze interpretatie worden aangesproken. Een korte zin laat de lezer zelf denken, en blijft langer waar.',
+    voorbeeld: [['Niet', 'AI is geen doel op zich. Het is een vermogen dat mensen helpt kennis te begrijpen, samen te werken, mogelijkheden te ontdekken en beslissingen beter te onderbouwen.'], ['Wel', 'AI is geen doel op zich. Het is een vermogen dat mensen helpt.']],
+    principes: ['neem-wat-nodig-is'] },
   { id: 'zonder-maar', label: 'Laat "maar" weg',
     regel: 'Zet twee gedachten naast elkaar in plaats van de tweede tegen de eerste te zetten.',
     waarom: '"Maar" maakt alles ervoor kleiner. Wie twee dingen tegelijk waar laat zijn, toont dat ze samengaan.',
@@ -432,8 +437,8 @@ const SOORTEN = {
     intro: 'De onderdelen van de site, elk één keer bedacht en overal hergebruikt. Per onderdeel: wat het is, wanneer het past, hoe het beweegt en wat beter kan.',
     velden: [['wat', 'Wat het is'], ['richtlijnen', 'Richtlijnen'], ['wanneer', 'Wanneer'], ['beweging', 'Beweging'], ['waar', 'Waar nu'], ['beter', 'Beter']] },
   schrijfregel: { lijst: SCHRIJFREGELS, enkel: 'Schrijfregel', meervoud: 'Schrijven', pagina: 'schrijven.html',
-    titel: 'Hoe we schrijven', telling: 'Zes schrijfregels',
-    intro: 'De vorm draagt veel, de woorden dragen meer. Zes regels voor hoe de site spreekt, elk met een voorbeeld van hoe het niet en hoe het wel klinkt.',
+    titel: 'Hoe we schrijven', telling: 'Zeven schrijfregels',
+    intro: 'De vorm draagt veel, de woorden dragen meer. Zeven regels voor hoe de site spreekt, elk met een voorbeeld van hoe het niet en hoe het wel klinkt.',
     velden: [['waarom', 'Waarom'], ['voorbeeld', 'Voorbeeld'], ['principes', 'Verwante principes']] },
   les: { lijst: LESSEN, enkel: 'Les', meervoud: 'Geleerde lessen', pagina: 'lessen.html',
     titel: 'Geleerde lessen', telling: 'Waar we op botsten',

@@ -16,7 +16,7 @@ const OBSERVATORIUM = [
 
 const STATUTEN = {
   kop: 'Onze statuten: de afspraken die we onszelf opleggen.',
-  intro: 'Statuten zijn de grondregels van een organisatie: wie wanneer beslist, hoe macht circuleert, hoe geld geen invloed koopt en hoe ze zichzelf corrigeert. Dit zijn de statuten van onze partij. Vertrouwen groeit uit zulke heldere afspraken, niet uit goede bedoelingen alleen.',
+  intro: 'Statuten zijn de grondregels van een organisatie: wie beslist, hoe macht circuleert, hoe ze zichzelf corrigeert. Vertrouwen groeit uit heldere afspraken.',
   ambitie: 'Vandaag gelden ze voor de partij. Op termijn willen we dat ze uitgroeien tot afspraken voor onze samenleving: een levend document dat mee evolueert, en dat we eerst op onszelf toepassen voor we het anderen voorstellen.',
   vertrek: 'Niet het wiel heruitvinden: we vertrekken van een bestaand en uitgewerkt statutenmodel en combineren wat elders al werkt.',
   dimensies: [

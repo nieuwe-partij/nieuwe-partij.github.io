@@ -657,9 +657,11 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .vannaar a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:12px;padding:8px 12px;text-decoration:none;color:inherit}
 .vannaar a:hover{border-color:var(--sys)}.vannaar a>span:last-child{display:grid;font-size:14.5px}.vannaar a>span:last-child>b{font-family:Figtree,sans-serif;font-size:15.5px}
 .vannaar .sysic{color:var(--sys-tekst)}
-details.verder{margin-top:14px;border:1.5px solid var(--lijn);border-radius:12px;padding:0 14px;background:var(--kaart)}
-details.verder>summary{cursor:pointer;font:700 15.5px Figtree,sans-serif;padding:12px 0;min-height:44px;box-sizing:border-box}
-details.verder[open]{padding-bottom:14px}
+/* Uitklapper: ruimte volgens het ritme, erboven en eronder, zodat ze niet tegen wat volgt aan plakt. */
+details.verder{margin:var(--s4) 0 var(--s3);border:1.5px solid var(--lijn);border-radius:12px;padding:0 var(--s3);background:var(--kaart)}
+details.verder~.klein{margin-bottom:var(--s2)}
+details.verder>summary{cursor:pointer;font:700 15.5px Figtree,sans-serif;padding:var(--s2) 0;min-height:44px;box-sizing:border-box}
+details.verder[open]{padding-bottom:var(--s3)}
 .ontslot{font:700 clamp(18px,calc(2 * var(--vw)),22px)/1.35 Figtree,sans-serif;margin:24px 0 0;color:var(--accent-tekst);max-width:none}
 .sysvannaar{margin-top:var(--s3);border-top:1px solid var(--lijn);padding-top:var(--s2)}
 .sysvannaar p{margin:0 0 6px}.sysvannaar .klein{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:12px}

@@ -134,6 +134,13 @@ const GEDRAGINGEN = [
       ['De hero van het ontwerpportaal', 'De spiraal krimpt mee met de vrije ruimte rechts en raakt de tekst op geen enkele breedte.'],
       ['Schermsecties', 'Hoogte en typografie volgen het scherm, zodat een sectie op elke laptop in één blik past.']],
     principes: ['kader-staat-stil', 'neem-wat-nodig-is'], onderdelen: ['hero', 'schermsectie'] },
+  { id: 'glijden', label: 'Glijden',
+    regel: 'Een link naar een plek op dezelfde pagina springt niet. De pagina glijdt erheen, als een rit: zacht optrekken, rijden, zacht remmen. Een andere pagina verschijnt zacht.',
+    verschijnt: [
+      ['De subnavigatie', 'Van de hero naar Concrete pijlers: een rit van enkele seconden, die precies onder de kop aankomt.'],
+      ['Een pijler kiezen vanuit een principe', 'De pagina glijdt naar het pijlervak, en de pijler is meteen gekozen.'],
+      ['Wie zelf scrolt', 'Neemt het over. Wie minder beweging vraagt, gaat meteen.']],
+    principes: ['kader-staat-stil', 'neem-wat-nodig-is'], onderdelen: ['subnavigatie', 'doorgang'] },
   { id: 'afronden', label: 'Afronden',
     regel: 'Een pagina wordt naar het einde toe stap voor stap donkerder: van het licht van de pagina naar een zachte tint, een donkere slotband en een nog donkerdere voet. Je voelt dat het einde eraan komt.',
     verschijnt: [
@@ -403,7 +410,7 @@ const SOORTEN = {
     slot: 'Een regel die nergens wordt vastgehouden, is alleen een voorkeur. Daarom noemt elke deur het bestand waar het principe leeft.',
     velden: [['waarom', 'Waarom het geldt'], ['verschijnt', 'Hoe je het ziet'], ['vastgehouden', 'Waar het wordt vastgehouden'], ['kost', 'Wat het kost'], ['verwant', 'Verwante principes']] },
   gedraging: { lijst: GEDRAGINGEN, enkel: 'Gedraging', meervoud: 'Gedragingen', pagina: 'gedragingen.html',
-    titel: 'De gedragingen', telling: 'Zeven gedragingen',
+    titel: 'De gedragingen', telling: 'Acht gedragingen',
     intro: 'Een principe is een regel. Een gedraging is wat die regel doet zodra hij een scherm raakt. Elke gedraging noemt de principes die ze draagt en de componenten die haar tonen.',
     velden: [['verschijnt', 'Waar je het ziet'], ['principes', 'De principes die het draagt'], ['onderdelen', 'De componenten die het tonen']] },
   component: { lijst: COMPONENTEN, enkel: 'Component', meervoud: 'Componenten', pagina: 'patronen.html', statussen: { goed: 'Herbruikbaar', nieuw: 'Nieuw', beter: 'Te verbeteren' },

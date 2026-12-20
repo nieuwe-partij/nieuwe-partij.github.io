@@ -14,7 +14,9 @@
   /* Schermritme: zoveel van de volgende sectie piept onder de hero binnen (55 + 89, de titel en een begin) (zie design/hefbomen.html). */
   --piek:144px;
   /* Het ademtempo: uitademen duurt langer dan inademen (2 : 3). Gebruikt door overgangen. */
-  --adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
+  --adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s;
+  /* --kruis: de kruissnelheid van het glijden, in schermhoogtes per seconde (js/beweging.js). */
+  --kruis:1.4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -66,6 +68,9 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .sub .rij{flex-wrap:nowrap;gap:4px}.sub a{flex:none;text-decoration:none;padding:14px 12px;font-weight:500;color:var(--mute)}.sub a:hover{color:var(--ink)}
 .kop-ic{display:flex;gap:12px;align-items:center;margin-bottom:.4em}.kop-ic h1,.kop-ic h2,.kop-ic h3,.kop-ic p{margin:0}.kop-ic .ic{width:30px;height:30px;color:var(--mute)}
 .view{display:none}.view.aan{display:block}
+/* Een andere pagina verschijnt zacht; binnen een pagina glijdt een link naar zijn doel (js/beweging.js). */
+@media(prefers-reduced-motion:no-preference){.view.aan{animation:verschijn .9s var(--adem) both}}
+@keyframes verschijn{from{opacity:0}to{opacity:1}}
 
 /* hero */
 .hero{background:var(--blend);color:#fff;overflow:hidden}

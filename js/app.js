@@ -112,8 +112,9 @@ function kiesPrincipe(id, scroll) {
   tekenPrincipes();
   if (scroll) {
     if (location.hash !== '#principes') history.pushState(null, '', '#principes');
-    toonView('programma');
-    $('principes').scrollIntoView();
+    const zelfde = $('programma').classList.contains('aan');
+    if (!zelfde) toonView('programma');
+    if (zelfde) glijd($('principes')); else $('principes').scrollIntoView();
   }
 }
 document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
@@ -298,12 +299,28 @@ function toonView(id) {
   if (id === 'programma') tekenHero();
   if (id === 'opvolging') { verkiezing = document.querySelector('#kieskringen .seg [aria-pressed=true]').dataset.el; tekenOpvolging(); }
 }
+/* Binnen dezelfde pagina glijdt de site naar het doel; een andere pagina verschijnt zacht, bovenaan of bij het doel. */
+let eersteRoute = true;
 function route() {
   const doel = $(decodeURIComponent(location.hash.slice(1))) || $('programma');
   const view = doel.classList.contains('view') ? doel : doel.closest('.view') || $('programma');
-  toonView(view.id);
-  if (doel === view) scrollTo(0, 0); else doel.scrollIntoView();
+  const zelfde = !eersteRoute && view.classList.contains('aan');
+  eersteRoute = false;
+  if (!zelfde) toonView(view.id);
+  if (zelfde) glijd(doel === view ? document.body : doel);
+  else if (doel === view) scrollTo(0, 0); else doel.scrollIntoView();
 }
 addEventListener('hashchange', route);
+/* Een link naar een plek op de pagina die al open is: de browser springt niet, de site glijdt.
+ * Het adres verandert wel, en het hashchange-signaal laat route, pijlers en artikels meekiezen. */
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#"]'), doel = a && $(decodeURIComponent(a.hash.slice(1)));
+  const view = doel && (doel.classList.contains('view') ? doel : doel.closest('.view'));
+  if (!view || !view.classList.contains('aan') || a.hash === location.hash) return;
+  e.preventDefault();
+  history.pushState(null, '', a.hash);
+  dispatchEvent(new HashChangeEvent('hashchange'));
+});
 route();
 }

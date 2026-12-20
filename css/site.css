@@ -233,12 +233,14 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .chip .ic{width:16px;height:16px;color:var(--kleur-tekst)}.chip:hover{border-color:var(--kleur-tekst)}
 .spanningen{margin-top:40px}
 /* Spanning: twee woorden, een oranje lijn ertussen, de bemiddeling in het midden. Oranje is het teken van een spanning. */
-.spanning-rij,.aispanningen{gap:var(--s4) var(--s5)}
+.spanning-rij,.aispanningen{gap:var(--s3)}
 /* Evenwichtig: drie naast elkaar; een tweede rij van twee staat gecentreerd eronder. */
 .evenwichtig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .evenwichtig>*{grid-column:span 2}
 .evenwichtig>:nth-child(4):nth-last-child(2){grid-column:2/span 2}
 @container pagina (max-width:900px){.evenwichtig{grid-template-columns:minmax(0,1fr)}.evenwichtig>*,.evenwichtig>:nth-child(4):nth-last-child(2){grid-column:auto}}
+/* Elke spanning is een eenheid: een zacht getint vlak zonder rand, zoals de kaartjes in de slotband. */
+.spanning{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3) var(--s3) var(--s3)}
 .spanning .paar{display:grid;grid-template-columns:auto minmax(var(--s4),1fr) auto;gap:var(--s2);align-items:center;margin:0;font:700 17px Figtree,sans-serif;max-width:none}
 .spanning .paar i{height:2px;background:var(--accent)}
 .spanning .bemiddeling{margin:var(--s2) auto 0;max-width:34ch;text-align:center;font-size:15px;color:var(--mute)}

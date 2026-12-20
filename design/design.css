@@ -46,15 +46,18 @@
 .o-slot{font-size:14px;color:var(--mute);margin-top:var(--s4)}
 
 /* Doorgang: een lichte link naar de volgende pagina. Rechts, lichter dan de titel, met het pijltje van de deuren.
-   Bij aanwijzen: een zacht vlak, het pijltje schuift mee in zijn richting, en pas wanneer de lezer de link heeft opgemerkt (1,2 s) een tip die traag opkomt (0,8 s), in ons groen,
-   links ernaast op dezelfde rij, zodat ze geen tekst bedekt. */
+   Bij aanwijzen: een zacht vlak, het pijltje schuift mee in zijn richting, en pas wanneer de lezer de link heeft opgemerkt (1,2 s)
+   een tip in ons groen, links ernaast op dezelfde rij, zodat ze geen tekst bedekt.
+   Tempo van een rustige ademhaling: uitademen duurt langer dan inademen (2 : 3), en alles verloopt zacht in en uit.
+   De tip ademt een volle teug (2 s in, 3 s uit); de link een halve (0,6 s in, zodat je reactie meteen voelt, 1,5 s uit). */
+.ontwerp{--adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
 .o-doorgang{display:flex;justify-content:flex-end;margin:var(--s3) 0 0}
-.o-doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 15px Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:999px;transition:background .3s}
-.o-doorgang a:hover,.o-doorgang a:focus-visible{background:var(--zacht)}
-.o-doorgang .ic{width:15px;height:15px;transform:rotate(-45deg);transition:transform .3s}
-.o-doorgang a:hover .ic,.o-doorgang a:focus-visible .ic{transform:rotate(-45deg) translateX(3px)}
-.o-doorgang a[data-tip]::after{content:attr(data-tip);position:absolute;right:calc(100% + var(--s1));top:50%;transform:translateY(-50%);width:max-content;max-width:340px;font:400 13px/1.45 Inter,sans-serif;color:#fff;background:var(--kleur);padding:6px 11px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s}
-.o-doorgang a:hover::after,.o-doorgang a:focus-visible::after{opacity:1;transition:opacity .8s 1.2s}
+.o-doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 15px Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:999px;transition:background 1.5s var(--adem)}
+.o-doorgang a:hover,.o-doorgang a:focus-visible{background:var(--zacht);transition-duration:.6s}
+.o-doorgang .ic{width:15px;height:15px;transform:rotate(-45deg);transition:transform 1.5s var(--adem)}
+.o-doorgang a:hover .ic,.o-doorgang a:focus-visible .ic{transform:rotate(-45deg) translateX(3px);transition-duration:.6s}
+.o-doorgang a[data-tip]::after{content:attr(data-tip);position:absolute;right:calc(100% + var(--s1));top:50%;transform:translateY(-50%);width:max-content;max-width:340px;font:400 13px/1.45 Inter,sans-serif;color:#fff;background:var(--kleur);padding:6px 11px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity var(--uitademen) var(--adem)}
+.o-doorgang a:hover::after,.o-doorgang a:focus-visible::after{opacity:1;transition:opacity var(--inademen) var(--adem) 1.2s}
 @media(prefers-reduced-motion:reduce){.o-doorgang a,.o-doorgang .ic,.o-doorgang a[data-tip]::after{transition:none}}
 
 /* Deur: een zacht vlak bovenaan, dan het item rustig van boven naar onder. */

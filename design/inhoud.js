@@ -135,9 +135,10 @@ const GEDRAGINGEN = [
       ['Schermsecties', 'Hoogte en typografie volgen het scherm, zodat een sectie op elke laptop in één blik past.']],
     principes: ['kader-staat-stil', 'neem-wat-nodig-is'], onderdelen: ['hero', 'schermsectie'] },
   { id: 'afronden', label: 'Afronden',
-    regel: 'Een pagina wordt naar het einde toe donkerder: eerst een donkere slotband, dan een nog donkerdere voet. Je voelt dat het einde eraan komt.',
+    regel: 'Een pagina wordt naar het einde toe stap voor stap donkerder: van het licht van de pagina naar een zachte tint, een donkere slotband en een nog donkerdere voet. Je voelt dat het einde eraan komt.',
     verschijnt: [
       ['Hoe blijven we leren en verbeteren?', 'De laatste band van het programma, met drie wegen om verder te gaan.'],
+      ['De dankband', 'In het ontwerpportaal de eerste stap: een zachte tint, met titels die zachter spreken, op de maat van de naam in de kop.'],
       ['De voet', 'Nog een tint donkerder: wie we zijn, waar alles staat, hoe je ons bereikt.']],
     principes: ['neem-wat-nodig-is', 'kleur-is-verschil'], onderdelen: ['slot'] },
   { id: 'uitlijnen', label: 'Uitlijnen',

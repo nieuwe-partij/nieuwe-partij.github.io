@@ -22,8 +22,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* Ankers landen onder de kop, en onder de subnavigatie wanneer de pagina er een heeft (die blijft hangen). */
-html{scroll-padding-top:calc(var(--kop,71px) + var(--s2))}
-html:has(.view.aan>.sub){scroll-padding-top:calc(var(--kop,71px) + var(--subnav,53px) + var(--s2))}
+/* --sub-actief: de hoogte van de subnavigatie, alleen op een pagina die er een heeft. */
+html{--sub-actief:0px;scroll-padding-top:calc(var(--kop,71px) + var(--sub-actief) + var(--s2))}
+html:has(.view.aan>.sub){--sub-actief:var(--subnav,53px)}
 /* Typografie: een stap kleiner, dichter bij de maat van een gesprek; titels lichter en meegroeiend met het venster.
    Eerst beproefd in design/ (zie design/stijl.html). */
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -96,7 +97,12 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Schermritme, voorlopig voor laptops: een .scherm-sectie past op één scherm, en de hero laat
    de titel van de volgende sectie binnenpiepen. --kop en --subnav meet app.js. */
 @media(min-width:1024px){
-  .scherm{min-height:calc(100svh - var(--kop,73px) - var(--subnav,53px));display:grid;align-content:center;padding-block:var(--s2)}
+  .scherm{min-height:calc(100svh - var(--kop,73px) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
+  /* .start: de inhoud begint bovenaan, zodat het begin binnenpiept onder de band ervoor. */
+  .scherm.start{align-content:start;padding-top:var(--s4)}
+  /* .piekt: een band vult het scherm op het binnenpiepen na; de inhoud staat in het midden, met ruimte. */
+  .piekt{min-height:calc(100svh - var(--kop,73px) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
+  .scherm>.wrap,.piekt>.wrap{width:100%}
   .scherm p{max-width:none}
   .hero{min-height:calc(100svh - var(--kop,73px) - var(--subnav,53px) - var(--piek));display:grid;align-content:center;padding-block:clamp(var(--s2),4svh,var(--s5))}
   .hero h1{font-size:clamp(32px,min(3.6vw,6svh),46px)}

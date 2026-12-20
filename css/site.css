@@ -1,7 +1,11 @@
 /* Een levende democratie: één visuele basis voor partij en laboratorium.
    Kleuren --kleur, --blauw, --accent en --lab komen uit config.js (gezet door app.js).
    De partij draagt de blend groen-blauw; het laboratorium blauw-diepblauw. */
-:root{color-scheme:light dark;
+:root{
+  /* Altijd licht: het zachte papier en de warme tinten zijn de identiteit. Een donkere systeemstand verandert de
+     site niet; wie meer contrast nodig heeft, kiest Hoog contrast achter het oogje (zie de les Licht is wie we zijn).
+     De light-dark()-waarden hieronder lezen daardoor altijd hun lichte kant. */
+  color-scheme:light;
   /* Maten staan in rem: zo volgt de hele site één grondmaat (zie Weergave, hieronder). Breekpunten meten de
      pagina zelf (container pagina) en staan ook in rem, zodat een kleinere grondmaat ook een andere opbouw geeft. */
   --kleur:#1f5a52;--blauw:#2D85C3;--accent:#e07a4a;--lab:#1d4f86;
@@ -21,7 +25,6 @@
   --kruis:1.4;
   /* Een rustige teug, in dezelfde verhouding (2 : 3): wanneer inhoud wisselt, ademt de oude uit en de nieuwe in. */
   --teug-in:1s;--teug-uit:1.5s}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* Weergave (js/weergave-start.js zet de keuzes op html, js/weergave.js toont ze achter het oogje in de kop).
    Grootte: overzicht, gewoon of groot. De grondmaat schaalt letters, ruimte en breekpunten samen, zonder zoom.
@@ -78,7 +81,7 @@ img,svg{max-width:100%}
 /* kop */
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--lijn)}
 .top .wrap{display:flex;align-items:center;gap:0.625rem 1rem;padding:0.625rem max(5vw,1rem);flex-wrap:wrap;max-width:none}
-.logo{display:flex;align-items:center;gap:0.625rem;font:800 1.1875rem Figtree,sans-serif;text-decoration:none}
+.logo{display:flex;align-items:center;gap:0.625rem;font:500 1.1875rem Figtree,sans-serif;text-decoration:none;color:inherit}
 .logo i{width:2rem;height:2rem;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.0625rem;flex:none;overflow:hidden}
 .logo i img{width:100%;height:100%;object-fit:contain}
 .logo i:has(img){background:none;border-radius:0;overflow:visible}
@@ -397,8 +400,10 @@ svg.kaart text.s{font-size:0.3438rem}
 .ladder li{display:grid;grid-template-columns:auto 1fr;gap:0.25rem 0.75rem;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .ladder li b{font-family:Figtree,sans-serif}.ladder li span{color:var(--mute);font-size:0.875rem}
 .ladder li:last-child{border-left-color:var(--lab-tekst)}
-.onderzoeken.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(17.5rem,calc((100% - 2rem)/3));gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:0.25rem 2px 0.875rem;overscroll-behavior-x:contain}
-.onderzoeken.carousel>*{scroll-snap-align:start}
+/* Carrousel: één rij die je verschuift, met scroll-snap. Elke carrousel kiest zelf de breedte van haar kaarten. */
+.carousel{display:grid;grid-auto-flow:column;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:0.25rem 2px 0.875rem;overscroll-behavior-x:contain}
+.carousel>*{scroll-snap-align:start}
+.onderzoeken.carousel{grid-auto-columns:minmax(17.5rem,calc((100% - 2rem)/3))}
 @container pagina (max-width:56.25rem){.onderzoeken.carousel{grid-auto-columns:minmax(16.25rem,calc((100% - 1rem)/2))}}
 @container pagina (max-width:35rem){.onderzoeken.carousel{grid-auto-columns:86%}}
 .carousel-kop{justify-content:space-between;align-items:flex-end;gap:1rem}
@@ -737,3 +742,195 @@ details.verder[open]{padding-bottom:var(--s3)}
 .mat.m-geteste-capability,.mat.m-geintegreerd,.mat.m-productie{color:var(--kleur-tekst)}
 
 .samenrollen{align-content:start}
+
+/* ---------- Onthaal: de eerste pagina, vanuit de vragen van een bezoeker (config/onthaal.js) ----------
+   Ze begint in het licht van de pagina: de wereld van de bezoeker. Aan het einde kantelt het veld naar de
+   groenblauwe overgang van de partij: onze wereld, met de vier pijlers als poorten. */
+.onthaalhero h1{font-size:clamp(2.25rem,5vw,3.75rem);line-height:1.04;max-width:16ch;margin-top:var(--s3)}
+.onthaalhero .lead{font-size:clamp(1.125rem,1.6vw,1.375rem);max-width:36rem;color:var(--mute);margin-bottom:var(--s2)}
+/* De merkzin: klein en vast, in het groen, met de abrikozen kern zoals een bovenschrift. */
+.merkzin{font:700 clamp(1rem,1.3vw,1.125rem) Figtree,sans-serif;color:var(--kleur-tekst);margin:0 0 var(--s4)}
+@container pagina (min-width:64rem){
+  /* Schermritme zonder klassen: elke sectie van het onthaal neemt minstens één scherm in (onder kop en
+     subnavigatie), met de inhoud in het midden. Wat langer is, groeit gewoon door. Zie component Schermsectie. */
+  .onthaal>.band:not(.sub,.onthaalhero,.kantel){min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief));display:grid;align-content:center;padding-block:calc(var(--lucht) * 2)}  /* de rand van een scherm: 2 × lucht, ook relatief */
+  .onthaal>.band:not(.sub,.onthaalhero,.kantel)>.wrap{width:100%}
+  .onthaalhero{min-height:calc(100svh - var(--kop,4.5625rem) - var(--subnav,3.3125rem) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
+  .onthaalhero>.wrap{width:100%}
+}
+
+/* De hero begint bij één mens: een warme stip met zachte kringen die rustig ademen. Het geheel komt aan het einde. */
+.onthaal-held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:var(--s5);align-items:center}
+.eenmens{width:100%;height:auto;overflow:visible}
+.eenmens circle{fill:none;stroke:var(--kleur-tekst);stroke-width:1;transform-origin:center;transform-box:fill-box}
+.eenmens .kring1{opacity:.35}.eenmens .kring2{opacity:.2}.eenmens .kring3{opacity:.1}
+.eenmens .stip{fill:var(--accent);stroke:none}
+@media(prefers-reduced-motion:no-preference){
+  .eenmens .kring1,.eenmens .kring2,.eenmens .kring3{animation:luister calc(var(--inademen) + var(--uitademen)) var(--adem) infinite}
+  .eenmens .kring2{animation-delay:.6s}.eenmens .kring3{animation-delay:1.2s}}
+@keyframes luister{0%,100%{scale:1}40%{scale:1.06}}
+@container pagina (max-width:53.75rem){.onthaal-held{grid-template-columns:minmax(0,1fr)}.eenmens{display:none}}
+
+
+/* Aanhef: de vaste opening van een sectie, naar het voorbeeld van Stap binnen. Een klein bovenschrift, een grote
+   titel, een korte beschrijving van hooguit 36rem, en dan de inhoud over de volle breedte. Een richtlijn, geen mal:
+   een sectie met een beeld ernaast (Een ander perspectief) zet de aanhef in haar tekstkolom. */
+/* Lucht: één maat die meegroeit met de schermhoogte (4svh, tussen 21 en 55 pixels). Alle afstanden in een sectie
+   zijn er een vaste verhouding van, zodat de onderdelen tegenover elkaar en tegenover het scherm in verhouding blijven:
+     aanhef → inhoud      1,5 × lucht   (de opening ademt het ruimst)
+     blok → blok          1 × lucht     (de vlakken, de slotzin, de doorgang)
+     blok → kleine noot   0,5 × lucht   (een noot hoort bij wat erboven staat)
+   binnen de aanhef: bovenschrift → titel 0,5 ×, titel → beschrijving 0,6 ×, beschrijving → wat volgt 0,5 ×. */
+.onthaal{--lucht:clamp(var(--s3),4svh,var(--s5))}
+.onthaal>.band:not(.sub,.onthaalhero)>.wrap:not(.twee)>*{margin-block:0}
+.onthaal>.band:not(.sub,.onthaalhero)>.wrap:not(.twee)>*+*{margin-top:var(--lucht)}
+.onthaal>.band:not(.sub,.onthaalhero)>.wrap:not(.twee)>.aanhef+*{margin-top:calc(var(--lucht) * 1.5)}
+.onthaal>.band:not(.sub,.onthaalhero)>.wrap:not(.twee)>.klein{margin-top:calc(var(--lucht) * .5)}
+/* Rasters binnen een sectie: zolang er kolommen naast elkaar staan, ademen de rijen met dezelfde lucht. Gestapeld
+   op een smal scherm houden ze hun vaste afstand: daar zou de lucht de vlakken uit elkaar trekken. */
+@container pagina (min-width:51.25rem){.onthaal :is(.richtingen,.kring,.herkenbaar){row-gap:var(--lucht)}}
+.aanhef .boven{margin-bottom:calc(var(--lucht, var(--s3)) * .5)}
+.aanhef h2{font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.08;max-width:24ch;margin-bottom:calc(var(--lucht, var(--s3)) * .6)}
+.aanhef .lead,.aanhef>div>p{max-width:36rem}
+.aanhef .lead{font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--mute);margin-bottom:calc(var(--lucht, var(--s3)) * .5)}
+.aanhef>:last-child,.aanhef>div>:last-child{margin-bottom:0}
+/* Een aanhef in een kolom naast een beeld (Een ander perspectief): dezelfde verhouding naar wat volgt. */
+.twee .aanhef{margin-bottom:calc(var(--lucht, var(--s3)) * 1.5)}
+/* Lopende tekst onder een aanhef: in kolommen, zodat ze de breedte benut zonder lange regels. */
+.kolommen{columns:3 17rem;column-gap:var(--s4)}
+.kolommen p:last-child{margin-bottom:0}
+.kolommen p{break-inside:avoid;margin-top:0}
+
+/* 2. Vijf herkenbare ervaringen: leestekst in een zacht vlak, drie en twee, evenwichtig. */
+.herkenbaar{list-style:none;padding:0;margin:0;gap:var(--s3)}
+.herkenbaar li{display:flex;flex-direction:column;gap:var(--s1);background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3)}
+.herkenbaar b{font:700 1.1875rem/1.25 Figtree,sans-serif}
+.herkenbaar p{margin:0;color:var(--mute);font-size:0.9375rem}
+
+/* 6. De aanpak: stappen die rondgaan. Een lijn erboven verbindt ze; de laatste wijst terug naar de eerste. */
+.kring{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.kring li{display:flex;flex-direction:column;gap:var(--s1);border-top:2px solid var(--lijn);padding-top:var(--s3);position:relative}
+.kring li::before{content:"";position:absolute;top:-0.375rem;left:0;width:0.625rem;height:0.625rem;border-radius:50%;background:var(--accent)}
+.kring li:last-child::after{content:"↺";position:absolute;top:-0.875rem;right:0;font-size:1.125rem;line-height:1;color:var(--accent-tekst);background:var(--bg);padding-left:0.25rem}
+.kring .ic{width:1.875rem;height:1.875rem;color:var(--kleur-tekst)}
+.kring b{font:700 1.1875rem Figtree,sans-serif}.kring p{margin:0;font-size:0.9375rem}
+@container pagina (max-width:56.25rem){.kring{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container pagina (max-width:30rem){.kring{grid-template-columns:minmax(0,1fr)}}
+
+/* 5. Drie nuances bij het kantelpunt: elk een eenheid in een zacht vlak; wat het niet is, staat rustig ernaast. */
+.nuances{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.nuances li{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3);font-size:1.0625rem;line-height:1.4}
+.nuances b{font-family:Figtree,sans-serif;font-weight:700}.nuances span{color:var(--mute)}
+@container pagina (max-width:51.25rem){.nuances{grid-template-columns:minmax(0,1fr)}}
+
+/* 3. Waar geloven we in: de kleur per domein en het voorbeeld, in de uitklapper. */
+.kleurlijst{margin:0;display:grid}
+.kleurlijst>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:baseline;gap:var(--s2);border-top:1px solid var(--lijn);padding:0.6875rem 0}
+.kleurlijst dt{font:700 0.9375rem Figtree,sans-serif}.kleurlijst dd{margin:0}
+@container pagina (max-width:30rem){.kleurlijst>div{grid-template-columns:minmax(0,1fr);gap:0.125rem}}
+.voorbeeld{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--lijn)}
+.voorbeeld h3{margin-top:0}.voorbeeld .pijnslot{margin-top:var(--s2)}
+.voorbeeld details.verder{align-self:start;margin-top:0}
+.voorbeeld .nietlijst li:first-child{border-top:0;padding-top:0}
+/* 8. Uitnodiging: kaarten, want je kan er iets doen. */
+.meedoen{grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:var(--s3);margin-top:0}
+.meedoen .vorm{padding:var(--s3);gap:var(--s1)}
+.meedoen .vorm>.ic{width:1.875rem;height:1.875rem;color:var(--kleur-tekst)}
+.meedoen .vorm p{font-size:0.9375rem}.meedoen .status{margin-top:auto}.meedoen .btn{margin-top:var(--s1)}
+
+/* 2 en 5: een slotzin onder vlakken krijgt ruimte. */
+#nodig .pijnslot{margin-top:var(--s4)}
+.kring.zes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s4)}
+.kring.zes li:nth-child(3)::after{content:none}
+@container pagina (max-width:56.25rem){.kring.zes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container pagina (max-width:30rem){.kring.zes{grid-template-columns:minmax(0,1fr)}}
+
+/* 3. Zes richtingen: één woord groot, wat het niet wordt eronder, en de chip van het principe waarop het steunt. */
+.richtingen{list-style:none;padding:0;margin:0 0 var(--s2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.richtingen li{display:flex;flex-direction:column;align-items:flex-start;gap:0.25rem;border-top:2px solid var(--kleur-tekst);padding-top:var(--s2)}
+.richtingen b{font:700 clamp(1.25rem,2vw,1.5rem) Figtree,sans-serif}
+.richtingen span{color:var(--mute);margin-bottom:var(--s1)}
+@container pagina (max-width:51.25rem){.richtingen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container pagina (max-width:26rem){.richtingen{grid-template-columns:minmax(0,1fr)}}
+#geloven details.verder h3{margin-top:var(--s3)}
+#geloven .afvink span{font-size:0.9688rem}
+
+/* 4. Een ander perspectief: de Constellatie op licht, zonder links; ook op mobiel, want ze is het beeld van de sectie. */
+.samenhangband{align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@container pagina (max-width:51.25rem){.samenhangband{grid-template-columns:minmax(0,1fr)}}
+.constellatie.samenhang{color:var(--kleur-tekst);max-width:40rem}
+.constellatie.samenhang text{fill:var(--ink)}
+.constellatie.samenhang .verbindingen line{stroke:var(--kleur-tekst)}
+.constellatie.samenhang .chaosnaam{fill:var(--kleur-tekst);font-size:1.5rem}
+.constellatie.samenhang .naam{font-size:1.25rem}.constellatie.samenhang .kern{font-size:0.9375rem}
+@container pagina (max-width:40rem){.constellatie.samenhang{display:block}}
+@media(prefers-reduced-motion:no-preference){.constellatie.samenhang .verbindingen line{animation:samenhang 12s linear infinite}}
+@keyframes samenhang{to{stroke-dashoffset:-90}}
+
+/* 7. Het menselijke verhaal: een carrousel van veertien kolommen. Bovenaan de shot uit het storyboard, in een zacht
+   vlak; eronder, op dezelfde breedte, het stuk leven dat hij draagt, zonder vlak, onder een dunne groene lijn. Beide
+   lagen schuiven samen. Subgrid houdt de twee rijen over alle kolommen even hoog, zodat de lijnen doorlopen.
+   De volgende kolom piept altijd binnen; de knoppen staan rechts onder de rij. */
+.carrousel-veld{display:grid;gap:var(--s2)}
+.carrousel-veld .carousel-knoppen{justify-content:flex-end}
+.shots.carousel{list-style:none;margin:0;grid-template-rows:auto auto;grid-auto-columns:max(15rem,calc((100% - var(--s3)) / 2.2));column-gap:var(--s3);row-gap:0;scroll-behavior:smooth}
+.shots li{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:var(--s2)}
+.shots .shot{display:flex;flex-direction:column;gap:var(--s3);min-height:12rem;background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3) var(--s4) var(--s4) var(--s3)}
+.shots .mijn{display:flex;flex-direction:column;gap:var(--s1);border-top:2px solid var(--kleur-tekst);padding:var(--s2) var(--s4) 0 0}
+.shots .mijn h3+p{margin-top:var(--s1)}
+.shotnr{font:600 0.875rem Figtree,sans-serif;color:var(--accent-tekst);font-variant-numeric:tabular-nums}.shotnr span{color:var(--mute);font-weight:500}
+.mijn .shotnr{color:var(--kleur-tekst)}
+.shots .shot p{font:600 clamp(1.1875rem,1.7vw,1.4375rem)/1.35 Figtree,sans-serif;margin:0}
+.shots .mijn h3{font:700 1.1875rem/1.3 Figtree,sans-serif;margin:0}
+.shots .mijn p{font-size:1rem;line-height:1.6;margin:0;max-width:none}
+.shots .mijn p+p{margin-top:var(--s1)}
+@container pagina (max-width:40rem){.shots.carousel{grid-auto-columns:82%}.shots .shot{min-height:10rem;padding:var(--s3)}}
+@media(prefers-reduced-motion:reduce){.shots.carousel{scroll-behavior:auto}}
+/* Lees verder: een uitnodiging zoals de doorgang, met een chevron die naar rechts wijst. Opent het hele moment. */
+.leesverder{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s1);margin:var(--s1) 0 0 calc(-1 * var(--s2));padding:var(--s1) var(--s2);border:0;border-radius:62.4375rem;background:none;font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);cursor:pointer;transition:background 1.5s var(--adem)}
+.leesverder:hover,.leesverder:focus-visible{background:var(--zacht);transition-duration:.6s}
+.leesverder .chevron{width:0.4375rem;height:0.4375rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform 1.5s var(--adem)}
+.leesverder:hover .chevron,.leesverder:focus-visible .chevron{transform:rotate(-45deg) translate(0.125rem,0.125rem);transition-duration:.6s}
+.verhaaldialoog{max-width:min(38rem,calc(100% - 2rem));max-height:calc(100svh - 4rem)}
+.verhaaldialoog>div{gap:var(--s2)}
+.verhaaldialoog .vraag{color:var(--ink);font-size:1.1875rem;margin-bottom:var(--s2)}
+.verhaaldialoog .mijnlabel{color:var(--kleur-tekst);border-top:2px solid var(--kleur-tekst);padding-top:var(--s2)}
+.verhaaldialoog h2{font-size:1.5rem}
+.verhaaldialoog p{line-height:1.6}
+@media(prefers-reduced-motion:reduce){.leesverder,.leesverder .chevron{transition:none}}
+
+/* 8. Twee duidelijke wegen onder de uitnodiging. */
+.uitnodiging{margin-top:var(--s4)}
+
+/* Het kantelpunt: het veld kantelt van het licht van de pagina naar de groenblauwe overgang, als een vlak
+   dat rechtsonder opstaat en het scherm vult. De spiraal draait mee in; daarna verschijnt de tekst.
+   Zonder scrollgedreven animatie, of wie minder beweging vraagt: meteen de eindtoestand. */
+/* overflow:clip, niet hidden: hidden maakt de band zelf tot scrollcontainer, en dan volgt de tijdlijn de band in plaats van de pagina. */
+.kantel{position:relative;isolation:isolate;overflow:clip;color:#fff;min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief,0px));display:grid;align-content:center}
+.kantel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blend)}
+.kantel>.wrap{width:100%}
+.kantel .aanhef h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.05;max-width:none}
+.kantel .aanhef .lead{color:rgb(255 255 255/.88)}
+.kantel .boven{color:rgb(255 255 255/.85)}
+.kantel-spiraal{position:absolute;right:-6vw;top:50%;width:clamp(18rem,52vw,52rem);height:auto;translate:0 -50%;opacity:.14;pointer-events:none;z-index:-1}
+.kantel-spiraal path{fill:none;stroke:#fff;stroke-width:1.2}
+.poorten{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.poorten a{display:flex;flex-direction:column;gap:0.25rem;height:100%;background:rgb(255 255 255/.1);border-radius:var(--r);padding:var(--s3);color:#fff;text-decoration:none;transition:background var(--uitademen) var(--adem)}
+.poorten a:hover,.poorten a:focus-visible{background:rgb(255 255 255/.18);transition-duration:.6s}
+.poorten .ic{width:1.875rem;height:1.875rem;color:var(--accent);margin-bottom:var(--s1)}
+.poorten b{font:700 1.1875rem Figtree,sans-serif}.poorten span{font-size:0.9375rem;color:rgb(255 255 255/.8)}
+@container pagina (max-width:56.25rem){.poorten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container pagina (max-width:26rem){.poorten{grid-template-columns:minmax(0,1fr)}}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .kantel::before{animation:kantel-veld linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    .kantel-spiraal{animation:kantel-spiraal linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+    .kantel>.wrap{animation:kantel-in linear both;animation-timeline:view();animation-range:cover 42% cover 54%}
+  }
+}
+@keyframes kantel-veld{
+  from{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+  45%{clip-path:polygon(0 100%,100% 45%,100% 100%,0 100%)}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes kantel-spiraal{from{opacity:0;rotate:-120deg;scale:.55}to{opacity:.14;rotate:0deg;scale:1}}
+@keyframes kantel-in{from{opacity:0;translate:0 1.5rem}to{opacity:1;translate:0 0}}

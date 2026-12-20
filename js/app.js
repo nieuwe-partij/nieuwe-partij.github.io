@@ -37,7 +37,8 @@ vulIconen();
 (() => {
   const b = 0.30635, pts = [];
   for (let t = 0; t < 4.2 * Math.PI; t += 0.05) { const r = 3 * Math.exp(b * t); pts.push([200 + r * Math.cos(t), 200 + r * Math.sin(t)]); }
-  $('spiraalPad').setAttribute('d', 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'));
+  const d = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+  alle('#spiraalPad,[data-spiraal]').forEach(e => e.setAttribute('d', d));
 })();
 
 /* ---------- 2. Tellingen en kaart ---------- */
@@ -279,10 +280,10 @@ $('lLijnen').addEventListener('click', e => {
 });
 $('lijnSluit').addEventListener('click', () => dialoog.close());
 dialoog.addEventListener('click', e => { if (e.target === dialoog || e.target.closest('a, .chip')) dialoog.close(); });
-/* Carousel: native scroll-snap; de knoppen schuiven één kaart. */
+/* Carousel: native scroll-snap; de knoppen schuiven één kaart van de rij die ze bedienen (aria-controls). */
 document.querySelectorAll('[data-schuif]').forEach(b => b.addEventListener('click', () => {
-  const rij = $('lLijnen'), kaart = rij.firstElementChild;
-  rij.scrollBy({ left: Number(b.dataset.schuif) * (kaart ? kaart.offsetWidth + 16 : rij.clientWidth), behavior: 'smooth' });
+  const rij = $(b.getAttribute('aria-controls')), kaart = rij.firstElementChild;
+  rij.scrollBy({ left: Number(b.dataset.schuif) * (kaart ? kaart.offsetWidth + (parseFloat(getComputedStyle(rij).columnGap) || 0) : rij.clientWidth), behavior: 'smooth' });
 }));
 
 /* De experimenten staan in js/experimenten/. */
@@ -305,10 +306,11 @@ alle('nav.sub').forEach(nav => {
 
 /* ---------- 7. Routing ----------
  * Een hash is een pijler (#teken) of een anker binnen een pijler (#principes, #lijn-open-bestuur).
+ * Zonder hash opent het onthaal (#welkom).
  */
 function toonView(id) {
   alle('.view').forEach(v => v.classList.toggle('aan', v.id === id));
-  const pijler = $(id).dataset.pijler;
+  const pijler = $(id).dataset.pijler;  // het onthaal hoort bij geen pijler: geen menu-item staat aan
   alle('nav[aria-label=Hoofdmenu] a').forEach(a => a.toggleAttribute('aria-current', a.dataset.pijler === pijler));
   if (id === 'programma') tekenHero();
   if (id === 'opvolging') { verkiezing = document.querySelector('#kieskringen .seg [aria-pressed=true]').dataset.el; tekenOpvolging(); }
@@ -316,8 +318,8 @@ function toonView(id) {
 /* Binnen dezelfde pagina glijdt de site naar het doel; een andere pagina verschijnt zacht, bovenaan of bij het doel. */
 let eersteRoute = true;
 function route() {
-  const doel = $(decodeURIComponent(location.hash.slice(1))) || $('programma');
-  const view = doel.classList.contains('view') ? doel : doel.closest('.view') || $('programma');
+  const doel = $(decodeURIComponent(location.hash.slice(1))) || $('welkom');
+  const view = doel.classList.contains('view') ? doel : doel.closest('.view') || $('welkom');
   const zelfde = !eersteRoute && view.classList.contains('aan');
   eersteRoute = false;
   if (!zelfde) toonView(view.id);

@@ -4,7 +4,7 @@ Website van een Belgische politieke partij **in oprichting**. "Een levende democ
 
 > Ik mag zijn wie ik ben, en ik gun jou hetzelfde.
 
-De site heeft vier pijlers:
+De site opent met een **onthaal** (`#welkom`), de voordeur naar het programma: waarom we nodig zijn, waar we in geloven, een ander perspectief, het technologische kantelpunt, onze aanpak, het menselijke verhaal en een uitnodiging. Het vertelt het programma niet na; het verwijst ernaar. Daarna kantelt het veld naar de vier pijlers:
 
 1. **Programma**: waarom we bestaan, onze dertien principes, zes programmapunten en hoe we blijven leren.
 2. **Teken**: waarom een nieuwe partij steun nodig heeft, de vormen van steun, een steunbelofte (demonstratie) en een itsme-route (demonstratie) die naar de officiële toepassing Martine leidt.
@@ -41,6 +41,7 @@ cd lab && npm test
 | Naam, letterwoord, logo, kleuren, contact, status | `PARTIJ` in `config.js` |
 | Backend, privacyverklaring, itsme | `TECHNIEK` in `config.js` |
 | Wat er al is en wat nog niet | `TRANSPARANTIE` in `config.js` |
+| Onthaal: informatiearchitectuur en alle teksten | `config/onthaal.js` |
 | Principes | `config/principes.js` |
 | Programmapunten en concrete voorstellen | `config/programma.js` |
 | Onderzoekslijnen en hun status | `config/onderzoek.js` |

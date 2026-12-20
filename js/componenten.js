@@ -103,6 +103,11 @@ function Tension([a, b, tekst, link]) {
     <p class="bemiddeling">${esc(tekst)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`;
 }
 
+/* Doorgang: de enige vorm voor "verder lezen" (css/site.css). links = onder een zin; stand = korte tekst ernaast. */
+function Doorgang(href, tekst, { tip, links, stand, attr = '' } = {}) {
+  return `<p class="doorgang${links ? ' links' : ''}"><a href="${esc(href)}"${tip ? ` data-tip="${esc(tip)}"` : ''}${attr}>${esc(tekst)}${icoon('pijl')}</a>${stand ? `<span class="stand">${esc(stand)}</span>` : ''}</p>`;
+}
+
 /* Slotband: de donkere afsluiting van een pagina, met ten hoogste drie wegen verder (config/sloten.js). */
 function SlotBand(s) {
   return `<div class="wrap">
@@ -124,7 +129,7 @@ function ProgrammeDetail(pp, nr) {
     ? pp.voorstellen.map(ProposalItem).join('') + '<p class="klein">Een ontwerpvoorstel, nog geen partijstandpunt. Juridische haalbaarheid, kostprijs en maatschappelijke impact moeten nog onderzocht worden.</p>'
     : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
   return `<div class="pijler-kop"><p class="boven">Pijler ${nr}</p><h3>${esc(pp.titel)}</h3><p class="intentie">${esc(pp.intentie)}</p>
-      ${lijn ? `<p class="lablink">${icoon('kolf')}<a href="#lijn-${esc(lijn.id)}">Naar de onderzoekslijn in het laboratorium</a><span title="${esc(STATUSSEN[lijn.status]?.uitleg)}">Stand: ${esc((STATUSSEN[lijn.status]?.label || lijn.status).toLowerCase())}</span></p>` : ''}</div>
+      ${lijn ? Doorgang(`#lijn-${lijn.id}`, 'Naar de onderzoekslijn in het laboratorium', { links: true, tip: STATUSSEN[lijn.status]?.uitleg, stand: `Stand: ${(STATUSSEN[lijn.status]?.label || lijn.status).toLowerCase()}` }) : ''}</div>
     <div class="vlak" data-vlak="uitdaging"><dl>
       <dt>De uitdaging</dt><dd>${esc(pp.uitdaging)}</dd>
       <dt>Wat technologie en AI kunnen doen</dt><dd>${esc(pp.technologie)}</dd>

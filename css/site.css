@@ -12,7 +12,9 @@
   /* Ritme naar Fibonacci: icoon-label, verwant, blok, kaart, sectie. */
   --s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;
   /* Schermritme: zoveel van de volgende sectie piept onder de hero binnen (55 + 89, de titel en een begin) (zie design/hefbomen.html). */
-  --piek:144px}
+  --piek:144px;
+  /* Het ademtempo: uitademen duurt langer dan inademen (2 : 3). Gebruikt door overgangen. */
+  --adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -120,6 +122,25 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .principe:hover{border-color:var(--kleur-tekst)}
 .principe.gekozen{background:var(--blend);border-color:transparent;color:#fff}.principe.gekozen .ic,.principe.gekozen span{color:#fff}
 .principe:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Doorgang: de enige vorm voor "verder lezen". Een lichte link met een pijltje, en een korte uitleg bij aanwijzen.
+   Standaard rechts, aan het einde van een blok; .links waar ze onder een zin staat. Eerst beproefd in design/.
+   Bij aanwijzen: een zacht vlak, het pijltje schuift mee, en pas wanneer de lezer de link heeft opgemerkt (1,2 s) een tip
+   ernaast op dezelfde rij, zodat ze geen tekst bedekt. Ademtempo: de tip een volle teug (2 s in, 3 s uit), de link een halve
+   (0,6 s in, 1,5 s uit). */
+.doorgang{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--s1) var(--s2);margin:var(--s3) 0 0;max-width:none}
+.doorgang.links{justify-content:flex-start;margin-top:var(--s1)}
+.doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 15px Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:999px;transition:background 1.5s var(--adem)}
+.doorgang.links a{margin-left:calc(-1 * var(--s2))}
+.doorgang a:hover,.doorgang a:focus-visible{background:var(--zacht);transition-duration:.6s}
+.hero .doorgang a,.donker .doorgang a{color:#fff}.hero .doorgang a:hover,.donker .doorgang a:hover{background:rgb(255 255 255/.12)}
+.doorgang .ic{width:15px;height:15px;transform:rotate(-45deg);transition:transform 1.5s var(--adem)}
+.doorgang a:hover .ic,.doorgang a:focus-visible .ic{transform:rotate(-45deg) translateX(3px);transition-duration:.6s}
+.doorgang a[data-tip]::after{content:attr(data-tip);position:absolute;right:calc(100% + var(--s1));top:50%;transform:translateY(-50%);width:max-content;max-width:340px;font:400 13px/1.45 Inter,sans-serif;color:#fff;background:var(--kleur);padding:6px 11px;border-radius:10px;opacity:0;pointer-events:none;z-index:2;transition:opacity var(--uitademen) var(--adem)}
+.doorgang.links a[data-tip]::after{right:auto;left:calc(100% + var(--s1))}
+.doorgang a:hover::after,.doorgang a:focus-visible::after{opacity:1;transition:opacity var(--inademen) var(--adem) 1.2s}
+.doorgang .stand{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.doorgang a,.doorgang .ic,.doorgang a[data-tip]::after{transition:none}}
+
 /* Bovenschrift: een klein woord boven een titel, met de abrikozen kern als punt. Eerst beproefd in design/. */
 .boven{display:flex;align-items:center;gap:var(--s1);font:600 12px Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--kleur-tekst);margin:0 0 var(--s2)}
 .boven::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -176,8 +197,6 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;font:500 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--lijn);background:var(--zacht);color:inherit;cursor:pointer;min-height:36px}
 .chip .ic{width:16px;height:16px;color:var(--kleur-tekst)}.chip:hover{border-color:var(--kleur-tekst)}
-.lablink{display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap;font-size:14.5px;color:var(--lab-tekst);font-weight:500;margin:0}
-.lablink .ic{width:18px;height:18px}.lablink span{color:var(--mute);font-weight:400}
 .spanningen{margin-top:40px}
 /* Spanning: twee woorden, een oranje lijn ertussen, de bemiddeling in het midden. Oranje is het teken van een spanning. */
 .spanning-rij,.aispanningen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4) var(--s5)}
@@ -382,9 +401,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .identiteit li{display:grid;gap:4px;justify-items:start;border-top:1px solid var(--lijn);padding:13px 0}
 .identiteit .ic{width:32px;height:32px;color:var(--kleur-tekst);margin-bottom:6px}
 .identiteit b{font:700 24px/1.1 Figtree,sans-serif}.identiteit span:last-child{color:var(--mute);font-size:17px}
-.herolink{margin:4px 0 0}.herolink a{color:rgb(255 255 255/.8);text-underline-offset:3px;display:inline-block;padding-block:12px}.herolink a:hover{color:#fff}
-.visielink{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--lab-tekst);margin-top:4px;min-height:44px}
-.visielink .ic{width:18px;height:18px}
 .veld-kop{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;font:700 15px Figtree,sans-serif;margin:18px 0 8px}
 .veld-kop span:first-child{color:var(--accent-tekst)}.veld-kop span:last-child{grid-column:3;color:var(--blauw-tekst)}
 .veld{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
@@ -479,10 +495,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .systeem{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--lijn);background:var(--zacht)}
 .systeem .ic{width:17px;height:17px;color:var(--blauw-tekst)}
 .systeem small{font-weight:400;color:var(--mute);font-size:12.5px}
-.domeinlink{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:20px;padding:18px 20px;border-radius:var(--r);background:var(--kaart);border:1.5px solid var(--lijn);text-decoration:none}
-.domeinlink:hover{border-color:var(--blauw-tekst)}
-.domeinlink b{display:block;font:700 18px Figtree,sans-serif}.domeinlink>span:nth-child(2){color:var(--mute)}
-.domeinlink .ic{width:28px;height:28px;color:var(--blauw-tekst)}
 
 /* ---------- Programma › Beleidsdomeinen: de matrix ---------- */
 .matrix-scroll{overflow-x:auto;margin:16px 0 18px;padding-bottom:6px}
@@ -529,7 +541,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .pijnketen li{position:relative;font-size:14.5px;line-height:1.35}
 .pijnketen li::before{content:"";position:absolute;left:-23px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--kaart);border:2px solid var(--mute)}
 .pijnketen li:last-child{font-weight:700;color:var(--accent-tekst)}.pijnketen li:last-child::before{border-color:var(--accent);background:var(--accent)}
-.pijn p{margin:0}.pijn .gevolg{font-weight:600}.pijn .visielink{margin-top:auto}
+.pijn p{margin:0}.pijn .gevolg{font-weight:600}.pijn .doorgang{margin-top:auto}
 .pijnslot{font:600 clamp(18px,1.8vw,21px)/1.45 Figtree,sans-serif;max-width:62ch;border-left:4px solid var(--accent);padding-left:16px;margin:8px 0 0}
 .aispanningen{margin-top:var(--s3)}
 .chaos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin:14px 0 18px}

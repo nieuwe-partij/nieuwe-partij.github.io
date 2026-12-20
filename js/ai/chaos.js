@@ -169,7 +169,7 @@ function tekenPortaal() {
     <div class="kop-ic">${icoon(p.icoon)}<h3>${esc(p.titel)}</h3></div>
     <ol class="pijnketen" aria-label="Hoe het kan doorwerken">${p.keten.map(k => `<li>${esc(k)}</li>`).join('')}</ol>
     <p>${esc(p.tekst)}</p><p class="gevolg">${esc(p.gevolg)}</p>
-    ${p.link ? `<a class="visielink" href="${esc(p.link[1])}">${esc(p.link[0])} ${icoon('pijl')}</a>` : ''}</article>`).join('');
+    ${p.link ? Doorgang(p.link[1], p.link[0], { links: true }) : ''}</article>`).join('');
   $('aiPijnSlot').textContent = C.pijnen.slot;
 
   $('aiSpanningen').innerHTML = C.spanningen.map(Tension).join('');
@@ -213,7 +213,7 @@ function onepager(s, i) {
       <h1>${esc(s.naam)}</h1>
       <p class="lead aivraag">${esc(s.vraag)}</p>
       <p>${esc(s.zin)}</p>
-      <a class="herolink klein" href="#ai-${esc(s.id)}-stand">Waar we vandaag staan</a>
+      ${Doorgang(`#ai-${s.id}-stand`, 'Waar we vandaag staan', { links: true })}
     </div>
     ${visual(s)}
   </div></div>
@@ -221,7 +221,7 @@ function onepager(s, i) {
     <div><h2>Waarom het bestaat</h2><p>${esc(s.waarom)}</p>
       ${s.naamHerkomst ? `<h3>Waar de naam vandaan komt</h3><p>${esc(s.naamHerkomst)}</p>` : ''}</div>
     <div><h2>Wat het is</h2><p>${esc(s.identiteit)}</p>
-      <aside class="sysvannaar"><p class="klein">Verder dan de wet</p><p><b>Van ${esc(s.vannaar[0])} naar ${esc(s.vannaar[1])}.</b> ${esc(s.vannaar[2])}</p><a class="visielink" href="#ai-ontplooiing">Van wettelijke bescherming naar ontplooiing ${icoon('pijl')}</a></aside></div>
+      <aside class="sysvannaar"><p class="klein">Verder dan de wet</p><p><b>Van ${esc(s.vannaar[0])} naar ${esc(s.vannaar[1])}.</b> ${esc(s.vannaar[2])}</p>${Doorgang('#ai-ontplooiing', 'Van wettelijke bescherming naar ontplooiing', { links: true })}</aside></div>
   </div></div>
   ${extra}
   <div class="band zacht"><div class="wrap twee">

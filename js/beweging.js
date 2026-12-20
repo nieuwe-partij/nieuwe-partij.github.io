@@ -29,7 +29,9 @@ function Rit(afstand) {
 }
 let rit = 0;
 function glijd(doel) {
-  const marge = parseFloat(getComputedStyle(doel).scrollMarginTop) || parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  /* Marges staan in CSS-pixels; in de AI-browser (zoom) rekenen we ze om naar schermpixels. */
+  const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  const marge = (parseFloat(getComputedStyle(doel).scrollMarginTop) || parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) * zoom;
   const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - marge, document.documentElement.scrollHeight - innerHeight);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || naar === van) { scrollTo(0, naar); return; }
   const r = Rit(Math.abs(naar - van)), richting = Math.sign(naar - van), start = performance.now(), deze = ++rit;

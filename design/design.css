@@ -19,11 +19,11 @@
 /* Hero: de kleurovergang van de partij, met de spiraal van dertien als stille achtergrond. */
 /* Adaptief: op elk scherm dezelfde verhouding. De tekst is een gecentreerde kolom van hooguit 36rem en nooit breder
  * dan 58% van het venster; de spiraal vult de ruimte die rechts overblijft en raakt de tekst op geen enkele breedte. */
-.o-hero{--kolom:min(36rem,58vw)}
+.o-hero{--kolom:min(36rem,calc(58 * var(--vw)))}
 .o-hero .wrap{max-width:1100px}
 .o-hero .wrap>*{max-width:var(--kolom)}
-.o-spiraal{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:clamp(160px,calc((100vw - var(--kolom)) / 2 - 2vw),600px);filter:brightness(0) invert(1);opacity:.06;pointer-events:none}
-@media(max-width:820px){.o-hero .wrap>*{max-width:none}.o-spiraal{width:70vw;right:-20vw;opacity:.04}}
+.o-spiraal{position:absolute;right:calc(-4 * var(--vw));top:50%;transform:translateY(-50%);width:clamp(160px,calc((calc(100 * var(--vw)) - var(--kolom)) / 2 - calc(2 * var(--vw))),600px);filter:brightness(0) invert(1);opacity:.06;pointer-events:none}
+@container pagina (max-width:820px){.o-hero .wrap>*{max-width:none}.o-spiraal{width:calc(70 * var(--vw));right:calc(-20 * var(--vw));opacity:.04}}
 .o-smal{max-width:760px}
 
 /* Bovenschrift: klein, in onze groene tekstkleur, met de abrikozen kern van het beeldmerk als punt. */
@@ -32,7 +32,7 @@
 
 /* Portaal: een vaste inhoudskolom van 184px, genummerde secties ernaast. */
 .o-portaal{display:grid;grid-template-columns:184px minmax(0,1fr);gap:var(--s5);max-width:1100px}
-@media(max-width:820px){.o-portaal{grid-template-columns:minmax(0,1fr)}.o-inhoud{display:none}}
+@container pagina (max-width:820px){.o-portaal{grid-template-columns:minmax(0,1fr)}.o-inhoud{display:none}}
 .o-inhoud{position:sticky;top:89px;align-self:start}
 .o-inhoud ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .o-inhoud a{display:flex;gap:var(--s2);font-size:14px;color:var(--mute);text-decoration:none;padding:4px 0;transition:color var(--uitademen) var(--adem)}.o-inhoud a:hover{color:var(--ink)}
@@ -81,8 +81,8 @@
 .o-dank{background:var(--zacht)}
 /* Evenwichtig verdeeld: vier naast elkaar op een breed scherm, twee en twee op een kleiner. */
 .o-dank .drie{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:1200px){.o-dank .drie{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:640px){.o-dank .drie{grid-template-columns:minmax(0,1fr)}}
+@container pagina (min-width:1200px){.o-dank .drie{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container pagina (max-width:640px){.o-dank .drie{grid-template-columns:minmax(0,1fr)}}
 .o-dankbaar{border-top:1px solid var(--lijn);padding-top:var(--s3)}
 .o-dankbaar>.ic{width:26px;height:26px;color:var(--kleur-tekst);margin-bottom:var(--s1)}
 .o-dankbaar h3{font-size:19px}.o-dankbaar p{color:var(--mute)}

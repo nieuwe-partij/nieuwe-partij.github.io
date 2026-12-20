@@ -2,20 +2,29 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script>
+/* Vier weergaven: laptop, tablet, mobiel en AI-browser. Het browserpaneel van een AI-app (Claude, Codex) krijgt de
+   weergave "ai": 70% zoom, zodat de verhoudingen die van een laptop zijn. ?weergave=ai of ?weergave=gewoon zet het
+   vast in deze browser. Een gewone browser merkt niets. */
+(() => { const v = new URLSearchParams(location.search).get('weergave');
+  if (v) localStorage.setItem('weergave', v);
+  const w = localStorage.getItem('weergave') || (/\b(Claude|Codex)\//.test(navigator.userAgent) ? 'ai' : 'gewoon');
+  if (w === 'ai') document.documentElement.dataset.weergave = 'ai'; })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geleerde lessen · Ontwerp · Een levende democratie</title>
 <meta name="description" content="Waar we op botsten bij het ontwerp van de site, en wat we eruit leerden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/site.css?v=20261222d">
-<link rel="stylesheet" href="design.css?v=20261221j">
+<link rel="stylesheet" href="../css/site.css?v=20261222e">
+<link rel="stylesheet" href="design.css?v=20261222e">
 </head>
 <body class="ontwerp" data-pagina="lijst:les">
 <main id="inhoud"></main>
 <script src="../js/iconen.js?v=20261221a"></script>
-<script src="inhoud.js?v=20261222c"></script>
-<script src="../js/beweging.js?v=20261221o"></script>
+<script src="inhoud.js?v=20261222e"></script>
+<script src="../js/beweging.js?v=20261222e"></script>
 <script src="ontwerp.js?v=20261221f"></script>
 </body>
 </html>

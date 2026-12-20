@@ -68,13 +68,14 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* hero */
 .hero{background:var(--blend);color:#fff;overflow:hidden}
 .hero .klein,.labhero .klein{color:rgb(255 255 255/.8)}.hero .kop-ic .ic{color:#fff}
-.held{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+/* Hero adaptief: de tekst houdt de grootste kolom; de kaart blijft een rustige statuskaart met ruimte ertussen. */
+.held{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(var(--s4),6vw,var(--s6));align-items:center}
 @media(max-width:860px){.held{grid-template-columns:minmax(0,1fr)}}
 .held .badge{margin-bottom:18px}
 .hero .btn:not(.vol){color:#fff}
-.spiraal-bg{position:absolute;right:-6%;top:-20%;width:min(70vw,760px);height:auto;opacity:.12;pointer-events:none}
+.spiraal-bg{position:absolute;right:-8vw;top:-20%;width:clamp(240px,45vw,760px);height:auto;opacity:.12;pointer-events:none}
 .spiraal-bg path{fill:none;stroke:#fff;stroke-width:1.2}
-.kaartkaart{display:block;background:rgb(0 0 0/.16);border-radius:22px;padding:18px;text-decoration:none;color:#fff}
+.kaartkaart{display:block;max-width:440px;justify-self:end;width:100%;background:rgb(0 0 0/.16);border-radius:22px;padding:18px;text-decoration:none;color:#fff}
 .kaartkaart:hover{background:rgb(0 0 0/.24)}
 .kaartstand{display:block;margin-top:10px;font-size:15px}
 
@@ -119,7 +120,11 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .principe:hover{border-color:var(--kleur-tekst)}
 .principe.gekozen{background:var(--blend);border-color:transparent;color:#fff}.principe.gekozen .ic,.principe.gekozen span{color:#fff}
 .principe:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.deel{margin:0 0 4px;font:600 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+/* Bovenschrift: een klein woord boven een titel, met de abrikozen kern als punt. Eerst beproefd in design/. */
+.boven{display:flex;align-items:center;gap:var(--s1);font:600 12px Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--kleur-tekst);margin:0 0 var(--s2)}
+.boven::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.boven a{color:inherit;text-decoration:none}
+.hero .boven,.donker .boven{color:rgb(255 255 255/.85)}
 .afvink{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .afvink li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;border-top:1px solid var(--lijn);padding:13px 0}
 .afvink .ic{width:22px;height:22px;color:var(--kleur-tekst);margin-top:1px}

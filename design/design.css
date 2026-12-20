@@ -27,10 +27,7 @@
 .o-smal{max-width:760px}
 
 /* Bovenschrift: klein, in onze groene tekstkleur, met de abrikozen kern van het beeldmerk als punt. */
-.o-boven{display:flex;align-items:center;gap:var(--s1);font:600 12px Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--kleur-tekst);margin:0 0 var(--s2)}
-.o-boven::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.o-boven a{color:inherit;text-decoration:none}
-.hero .o-boven{color:rgb(255 255 255/.85)}
+/* Het bovenschrift (.boven) staat sinds stap 3 in css/site.css. */
 .o-nr{font:600 13px Figtree,sans-serif;color:var(--kleur-tekst);font-variant-numeric:tabular-nums}
 
 /* Portaal: een vaste inhoudskolom van 184px, genummerde secties ernaast. */
@@ -88,7 +85,7 @@
 .o-staal{display:grid;gap:4px;font-size:13px}.o-staal i{height:55px;border-radius:12px;border:1px solid var(--lijn)}.o-staal span{color:var(--mute)}
 .o-type{display:grid;gap:var(--s3);margin:var(--s3) 0;padding:var(--s3) 0;border-block:1px solid var(--lijn)}
 .o-type p{margin:0}.o-type small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
-.o-type .t1{font:700 44px/1.1 Figtree,sans-serif;letter-spacing:-.01em}.o-type .t2{font:600 26px/1.2 Figtree,sans-serif}.o-type .o-boven{margin:0}
+.o-type .t1{font:700 44px/1.1 Figtree,sans-serif;letter-spacing:-.01em}.o-type .t2{font:600 26px/1.2 Figtree,sans-serif}.o-type .boven{margin:0}
 .o-lijst{padding-left:1.1em;display:grid;gap:var(--s1)}.o-lijst li::marker{color:var(--accent-tekst)}
 .o-tweeluik{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s4);margin-top:var(--s3)}
 .o-tweeluik h3{font-size:18px}

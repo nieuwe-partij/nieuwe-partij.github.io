@@ -47,10 +47,10 @@ const ONTWERPPRINCIPES = [
     regel: 'Kleur is voor wat anders is dan de rest: de gekozen tegel, de hoofdknop, het motto, de lijn van een spanning. Al het andere is neutraal.',
     waarom: 'Kleur zien we voor we bewust kijken. Wie alles kleurt, laat het oog zoeken waar het niets te vinden is.',
     verschijnt: [
-      ['Neutrale bovenschriften en nummers', 'Ze ordenen, ze roepen niet.'],
+      ['Rustige bovenschriften en nummers', 'Klein, in het groen van de partij, met de abrikozen kern als vaste punt. Ze ordenen, ze roepen niet.'],
       ['De gekozen tegel', 'De enige gekleurde tegel tussen dertien.'],
       ['De spanningslijn', 'Oranje, het vaste teken van een spanning die we dragen.']],
-    vastgehouden: [['css/site.css', '.deel, .kop-ic .ic en .pnr in --mute; .principe.gekozen in de kleurovergang.']],
+    vastgehouden: [['css/site.css', '.boven als vast bovenschrift; .kop-ic .ic en .pnr in --mute; .principe.gekozen in de kleurovergang.']],
     kost: 'Een site met weinig kleur kan koel lijken. De warmte moet uit papier, typografie en woorden komen.',
     verwant: ['kader-is-handeling', 'kader-staat-stil'] },
 

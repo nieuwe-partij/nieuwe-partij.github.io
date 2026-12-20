@@ -123,7 +123,7 @@ function ProgrammeDetail(pp, nr) {
   const voorstellen = pp.voorstellen.length
     ? pp.voorstellen.map(ProposalItem).join('') + '<p class="klein">Een ontwerpvoorstel, nog geen partijstandpunt. Juridische haalbaarheid, kostprijs en maatschappelijke impact moeten nog onderzocht worden.</p>'
     : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
-  return `<div class="pijler-kop"><p class="deel">Pijler ${nr}</p><h3>${esc(pp.titel)}</h3><p class="intentie">${esc(pp.intentie)}</p>
+  return `<div class="pijler-kop"><p class="boven">Pijler ${nr}</p><h3>${esc(pp.titel)}</h3><p class="intentie">${esc(pp.intentie)}</p>
       ${lijn ? `<p class="lablink">${icoon('kolf')}<a href="#lijn-${esc(lijn.id)}">Naar de onderzoekslijn in het laboratorium</a><span title="${esc(STATUSSEN[lijn.status]?.uitleg)}">Stand: ${esc((STATUSSEN[lijn.status]?.label || lijn.status).toLowerCase())}</span></p>` : ''}</div>
     <div class="vlak" data-vlak="uitdaging"><dl>
       <dt>De uitdaging</dt><dd>${esc(pp.uitdaging)}</dd>

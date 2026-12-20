@@ -18,7 +18,7 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="top"><div class="
 
 /* Hero in de kleurovergang van de partij, met de spiraal van dertien als achtergrond. */
 const kopblok = (bovenschrift, titel, intro) => `<div class="band hero o-hero"><img class="o-spiraal" src="../img/logo.svg" alt=""><div class="wrap">
-  <p class="o-boven">${esc(bovenschrift)}</p><h1>${esc(titel)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></div>`;
+  <p class="boven">${esc(bovenschrift)}</p><h1>${esc(titel)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}</div></div>`;
 const band = (html, smal = true) => `<div class="band"><div class="wrap${smal ? ' o-smal' : ''}">${html}</div></div>`;
 const status = (soort, st) => SOORTEN[soort].statussen && st ? `<span class="o-status ${st}">${SOORTEN[soort].statussen[st]}</span>` : '';
 
@@ -46,7 +46,7 @@ function Deur() {
   const proef = x.proef ? `<div class="o-proef">${x.proef.replace(/\{(\w+)\}/g, (_, n) => icoon(n))}</div>` : '';
   /* Een deur opent rustig: een zacht vlak in plaats van de hero, zodat de inhoud het woord heeft. */
   inhoud.innerHTML = `<div class="band zacht o-deurkop"><div class="wrap o-smal">
-    <p class="o-boven"><a href="${S.pagina}">${esc(S.meervoud)}</a> · ${nr(i)}</p>
+    <p class="boven"><a href="${S.pagina}">${esc(S.meervoud)}</a> · ${nr(i)}</p>
     <h1>${esc(x.label)}</h1>${status(soort, x.status)}
     ${x.regel ? `<p class="lead">${esc(x.regel)}</p>` : ''}</div></div>
   <div class="band"><div class="wrap o-smal">${proef}
@@ -67,7 +67,7 @@ function Lijst(soort) {
 function Portaal() {
   const secties = [...inhoud.querySelectorAll('[data-sectie]')];
   const kop = inhoud.querySelector('[data-kop]');
-  inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="o-boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
+  inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
     <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
   /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
@@ -164,7 +164,7 @@ const DANK = [
 ];
 function Dank() {
   document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band o-dank"><div class="wrap">
-    <p class="o-boven">Met dank aan</p><h2>Waar dit ontwerp uit groeit</h2>
+    <p class="boven">Met dank aan</p><h2>Waar dit ontwerp uit groeit</h2>
     <div class="drie">${DANK.map(d => `<div class="o-dankbaar">${icoon(d.ic)}<h3>${esc(d.naam)}</h3><p>${esc(d.tekst)}</p>
       <p class="o-danklinks">${d.links.map(([href, label, ic]) => `<a href="${href}" rel="noopener" target="_blank"${ic ? ` aria-label="${esc(d.naam)} op ${label}" title="${label}"` : ''}>${ic || esc(label)}</a>`).join('')}</p></div>`).join('')}</div>
   </div></div>`);

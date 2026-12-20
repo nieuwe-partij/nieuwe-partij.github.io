@@ -16,7 +16,9 @@
   /* Het ademtempo: uitademen duurt langer dan inademen (2 : 3). Gebruikt door overgangen. */
   --adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s;
   /* --kruis: de kruissnelheid van het glijden, in schermhoogtes per seconde (js/beweging.js). */
-  --kruis:1.4}
+  --kruis:1.4;
+  /* Een korte teug, in dezelfde verhouding (2 : 3): wanneer inhoud wisselt, ademt de oude uit en de nieuwe in. */
+  --teug-in:.4s;--teug-uit:.6s}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* Ankers landen onder de kop, en onder de subnavigatie wanneer de pagina er een heeft (die blijft hangen). */
@@ -163,10 +165,12 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Detailvak: icoon, naam en definitie staan altijd op dezelfde plek; alleen de tekst wisselt. */
 .principe-detail{background:var(--kaart);border-radius:var(--r);padding:var(--s3) var(--s4);border:1.5px solid var(--lijn);display:flex;flex-direction:column;gap:var(--s3)}
 .stapel{display:grid;flex:1}.stapel>*{grid-area:1/1}
-.stapel>.laag{visibility:hidden}.stapel>.laag.aan{visibility:visible}
+/* Wisselen: de oude laag ademt uit, daarna ademt de nieuwe in. Het kader staat stil; alleen de tekst beweegt. */
+.stapel>.laag,.stapel .vlak{visibility:hidden;opacity:0;transition:opacity var(--teug-uit) var(--adem),visibility 0s linear var(--teug-uit)}
+.stapel>.laag.aan,.stapel>.laag.aan>.vlak.aan{visibility:visible;opacity:1;transition:opacity var(--teug-in) var(--adem) var(--teug-uit),visibility 0s}
+@media(prefers-reduced-motion:reduce){.stapel>.laag,.stapel .vlak,.stapel>.laag.aan,.stapel>.laag.aan>.vlak.aan{transition:none}}
 #principeStapel>.laag{display:grid;grid-template-rows:auto auto 1fr}
 #principeStapel .vlak{grid-area:3/1}
-.stapel .vlak{visibility:hidden}.stapel>.laag.aan>.vlak.aan{visibility:visible}
 .principe-detail .ic{width:40px;height:40px;color:var(--kleur-tekst)}
 .principe-detail h3{font-size:28px;font-weight:700}
 #principeStapel .kop-ic{margin-bottom:var(--s1)}#principeStapel .kop-ic .ic{width:36px;height:36px}

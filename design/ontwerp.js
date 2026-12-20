@@ -146,9 +146,31 @@ function Slot() {
   </div></footer>`);
 }
 
+/* Dank: wie ons inspireerde, vóór het slot. Leestekst, dus geen kaarten: drie kolommen onder een haarlijn. */
+const LINKEDIN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const DANK = [
+  { naam: 'Vitaly Friedman', ic: 'venster',
+    tekst: 'Zijn Smart Interface Design Patterns leerden ons dat een goede interface bestaat uit herkenbare, beproefde patronen, één keer bedacht en overal hergebruikt. Wie een site bouwt die iedereen moet kunnen gebruiken, begint best bij zijn werk.',
+    links: [['https://smart-interface-design-patterns.com/', 'Smart Interface Design Patterns'], ['https://www.linkedin.com/in/vitalyfriedman/', 'LinkedIn', LINKEDIN]] },
+  { naam: 'Aarron Walter', ic: 'hartslag',
+    tekst: 'Designing for Emotion toonde ons dat bruikbaar niet genoeg is: een site moet ook betrouwbaar en plezierig aanvoelen. Een warm, helder boek voor wie mensen wil raken zonder ze te sturen.',
+    links: [['https://aarronwalter.com/', 'aarronwalter.com'], ['https://www.linkedin.com/in/aarron/', 'LinkedIn', LINKEDIN]] },
+  { naam: 'De natuur', ic: 'spiraal',
+    tekst: 'Levende organismen groeien vanuit een kern, in ritme en zonder haast. De spiraal van dertien, het ademtempo en de rit van het scrollen komen daarvandaan. Onze blueprint beschrijft hoe.',
+    links: [['https://github.com/fountain-of-love/fibonacci-blueprint/', 'De Fibonacci Blueprint']] },
+];
+function Dank() {
+  document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band o-dank"><div class="wrap">
+    <p class="o-boven">Met dank aan</p><h2>Waar dit ontwerp uit groeit</h2>
+    <div class="drie">${DANK.map(d => `<div class="o-dankbaar">${icoon(d.ic)}<h3>${esc(d.naam)}</h3><p>${esc(d.tekst)}</p>
+      <p class="o-danklinks">${d.links.map(([href, label, ic]) => `<a href="${href}" rel="noopener" target="_blank"${ic ? ` aria-label="${esc(d.naam)} op ${label}" title="${label}"` : ''}>${ic || esc(label)}</a>`).join('')}</p></div>`).join('')}</div>
+  </div></div>`);
+}
+
 if (pagina === 'portaal') Portaal();
 else if (pagina.startsWith('lijst:')) Lijst(pagina.slice(6));
 else if (pagina === 'deur') { Deur(); addEventListener('hashchange', Deur); }
 Slot();
+Dank();  // na Slot(), zodat de dank tussen de inhoud en het slot komt
 document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });
 }

@@ -91,6 +91,15 @@
 .o-tweeluik{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s4);margin-top:var(--s3)}
 .o-tweeluik h3{font-size:18px}
 
+/* Dank: drie kolommen leestekst onder een haarlijn, met lichte links. */
+.o-dank{border-top:1px solid var(--lijn)}
+.o-dankbaar{border-top:1px solid var(--lijn);padding-top:var(--s3)}
+.o-dankbaar>.ic{width:26px;height:26px;color:var(--kleur-tekst);margin-bottom:var(--s1)}
+.o-dankbaar h3{font-size:19px}.o-dankbaar p{color:var(--mute)}
+.o-danklinks{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin:0}
+.o-danklinks a{color:var(--kleur-tekst);font-weight:500;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+.o-danklinks .ic{width:22px;height:22px;transition:color var(--uitademen) var(--adem)}.o-danklinks a:hover .ic{color:var(--ink);transition-duration:.6s}
+
 /* Ademen: wat verschijnt, komt zacht; niets springt. */
 @media(prefers-reduced-motion:no-preference){
   #inhoud{animation:o-adem .9s ease both}

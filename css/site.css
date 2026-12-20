@@ -182,12 +182,16 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .spanning .bemiddeling{margin:var(--s2) auto 0;max-width:34ch;text-align:center;font-size:15px;color:var(--mute)}
 
 /* leren */
+/* Slot: de laatste band van een pagina wordt donker en loopt over in een nog donkerdere voet. Het einde komt eraan. */
 .donker{background:linear-gradient(125deg,#163b36,#14334d);color:#eef3f1}
 .donker .kop-ic .ic{color:rgb(255 255 255/.7)}
 .leerkaart{display:flex;flex-direction:column;gap:6px;background:rgb(255 255 255/.07);border-radius:var(--r);padding:22px;text-decoration:none}
 .leerkaart:hover{background:rgb(255 255 255/.12)}
 .leerkaart .ic{width:30px;height:30px;color:var(--accent)}
-.leerkaart p{color:#cfdcd8;margin:0}.leerkaart .meer{margin-top:auto;font-weight:600;padding-top:8px}
+.leerkaart p{color:#cfdcd8;margin:0}
+.leerkaart .meer{margin-top:auto;padding-top:var(--s2);font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-underline-offset:4px}
+.leerkaart .meer::after{content:" →";text-decoration:none;display:inline-block;margin-left:4px}
+.leerkaart:hover .meer{text-decoration-color:#fff}
 
 /* statussen */
 .status{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
@@ -319,7 +323,7 @@ svg.kaart text.s{font-size:5.5px}
 /* voet */
 footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .voet{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
-.voet b{display:block;margin-bottom:6px;color:#fff}.voet a,.voet span{display:block;padding:3px 0}.voet .klein{color:#b4c4bf}
+.voet b{display:block;margin-bottom:6px;color:#fff}.voet>div>a,.voet>div>span{display:block;padding:3px 0}.voet .klein{color:#b4c4bf}
 .voet .logo{color:#fff}
 @media(prefers-reduced-motion:no-preference){.balk i{transition:width .5s}}
 

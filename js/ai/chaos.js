@@ -172,7 +172,7 @@ function tekenPortaal() {
     ${p.link ? `<a class="visielink" href="${esc(p.link[1])}">${esc(p.link[0])} ${icoon('pijl')}</a>` : ''}</article>`).join('');
   $('aiPijnSlot').textContent = C.pijnen.slot;
 
-  $('aiSpanningen').innerHTML = C.spanningen.map(([a, b, t]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}</p></div>`).join('');
+  $('aiSpanningen').innerHTML = C.spanningen.map(Tension).join('');
 
   $('aiChaosIntro').textContent = C.chaos.intro;
   $('aiChaosNaam').textContent = C.chaos.naam;
@@ -225,7 +225,7 @@ function onepager(s, i) {
   </div></div>
   ${extra}
   <div class="band zacht"><div class="wrap twee">
-    <div><h2>De spanning die het helpt dragen</h2><div class="spanning"><div class="paar"><span>${esc(s.spanning[0])}</span><i></i><span>${esc(s.spanning[1])}</span></div><p>${esc(s.spanning[2])}</p></div></div>
+    <div><h2>De spanning die het helpt dragen</h2>${Tension(s.spanning)}</div>
     <div><h2>Primaire verantwoordelijkheid</h2><p class="klein">${esc(s.kern)}.</p>${lijst(s.verantwoordelijk)}</div>
   </div></div>
   <div class="band"><div class="wrap twee">

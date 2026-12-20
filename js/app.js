@@ -126,7 +126,7 @@ Vlakken($('pijlerStapel'), $('pijlerLagen'), 'uitdaging');
 const pijlerUitAdres = () => { const m = location.hash.match(/^#punt-(.+)$/); toonPijler(m && PROGRAMMA.some(pp => pp.id === m[1]) ? m[1] : PROGRAMMA[0].id); };
 addEventListener('hashchange', pijlerUitAdres);
 pijlerUitAdres();
-$('spanningen').innerHTML = SPANNINGEN.map(([a, b, t, link]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`).join('');
+$('spanningen').innerHTML = SPANNINGEN.map(Tension).join('');
 
 function tekenHero() {
   verkiezing = 'kamer';

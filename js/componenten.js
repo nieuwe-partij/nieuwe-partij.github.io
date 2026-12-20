@@ -96,6 +96,13 @@ function Vlakken(stapel, knoppen, begin) {
   toon(begin);
 }
 
+/* Spanning: twee woorden met een oranje lijn ertussen, de bemiddeling gecentreerd eronder.
+ * [links, rechts, bemiddeling, link?]. Richtlijnen: design/deur.html#component/spanning. */
+function Tension([a, b, tekst, link]) {
+  return `<div class="spanning"><p class="paar"><span>${esc(a)}</span><i aria-hidden="true"></i><span>${esc(b)}</span></p>
+    <p class="bemiddeling">${esc(tekst)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`;
+}
+
 /* Een pijler als tegel in het keuzevak: nummer, titel en kernzin. */
 function ProgrammeTile(pp, nr) {
   return `<button type="button" class="pijler" id="punt-${esc(pp.id)}" data-kies="${esc(pp.id)}" aria-pressed="false">

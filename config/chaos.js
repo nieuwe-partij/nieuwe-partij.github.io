@@ -94,8 +94,8 @@ const CHAOS = {
   /* De drie centrale spanningen: krachten die elkaar kunnen versterken binnen duidelijke grenzen. */
   spanningen: [
     ['Intelligentie', 'Soevereiniteit', 'Slimmere systemen, zonder dat mensen hun zeggenschap uit handen geven.'],
-    ['Collectieve kennis', 'Individuele autonomie', 'Samen meer weten, terwijl ieder zelf blijft denken.'],
-    ['Technologische mogelijkheden', 'Maatschappelijke verantwoordelijkheid', 'Wat kan, toetsen aan wat goed is voor wie het raakt.']
+    ['Kennis', 'Autonomie', 'Collectieve kennis groeit, terwijl ieder individueel autonoom blijft denken.'],
+    ['Mogelijkheden', 'Verantwoordelijkheid', 'Wat technologisch mogelijk is, toetsen we aan onze maatschappelijke verantwoordelijkheid voor wie het raakt.']
   ],
 
   chaos: {
@@ -118,7 +118,7 @@ const CHAOS = {
       vraag: 'Hoe blijven we trouw aan onze intentie wanneer omstandigheden, mogelijkheden en belangen veranderen?',
       waarom: 'Elke organisatie begint met een goede bedoeling. Onder druk van tijd, geld of macht schuift die bedoeling ongemerkt op. Fountain of Love houdt de oorspronkelijke intentie zichtbaar en toetsbaar: menselijke waardigheid, autonomie en zorg voor het geheel.',
       identiteit: 'Het ethische en organisatorische veld waarin intentie en waarden verankerd worden. Fountain of Love geeft richting aan de werking, zonder zelf de operationele verantwoordelijkheden op te nemen. Ze vertrekt van een beeld op vier schalen: jij voelt je thuis als jezelf, ik word gezien zonder oordeel, wij voelen ons vrij in verbinding, en wij allen dragen samen veiligheid.',
-      spanning: ['Continuïteit van waarden', 'Veranderende maatschappelijke context', 'De waarden blijven staan; de politieke richting kiest wie het mandaat heeft, in de context van vandaag.'],
+      spanning: ['Continuïteit', 'Verandering', 'De waarden blijven continu staan; wie het mandaat heeft, kiest de richting in een veranderende maatschappelijke context.'],
       verantwoordelijk: [
         ['Dertien principes', 'Het ethisch kompas.'],
         ['Statuten', 'De afspraken die we onszelf opleggen.'],
@@ -156,7 +156,7 @@ const CHAOS = {
         ['Onderzoeksresultaat', 'Wat werd vastgesteld, met de methode erbij.'],
         ['Les', 'Wat we leerden, met een spoor terug.']
       ],
-      spanning: ['Vrije kennisontwikkeling', 'Betrouwbaarheid van kennis', 'Iedereen mag bijdragen en herzien; elke bewering blijft herleidbaar tot haar bron en haar versie.'],
+      spanning: ['Vrijheid', 'Betrouwbaarheid', 'Kennis ontwikkelt zich vrij: iedereen mag bijdragen en herzien. Ze blijft betrouwbaar: elke bewering is herleidbaar tot haar bron en haar versie.'],
       verantwoordelijk: [
         ['Concepten en definities', 'Een gedeelde taal.'],
         ['Bronnen en kennis', 'Wetgeving, onderzoek en domeinmodellen.'],
@@ -186,7 +186,7 @@ const CHAOS = {
       vraag: 'Wat als je kan nagaan wat er werkelijk gebeurde, zonder het te moeten vragen aan wie het deed?',
       waarom: 'Vertrouwen in instellingen kalft af, terecht of niet. Wie de registers beheert, kan ze ook aanpassen, en de burger moet bewijzen wat er misliep. The Trust Spine maakt controleerbaar wat er gebeurde, voor wie er recht op heeft.',
       identiteit: 'De vertrouwensarchitectuur van het ecosysteem: ze maakt besluitvorming transparant en controleerbaar. Historiek is daarvoor haar vermogen: hier worden relevante gebeurtenissen, handelingen, beslissingen en wijzigingen geregistreerd en controleerbaar gemaakt, met hun herkomst en bewijs. Git, blockchain en verwante bewijsstructuren zijn mogelijke technische vormen, waar hun eigenschappen passen; ze zijn niet de definitie.',
-      spanning: ['Transparantie', 'Privacy en menselijke waardigheid', 'Openheid over hoe macht werkt, bescherming van wie er geen heeft. Transparant betekent niet dat alles voor iedereen zichtbaar is.'],
+      spanning: ['Transparantie', 'Privacy', 'Openheid over hoe macht werkt, bescherming van de menselijke waardigheid van wie er geen heeft. Transparant betekent niet dat alles voor iedereen zichtbaar is.'],
       bescherming: [
         ['Het concept van de Trust Spine is vastgelegd met een '], ['i-DEPOT', 'idepot'],
         [' bij het Benelux-Bureau voor de Intellectuele Eigendom. Dat bewijst dat het concept op een bepaalde datum bestond; een eigendomsrecht creëert het niet. Het gemeenschappelijke karakter waarborgen we met '], ['onze licentie', 'licentie'],
@@ -225,7 +225,7 @@ const CHAOS = {
       vraag: 'Wat als mensen hun capaciteiten kunnen verbinden zonder hun eigenheid of autonomie te verliezen?',
       waarom: 'Grote vraagstukken vragen veel handen. Samenwerking glijdt vaak af naar hiërarchie, of vervalt in versnippering. Bee Hive zoekt de vorm daartussen: zelfstandige mensen die zich vrij verbinden rond een gedeelde intentie.',
       identiteit: 'Het levende samenwerkingsnetwerk van autonome entiteiten. Elke cel is zelfstandig: een mens, een organisatie of een AI-agent. Zelfstandig is niet gelijk: rechten, soevereiniteit en verantwoordelijkheid blijven bij mensen en hun organisaties. Bee Hive maakt zichtbaar wie kan bijdragen en hoe capaciteiten verbonden kunnen worden. Verbindingen ontstaan rond een gedeelde intentie, en lossen weer op wanneer die bereikt is.',
-      spanning: ['Individuele autonomie', 'Collectieve samenhang', 'Samen sterker, zonder dat iemand een radertje wordt in andermans machine.'],
+      spanning: ['Autonomie', 'Samenhang', 'Individuele autonomie in collectieve samenhang: samen sterker, zonder dat iemand een radertje wordt in andermans machine.'],
       verantwoordelijk: [
         ['Identiteiten', 'Wie is wie, als zelfstandige entiteit.'],
         ['Capaciteiten', 'Wie kan wat, en wil dat inbrengen?'],
@@ -254,7 +254,7 @@ const CHAOS = {
       vraag: 'Wat als een organisatie blijft werken en kan veranderen, zonder dat mensen in administratie verdrinken?',
       waarom: 'Veel tijd gaat naar opvolgen: wie doet wat, tegen wanneer, wie moet het weten? Taken vallen tussen twee stoelen en kennis over de werking zit in een paar hoofden. Vioras brengt alles samen in een concrete werking.',
       identiteit: 'De Virtual Organisation Assistant. Vioras brengt de beschikbare kennis, protocollen, capaciteiten, context en geldende intenties samen in een concrete werking. Ze bezit die zelf niet: kennis en protocollen komen uit de bibliotheek, historiek uit de spine, capaciteiten uit Bee Hive, richting uit Fountain of Love. Een werkstroom kan maanden duren, onderbroken worden en later hervat. Vioras houdt de actieve uitvoering bij; de context om ze te hervatten is altijd te reconstrueren uit de bibliotheek en de spine. Juist omdat ze steunt op wat onafhankelijk van haar bestaat, kan de werking verder zonder opnieuw te beginnen.',
-      spanning: ['Automatisch uitvoeren', 'Menselijke verantwoordelijkheid', 'Het werk loopt; de keuzes blijven bij mensen, en iedereen weet wie aanspreekbaar is.'],
+      spanning: ['Automatisering', 'Verantwoordelijkheid', 'Het werk loopt automatisch; de keuzes en de menselijke verantwoordelijkheid blijven bij mensen, en iedereen weet wie aanspreekbaar is.'],
       verantwoordelijk: [
         ['Invocatie en context', 'Welke vraag, en welke context geldt hier?'],
         ['Protocol en werkstroom', 'Welk protocol wordt geactiveerd, welke werkstroom gekozen?'],

@@ -21,7 +21,7 @@ Deze site is een eigen variant van de [Partij-starterkit](https://github.com/nie
 | | `data/fictief-bijdragen.js` | Fictieve bijdragen voor het experiment collectieve intelligentie |
 | | `data/fictief-geldstromen.js` | Fictieve gegevens voor de demonstratie geldstromen |
 | Beeld | `img/logo.svg` | Voorlopig beeldmerk, gegenereerd door `scripts/logo.mjs` |
-| | `design/` | Ontwerpportaal (link in de voet): identiteit, interfacepatronen en hefbomen |
+| | `design/` | Ontwerpportaal (link in de voet) en stagingomgeving voor de zachte stijl: principes, gedragingen, componenten, stijl, identiteit, hefbomen. Woorden in `inhoud.js`, weergave in `ontwerp.js`, één deur per item (`deur.html#soort/id`) |
 | | `data/publieke-geldstromen.js` | Echte, openbare kerncijfers over publieke geldstromen, elk met bron en raadplegingsdatum |
 | Presentatie | `css/site.css` | Eén visuele basis; het laboratorium krijgt een eigen kleur |
 | Gedrag | `js/iconen.js` | Eén lijnstijl voor alle iconen |

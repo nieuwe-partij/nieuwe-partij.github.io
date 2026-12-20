@@ -4,48 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ontwerp · Een levende democratie</title>
-<meta name="description" content="Hoe de site eruitziet en waarom: identiteit, interfacepatronen en de hefbomen van ons brein.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Hoe de site eruitziet en waarom: principes, gedragingen, componenten, stijl, identiteit en de hefbomen van ons brein.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="design.css">
 </head>
-<body>
-<main>
-<div class="band hero"><div class="wrap">
-  <p class="badge licht">Ontwerp</p>
-  <h1>Een site die klopt</h1>
-  <p class="lead">Politieke keuzes gaan over gevoel: je herkent jezelf erin, of niet. Daarom moet niet alleen de boodschap kloppen, ook de site zelf. Rustig, voorspelbaar, en eerlijk over wat ze is.</p>
-  <div class="rij"><a class="btn" href="../">Naar de site</a></div>
-</div></div>
-
-<div class="band"><div class="wrap">
-  <h2>Drie bouwstenen</h2>
-  <p>Eén leidraad: laat complexiteit groeien onder de oppervlakte, niet aan de oppervlakte.</p>
-  <nav class="portaalkaarten" aria-label="Ontwerppagina's">
-    <a href="identiteit.html"><span data-icoon="spiraal"></span><b>Identiteit</b><span>Het beeldmerk: een vaste kern in een groeiend veld, berekend uit de spiraal van dertien.</span></a>
-    <a href="patronen.html"><span data-icoon="venster"></span><b>Interfacepatronen</b><span>Elk element één keer bedacht en overal hergebruikt, ook wat beweegt. Minder prikkels, sneller begrepen.</span></a>
-    <a href="hefbomen.html"><span data-icoon="lamp"></span><b>Hefbomen</b><span>Hoe ons brein waarneemt, en hoe we dat inzetten zonder iemand te sturen.</span></a>
-  </nav>
-</div></div>
-
-<div class="band"><div class="wrap">
-  <h2>In beeld</h2>
-  <p>Hoe we de partij in bewegend beeld brengen, met dezelfde rust als de site.</p>
-  <nav class="portaalkaarten" aria-label="Beeldmateriaal">
-    <a href="storyboard.html"><span data-icoon="veld"></span><b>Storyboard</b><span>Een video van twee minuten, shot per shot: tekst, beeld, camera en geluid. Van één plein bij ochtendlicht naar hetzelfde plein bij avond.</span></a>
-  </nav>
-</div></div>
-
-<div class="band zacht"><div class="wrap twee">
-  <div><h2>Lezen en werken</h2></div>
-  <div>
-    <p><b>De site leest als een magazine.</b> Ruimte, een duidelijke volgorde, één ding tegelijk. Wie komt kijken, moet niets leren bedienen.</p>
-    <p><b>Het laboratorium is een werkplaats.</b> Daar mag het voller zijn: invoer, keuzes, resultaten. Dezelfde patronen, een andere dichtheid.</p>
+<body class="ontwerp" data-pagina="portaal">
+<main id="inhoud">
+  <div data-kop>
+    <p class="o-boven">Ontwerp</p>
+    <h1>Een site die klopt</h1>
+    <p class="o-intro">Politieke keuzes gaan over gevoel: je herkent jezelf erin, of niet. Daarom moet niet alleen de boodschap kloppen, ook de site zelf. Deze gids beschrijft hoe ze is opgebouwd, en waarom.</p>
   </div>
-</div></div>
+
+  <div data-sectie="De leidraad" id="leidraad">
+    <p>Eén zin waar alles hierna aan beantwoordt: <b>laat complexiteit groeien onder de oppervlakte, niet aan de oppervlakte.</b></p>
+    <p>De site leest als een magazine: ruimte, een duidelijke volgorde, één ding tegelijk. Het laboratorium is een werkplaats en mag voller zijn. Dezelfde onderdelen, een andere dichtheid.</p>
+    <p class="klein">Dit portaal is ook onze proefomgeving. De zachte stijl die je hier ziet, geldt voorlopig alleen hier. Wanneer ze klopt, trekken we ze door naar de site.</p>
+  </div>
+
+  <div data-sectie="Principes" id="principes">
+    <p>Acht regels die de site wil houden. Elke regel heeft een deur: waarom hij geldt, hoe je hem ziet, waar hij in de code leeft en wat hij kost.</p>
+    <div data-deuren="principe"></div>
+  </div>
+
+  <div data-sectie="Gedragingen" id="gedragingen">
+    <p>Een principe is een regel. Een gedraging is wat die regel doet zodra hij een scherm raakt.</p>
+    <div data-deuren="gedraging"></div>
+  </div>
+
+  <div data-sectie="Componenten" id="componenten">
+    <p>Veertien onderdelen, elk één keer bedacht en overal hergebruikt, ook wat beweegt. Elk met wanneer het past, hoe het beweegt en wat beter kan.</p>
+    <p><a class="o-pil" href="patronen.html">Open de componenten</a></p>
+  </div>
+
+  <div data-sectie="Stijl" id="stijl">
+    <p>Typografie, kleur, lijnen, vlakken, ritme en beweging: de zachte stijl die je hier leest, met waarom ze zo is.</p>
+    <p><a class="o-pil" href="stijl.html">Open de stijl</a></p>
+  </div>
+
+  <div data-sectie="Identiteit" id="identiteit">
+    <p>Het beeldmerk: een vaste kern in een groeiend veld, berekend uit de spiraal van dertien.</p>
+    <p><a class="o-pil" href="identiteit.html">Open de identiteit</a></p>
+  </div>
+
+  <div data-sectie="Hefbomen" id="hefbomen">
+    <p>Hoe ons brein waarneemt, en hoe we dat inzetten zonder iemand te sturen. Dertien hefbomen, elk met een grens.</p>
+    <p><a class="o-pil" href="hefbomen.html">Open de hefbomen</a></p>
+  </div>
+
+  <div data-sectie="In beeld" id="in-beeld">
+    <p>Hoe we de partij in bewegend beeld brengen, met dezelfde rust als de site.</p>
+    <p><a class="o-pil" href="storyboard.html">Open het storyboard</a></p>
+    <p class="klein">Een video van twee minuten, shot per shot: tekst, beeld, camera en geluid. Van één plein bij ochtendlicht naar hetzelfde plein bij avond.</p>
+  </div>
 </main>
 <script src="../js/iconen.js"></script>
-<script>document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });</script>
+<script src="inhoud.js"></script>
+<script src="ontwerp.js"></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+/*
+ * Tekent de ontwerppagina's uit design/inhoud.js. Een pagina zegt in <body data-pagina> wat ze is:
+ * "portaal", "lijst:<soort>", "deur" (leest #soort/id) of "vrij" (eigen inhoud, alleen de kop).
+ * Geen gedrag buiten weergave.
+ */
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nr = i => String(i + 1).padStart(2, '0');
+const deurLink = (soort, id) => `deur.html#${soort}/${id}`;
+const vind = (soort, id) => SOORTEN[soort].lijst.find(x => x.id === id);
+const pagina = document.body.dataset.pagina || 'vrij';
+const inhoud = document.getElementById('inhoud');
+
+/* Kop: het merk links, één weg terug rechts. */
+const terug = pagina === 'portaal' ? ['../', 'Naar de site'] : ['./', 'Terug naar het ontwerp'];
+document.body.insertAdjacentHTML('afterbegin', `<header class="o-kop"><a class="o-merk" href="./"><img src="../img/logo.svg" alt=""><span>Een levende democratie</span><small>Ontwerp</small></a>
+  <a class="o-pil" href="${terug[0]}">${icoon('pijl')}${terug[1]}</a></header>`);
+
+const kopblok = (bovenschrift, titel, intro) => `<p class="o-boven">${esc(bovenschrift)}</p><h1>${esc(titel)}</h1>${intro ? `<p class="o-intro">${esc(intro)}</p>` : ''}`;
+const status = (soort, st) => SOORTEN[soort].statussen && st ? `<span class="o-status ${st}">${SOORTEN[soort].statussen[st]}</span>` : '';
+
+/* Een genummerde rij deuren: nummer, naam, één regel, en een pijltje. */
+function Deuren(soort, items = SOORTEN[soort].lijst) {
+  return `<ol class="o-deuren">${items.map((x, i) => `<li><a href="${deurLink(soort, x.id)}"><span class="o-nr">${nr(SOORTEN[soort].lijst.indexOf(x))}</span>
+    <span><b>${esc(x.label)}</b>${status(soort, x.status)}<span>${esc(x.regel || x.wat || x.brein)}</span></span>${icoon('pijl')}</a></li>`).join('')}</ol>`;
+}
+
+/* Een veld van een deur: tekst, paren [label, tekst], of verwijzingen naar andere deuren. */
+function Veld(soort, veld, waarde) {
+  if (!waarde || (Array.isArray(waarde) && !waarde.length)) return '';
+  const naar = VERWIJST[veld];
+  if (naar) return `<ul class="o-verwijzingen">${waarde.map(id => `<li><a href="${deurLink(naar, id)}">${esc(vind(naar, id).label)}</a></li>`).join('')}</ul>`;
+  if (Array.isArray(waarde)) return `<dl class="o-paren">${waarde.map(([a, b]) => veld === 'vastgehouden' ? `<dt><code>${esc(a)}</code></dt><dd>${esc(b)}</dd>` : `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+  return `<p>${esc(waarde)}</p>`;
+}
+
+function Deur() {
+  const [soort, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const S = SOORTEN[soort], x = S && vind(soort, id);
+  if (!x) { inhoud.innerHTML = kopblok('Ontwerp', 'Deze deur bestaat niet', 'Kies een principe, gedraging, component of hefboom in het portaal.'); return; }
+  document.title = `${x.label} · Ontwerp · Een levende democratie`;
+  const i = S.lijst.indexOf(x), vorige = S.lijst[i - 1], volgende = S.lijst[i + 1];
+  const proef = x.proef ? `<div class="o-proef">${x.proef.replace(/\{(\w+)\}/g, (_, n) => icoon(n))}</div>` : '';
+  inhoud.innerHTML = `<div class="o-smal">
+    <p class="o-boven"><a href="${S.pagina}">${esc(S.meervoud)}</a> · ${nr(i)}</p>
+    <h1>${esc(x.label)}</h1>${status(soort, x.status)}
+    ${x.regel ? `<p class="o-intro">${esc(x.regel)}</p>` : ''}${proef}
+    ${S.velden.map(([veld, label]) => { const v = Veld(soort, veld, x[veld]); return v ? `<section class="o-veld"><h2>${label}</h2>${v}</section>` : ''; }).join('')}
+    <nav class="o-buren" aria-label="Vorige en volgende">${vorige ? `<a href="${deurLink(soort, vorige.id)}"><small>Vorige</small>${esc(vorige.label)}</a>` : '<span></span>'}${volgende ? `<a class="volgende" href="${deurLink(soort, volgende.id)}"><small>Volgende</small>${esc(volgende.label)}</a>` : ''}</nav>
+  </div>`;
+  scrollTo(0, 0);
+}
+
+function Lijst(soort) {
+  const S = SOORTEN[soort];
+  inhoud.innerHTML = `<div class="o-smal">${kopblok(S.meervoud, S.titel, S.intro)}
+    ${inhoud.innerHTML}
+    <p class="o-telling">${esc(S.telling)}</p>${Deuren(soort)}
+    ${S.slot ? `<p class="o-slot">${esc(S.slot)}</p>` : ''}</div>`;
+}
+
+/* Het portaal: een vaste inhoudskolom links, genummerde secties rechts. Elke sectie is een drempel naar een deur. */
+function Portaal() {
+  const secties = [...inhoud.querySelectorAll('[data-sectie]')];
+  const kop = inhoud.querySelector('[data-kop]');
+  inhoud.innerHTML = `<div class="o-breed">${kop.innerHTML}</div>
+    <div class="o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="o-boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
+    <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div>`;
+  inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
+}
+
+if (pagina === 'portaal') Portaal();
+else if (pagina.startsWith('lijst:')) Lijst(pagina.slice(6));
+else if (pagina === 'deur') { Deur(); addEventListener('hashchange', Deur); }
+document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });
+}

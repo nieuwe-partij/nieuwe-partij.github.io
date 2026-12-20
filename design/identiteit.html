@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verkenning visuele identiteit · Een levende democratie</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="design.css">
 <style>
 /* Alleen voor deze verkenning: geen deel van de site. */
 .merken{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
@@ -37,13 +38,12 @@
 .motieven figcaption{font-size:14.5px}
 </style>
 </head>
-<body>
+<body class="ontwerp" data-pagina="vrij">
 <main>
 <div class="band hero"><div class="wrap">
   <p class="badge licht">Ontwerp · Identiteit</p>
   <h1>Een eigen beeld: de kern en het veld</h1>
   <p class="lead">Kleuren en vormgeving blijven. Wat we zoeken, is één motief dat overal terugkeert en ons gedachtegoed draagt, zonder dat iemand de Blueprint moet kennen.</p>
-  <div class="rij"><a class="btn" href="./">Terug naar het ontwerp</a></div>
 </div></div>
 
 <div class="band"><div class="wrap twee">
@@ -201,5 +201,8 @@ ring.innerHTML = `<circle r="182" fill="none" stroke="#fff" stroke-opacity=".45"
   <text y="90" fill="#fff" font-size="13" font-weight="700">13 principes blijven</text>
   <text y="-196" fill="#fff" font-size="12.5" opacity=".85">het veld groeit met jouw ideeën</text>`;
 </script>
+<script src="../js/iconen.js"></script>
+<script src="inhoud.js"></script>
+<script src="ontwerp.js"></script>
 </body>
 </html>

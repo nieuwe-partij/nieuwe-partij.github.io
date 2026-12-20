@@ -3,125 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interfacepatronen · Een levende democratie</title>
-<meta name="description" content="De interfacepatronen van de site: wat er is, wanneer we het gebruiken, hoe het beweegt en wat beter kan.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Interfacepatronen · Ontwerp · Een levende democratie</title>
+<meta name="description" content="De componenten van de site: wat ze zijn, wanneer ze passen en hoe ze bewegen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="design.css">
 </head>
-<body>
-<main>
-<div class="band hero"><div class="wrap">
-  <p class="badge licht">Ontwerp · Interfacepatronen</p>
-  <h1>Eén patroon, één betekenis</h1>
-  <p class="lead">Wie een element één keer begrijpt, herkent het overal. Daarom bedenken we elk element één keer en hergebruiken we het, ook wat beweegt. Zo vraagt de site minder aandacht voor zichzelf, en blijft er meer over voor de inhoud.</p>
-  <div class="rij"><a class="btn" href="./">Terug naar het ontwerp</a></div>
-</div></div>
-
-<div class="band"><div class="wrap">
-  <h2>Hoe de site nu aanvoelt</h2>
-  <p>Een evaluatie met twee brillen: die van bruikbare interfacepatronen, zoals Vitaly Friedman ze verzamelt in <i>Smart Interface Design Patterns</i>, en die van emotioneel ontwerp, zoals Aarron Walter het beschrijft in <i>Designing for Emotion</i>. Het is onze lezing van hun werk, niet hun oordeel.</p>
-  <div class="bril">
-    <div>
-      <h3>Bruikbaarheid: patronen</h3>
-      <ul>
-        <li><b>Wat klopt.</b> Duidelijke hoofdnavigatie met vier pijlers. Progressieve ontsluiting: details klappen open in plaats van alles tegelijk te tonen.</li>
-        <li><b>Wat net niet klopt.</b> Hetzelfde idee heeft soms verschillende vormen: een keuze is nu eens een tegel, dan een segmentknop, dan een uitklapper. Een kader dat van hoogte verandert na een klik, dwingt het oog om opnieuw te zoeken.</li>
-        <li><b>Wat we doen.</b> Een catalogus met één vorm per functie (hieronder), en een keuzevak dat nooit van grootte verandert.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Gevoel: functioneel, betrouwbaar, bruikbaar, plezierig</h3>
-      <ul>
-        <li><b>Wat klopt.</b> De site werkt en is eerlijk: fictieve gegevens heten fictief, maturiteit staat erbij, wat niet bestaat wordt niet beloofd. Dat is de basis van vertrouwen.</li>
-        <li><b>Wat net niet klopt.</b> Plezierig is ze nog niet helemaal. Te veel kaders, te veel kleur, te veel dat tegelijk aandacht vraagt. Wie zich wil herkennen in een beweging, moet eerst tot rust kunnen komen.</li>
-        <li><b>Wat we doen.</b> Rust als eerste emotie: kaders alleen rond wat je kunt aanklikken, kleur alleen voor wat verschilt, witruimte in een vast ritme, en secties die in één blik te overzien zijn.</li>
-      </ul>
-    </div>
-  </div>
-</div></div>
-
-<div class="band zacht"><div class="wrap">
-  <h2>Regels voor rust</h2>
-  <ol class="regels">
-    <li><span><b>Een kader betekent: hier kun je iets doen.</b> Tekst die je alleen leest, krijgt geen kader of achtergrond, hooguit een dunne lijn erboven.</span></li>
-    <li><span><b>Kleur betekent: dit verschilt.</b> De gekozen tegel, de hoofdknop, het motto. Bovenschriften, nummers, ondertitels en sectie-iconen blijven neutraal.</span></li>
-    <li><span><b>Het kader staat stil.</b> Na een keuze verandert alleen de inhoud, nooit de grootte of de plaats van wat eromheen staat.</span></li>
-    <li><span><b>Wat gelijk blijft, staat op dezelfde plek.</b> Icoon, naam en definitie verspringen niet wanneer je een ander principe kiest.</span></li>
-    <li><span><b>Beweging betekent iets.</b> Alleen een kleurwissel bij aanwijzen en kiezen. Geen animatie om de animatie.</span></li>
-    <li><span><b>Uitklappen duwt alleen wat eronder staat.</b> Daarom staat een uitklapper onderaan een blok of in een lijst, nooit midden in iets wat je wil vergelijken.</span></li>
-    <li><span><b>Wie minder beweging wil, krijgt minder beweging.</b> De instelling "beweging beperken" van je toestel wordt gevolgd.</span></li>
-  </ol>
-</div></div>
-
-<div class="band"><div class="wrap">
-  <h2>De catalogus</h2>
-  <p>De elementen die de site vandaag gebruikt, met wanneer ze passen, hoe ze bewegen en wat beter kan.</p>
-  <p class="rij"><span class="status goed">Herbruikbaar</span><span class="status nieuw">Nieuw</span><span class="status beter">Te verbeteren</span></p>
-  <ul class="fiches" id="fiches"></ul>
-</div></div>
-</main>
+<body class="ontwerp" data-pagina="lijst:component">
+<main id="inhoud"></main>
 <script src="../js/iconen.js"></script>
-<script>
-/* [naam, status, wat, wanneer, beweging, waar, verbetering, proef (html)] */
-const PATRONEN = [
-  ['Keuzevak', 'nieuw', 'Tegels en één detailvak. Alle details liggen gestapeld in hetzelfde vak, dat de hoogte van het langste neemt.',
-    'Kiezen uit een vaste reeks, zoals de dertien principes of de dertien statutenartikels.',
-    'Geen. Alleen de gekozen tegel kleurt, en de tekst in het vak wisselt.',
-    'Programma › principes; Opvolging › statuten.',
-    'Ook gebruiken voor de programmapunten in het laboratorium, die nu nog een segmentknop zijn.', ''],
-  ['Segmentknop', 'goed', 'Twee tot vier knoppen in één pil; precies één staat aan.',
-    'Wisselen tussen gelijkwaardige weergaven van hetzelfde, zoals Kamer, Vlaams Parlement en Senaat, of In de praktijk en Verder dan de wet.',
-    'Kleurwissel van de actieve knop.', 'Opvolging, principes, laboratorium.',
-    'Niet gebruiken als lange lijst van keuzes: vanaf vijf opties wordt het een keuzevak.',
-    '<span class="seg" role="group"><button type="button" aria-pressed="true">Kamer</button><button type="button" aria-pressed="false">Senaat</button></span>'],
-  ['Knop', 'goed', 'Een volle knop voor de belangrijkste handeling, een lijnknop voor de tweede.',
-    'Een handeling die iets start: tekenen, ontdekken, proberen.', 'Geen.',
-    'Hero, tekenen, laboratorium.', 'Eén volle knop per scherm. Twee volle knoppen naast elkaar laten het oog kiezen in plaats van de lezer.',
-    '<a class="btn vol" href="#">Ontdek ons programma</a><a class="btn" href="#">Help ons</a>'],
-  ['Chip', 'goed', 'Een klein label met icoon dat naar een principe of systeem verwijst.',
-    'Verwijzen zonder de lezer weg te sturen.', 'Rand kleurt bij aanwijzen.',
-    'Programmapunten, beleidsdomeinen, experimenten.', '',
-    '<span class="chip">' + icoon('zon') + 'Waarheid</span><span class="chip">' + icoon('veer') + 'Vrijheid</span>'],
-  ['Status', 'goed', 'Een pil die zegt hoe ver iets staat: in oprichting, fictief, prototype.',
-    'Overal waar een lezer zou kunnen denken dat iets af is.', 'Geen.',
-    'Kop, experimenten, AI-portaal.', '',
-    '<span class="badge">Partij in oprichting</span><span class="badge fictief">Fictieve gegevens</span>'],
-  ['Kop met icoon', 'goed', 'Een sectietitel met één lijnicoon in accentkleur.',
-    'Het begin van een sectie die je via de subnavigatie bereikt.', 'Geen.',
-    'Programma, AI-portaal, laboratorium.', 'Niet elke titel een icoon geven; dan verliest het zijn functie als baken.', ''],
-  ['Lijst met scheidingslijn', 'goed', 'Rijen gescheiden door een dunne lijn, zonder kader of achtergrond.',
-    'Opsommingen die je leest, niet aanklikt.', 'Geen.', 'Waarom we bestaan, AI-portaal, experimenten.', '', ''],
-  ['Kaart', 'goed', 'Een vlak met rand of achtergrond.',
-    'Alleen voor wat je kunt aanklikken. Een kader zegt: hier kun je iets doen.', 'Rand kleurt bij aanwijzen.',
-    'Programmapunten, bronnen, portalen.',
-    'Leestekst zonder kader is doorgevoerd op de leespagina\'s. In het teken-formulier en het laboratorium blijven kaders waar je werkt.', ''],
-  ['Uitklapper', 'beter', 'Een titel met een driehoekje; de inhoud verschijnt eronder.',
-    'Verdieping die niet iedereen nodig heeft.', 'Duwt wat eronder staat omlaag.',
-    'Programmapunten, AI-portaal, experimenten.',
-    'In het principevak vervangen door een segmentknop, zodat niets verspringt. Elders alleen onderaan een blok.', ''],
-  ['Schermsectie', 'nieuw', 'Een sectie die op één laptopscherm past, verticaal gecentreerd.',
-    'Een overzicht dat je in één blik wil zien, zoals de principes.', 'Geen.',
-    'Programma › principes.', 'Toepassen op Wat we verdedigen en Hoe we blijven leren.', ''],
-  ['Subnavigatie', 'goed', 'Een rij tekstlinks onder de hero naar de secties van de pagina.',
-    'Pagina\'s met meer dan drie secties.', 'Kleurwissel bij aanwijzen.', 'Programma.',
-    'Tonen waar je bent terwijl je scrolt, zonder te bewegen: alleen de kleur van de actieve link.', ''],
-  ['Dialoog', 'goed', 'Een venster boven de pagina dat je sluit met Escape of een klik ernaast.',
-    'Details bij één element uit een lange reeks, zonder je plaats te verliezen.', 'Verschijnt zonder animatie.',
-    'Onderzoekslijnen in het laboratorium.', '', ''],
-  ['Carrousel', 'beter', 'Een horizontale rij die je verschuift.',
-    'Zelden. Inhoud die verborgen zit buiten beeld, wordt zelden gelezen.', 'Schuift bij een klik op de pijlen.',
-    'Onderzoekslijnen in het laboratorium.', 'Vervangen door een raster of een keuzevak.', ''],
-  ['Hero', 'nieuw', 'Het eerste vlak in de kleurovergang van de partij, met één boodschap en één volle knop.',
-    'Het begin van elke pijler.', 'Geen.', 'Elke pijler.',
-    'Laat de titel van de volgende sectie binnenpiepen: zie de hefboom nieuwsgierigheid.', ''],
-];
-const KLASSE = { goed: 'Herbruikbaar', nieuw: 'Nieuw', beter: 'Te verbeteren' };
-document.getElementById('fiches').innerHTML = PATRONEN.map(([naam, st, wat, wanneer, beweging, waar, beter, proef]) => `<li class="fiche">
-  <div><h3>${naam}</h3><span class="status ${st}">${KLASSE[st]}</span>${proef ? `<div class="proef">${proef}</div>` : ''}</div>
-  <dl><dt>Wat</dt><dd>${wat}</dd><dt>Wanneer</dt><dd>${wanneer}</dd><dt>Beweging</dt><dd>${beweging}</dd><dt>Waar nu</dt><dd>${waar}</dd>${beter ? `<dt>Beter</dt><dd>${beter}</dd>` : ''}</dl>
-</li>`).join('');
-</script>
+<script src="inhoud.js"></script>
+<script src="ontwerp.js"></script>
 </body>
 </html>

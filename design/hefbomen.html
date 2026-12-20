@@ -3,82 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hefbomen · Een levende democratie</title>
+<title>Hefbomen · Ontwerp · Een levende democratie</title>
 <meta name="description" content="Hoe ons brein waarneemt, en hoe de site dat inzet zonder iemand te sturen.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="design.css">
 </head>
-<body>
-<main>
-<div class="band hero"><div class="wrap">
-  <p class="badge licht">Ontwerp · Hefbomen</p>
-  <h1>Werken met het brein, niet ertegen</h1>
-  <p class="lead">Ons brein neemt waar volgens vaste patronen. Een site kan daar tegenin werken, of erop meebewegen. Wij kiezen het tweede, en altijd binnen een grens: helpen begrijpen, nooit sturen.</p>
-  <div class="rij"><a class="btn" href="./">Terug naar het ontwerp</a></div>
-</div></div>
-
-<div class="band"><div class="wrap twee">
-  <div><h2>Een voorbeeld: het schermritme</h2></div>
-  <div>
-    <p>Op de startpagina zie je onderaan net de titel <b>Waarom bestaan we?</b> Dat is geen toeval. Een vraag die half in beeld staat, wekt nieuwsgierigheid: het brein wil de kloof dichten.</p>
-    <p>Daarom berekent de site de hoogte van de hero uit je scherm: schermhoogte, min de kop, min de subnavigatie, min 144 pixels. Die 144 is 55 plus 89 uit ons ritme: ruimte voor de titel en het begin van wat volgt. Zo werkt het op elk laptopscherm, niet alleen op het onze.</p>
-    <p class="klein">In de code heet dit <code>--piek</code> en de klasse <code>.scherm</code>, in css/site.css.</p>
-  </div>
-</div></div>
-
-<div class="band zacht"><div class="wrap">
-  <h2>Dertien hefbomen</h2>
-  <p>Per hefboom: wat het brein doet, hoe we het inzetten, en waar onze grens ligt. De bronnen staan erbij; sommige effecten zijn sterker onderbouwd dan andere, en dat zeggen we ook.</p>
-  <p class="rij"><span class="status goed">Toegepast</span><span class="status nieuw">Deels</span><span class="status beter">Nog te doen</span></p>
-  <ul class="fiches" id="fiches"></ul>
-</div></div>
-</main>
-<script>
-/* [naam, status, wat het brein doet, hoe we het inzetten, grens, bron] */
-const HEFBOMEN = [
-  ['Nieuwsgierigheid', 'goed', 'Een kleine kloof in wat we weten, trekt aan: we willen ze dichten.',
-    'De hero laat de titel van de volgende sectie binnenpiepen, op elk laptopscherm.',
-    'De belofte wordt ingelost. Geen titels die meer beloven dan de tekst eronder.', 'Loewenstein, 1994'],
-  ['Eerste indruk', 'goed', 'Binnen een fractie van een seconde vormen we een oordeel over een pagina, en dat kleurt wat volgt.',
-    'Eén boodschap, één volle knop en veel ruimte in de hero.',
-    'De eerste indruk mag niet meer beloven dan we zijn: partij in oprichting staat er meteen bij.', 'Lindgaard e.a., 2006'],
-  ['Vloeiendheid', 'nieuw', 'Wat vlot te verwerken is, voelt prettiger en geloofwaardiger aan.',
-    'Hergebruikte patronen, een vast ritme van witruimte en rustige typografie.',
-    'Vloeiendheid vervangt geen bewijs. Daarom staan maturiteit en bronnen er altijd bij.', 'Reber, Schwarz en Winkielman, 2004'],
-  ['Beperkt werkgeheugen', 'nieuw', 'We houden maar een paar brokken tegelijk vast, rond de vier.',
-    'Per scherm drie tot vier blokken. De rest klapt open of staat een laag dieper.',
-    'Verbergen is geen verzwijgen: wat ertoe doet, blijft één klik ver.', 'Cowan, 2001'],
-  ['Oriëntatiereflex', 'goed', 'Beweging in het gezichtsveld trekt onwillekeurig de aandacht, of we willen of niet.',
-    'Kaders staan stil. Alleen wat echt verandert, verandert. Zie het keuzevak.',
-    'Geen beweging om aandacht te trekken.', 'Sokolov, 1963'],
-  ['Herkennen boven herinneren', 'nieuw', 'Herkennen kost minder moeite dan je iets herinneren.',
-    'Eén vorm per functie, en elk principe houdt overal hetzelfde icoon.', '', 'Nielsen, 1994'],
-  ['Nabijheid en gelijkheid', 'nieuw', 'Wat dicht bij elkaar staat of op elkaar lijkt, lezen we als één geheel.',
-    'Witruimte in de reeks 8, 13, 21, 34, 55, 89: wat samenhoort, staat dichter.', '', 'Wertheimer, 1923'],
-  ['Opvallen zonder zoeken', 'nieuw', 'Kleur en grootte zien we voor we bewust kijken.',
-    'Kleur alleen voor wat verschilt, zoals de gekozen tegel. Uitlegtekst blijft neutraal.',
-    'Geen kleur om iets belangrijker te laten lijken dan het is.', 'Treisman en Gelade, 1980'],
-  ['Open lussen', 'beter', 'Wat onaf is, blijft ons bezighouden.',
-    'De stand van de oprichting: nul van elf kieskringen, en wat er nog nodig is.',
-    'Geen kunstmatige urgentie of afteltimers. Het effect is in later onderzoek wisselend gebleken; we leunen er niet op.', 'Zeigarnik, 1927'],
-  ['Zelfrelevantie', 'goed', 'Wat over onszelf gaat, onthouden we beter.',
-    'We spreken je aan met jij, en het motto vertrekt van de lezer: ik mag zijn wie ik ben.', '', 'Rogers, Kuiper en Kirker, 1977'],
-  ['Piek en einde', 'beter', 'We onthouden een ervaring vooral aan haar hoogtepunt en haar einde.',
-    'Een warm, duidelijk slot na tekenen en na een bijdrage: wat er nu gebeurt, en wat je bijdrage betekent.', '', 'Kahneman e.a., 1993'],
-  ['Sociale bewijskracht', 'goed', 'We kijken naar wat anderen doen om te weten wat we zelf moeten doen.',
-    'Alleen echte, geverifieerde aantallen. Vandaag is dat nul, en dat tonen we.',
-    'Nooit verzonnen of opgeblazen cijfers.', 'Cialdini, 1984'],
-  ['Autonomie', 'goed', 'We blijven gemotiveerd wanneer we zelf kiezen.',
-    'Geen pop-ups, geen gedwongen stappen, geen vooraf aangevinkte vakjes.',
-    'Elke hefboom hierboven stopt waar ze iemands vrije keuze zou overnemen.', 'Deci en Ryan, 1985'],
-];
-const KLASSE = { goed: 'Toegepast', nieuw: 'Deels', beter: 'Nog te doen' };
-document.getElementById('fiches').innerHTML = HEFBOMEN.map(([naam, st, brein, inzet, grens, bron]) => `<li class="fiche">
-  <div><h3>${naam}</h3><span class="status ${st}">${KLASSE[st]}</span><p class="klein bron">${bron}</p></div>
-  <dl><dt>Het brein</dt><dd>${brein}</dd><dt>Hoe we het inzetten</dt><dd>${inzet}</dd>${grens ? `<dt>Grens</dt><dd>${grens}</dd>` : ''}</dl>
-</li>`).join('');
-</script>
+<body class="ontwerp" data-pagina="lijst:hefboom">
+<main id="inhoud">
+  <section class="o-veld"><h2>Een voorbeeld: binnenpiepen</h2>
+    <p>Op de startpagina zie je onderaan net de titel <b>Waarom bestaan we?</b> Een vraag die half in beeld staat, wekt nieuwsgierigheid: het brein wil de kloof dichten.</p>
+    <p>Daarom berekent de site de hoogte van de hero uit je scherm: schermhoogte, min de kop, min de subnavigatie, min 144 pixels. Die 144 is 55 plus 89 uit ons ritme: ruimte voor de titel en het begin van wat volgt. In de code heet dit <code>--piek</code>, in css/site.css.</p>
+  </section></main>
+<script src="../js/iconen.js"></script>
+<script src="inhoud.js"></script>
+<script src="ontwerp.js"></script>
 </body>
 </html>

@@ -124,7 +124,7 @@ const GEDRAGINGEN = [
       ['Teken', 'Help ons op het stembiljet vult het scherm; onderaan piept het formulier binnen met zijn tabbladen en zijn titel. Het formulier krijgt daarna een eigen scherm (.piekt en .scherm.start in css/site.css).']],
     principes: ['neem-wat-nodig-is', 'elk-onderdeel-een-deur'], onderdelen: ['hero'] },
   { id: 'stil-kiezen', label: 'Stil kiezen',
-    regel: 'Een keuze wisselt kleur en tekst, nooit de vorm of de plaats. De tekst springt niet: de oude ademt uit (0,6 s), daarna ademt de nieuwe in (0,4 s).',
+    regel: 'Een keuze wisselt kleur en tekst, nooit de vorm of de plaats. De tekst springt niet: de oude ademt rustig uit (1,5 s), daarna ademt de nieuwe in (1 s).',
     verschijnt: [
       ['Het keuzevak', 'Een andere tegel, dezelfde ruimte; de principes, de pijlers en de statutenartikels.'],
       ['De segmentknop', 'Een andere weergave, hetzelfde kader, met dezelfde korte teug.'],

@@ -17,8 +17,8 @@
   --adem:cubic-bezier(.45,0,.55,1);--inademen:2s;--uitademen:3s;
   /* --kruis: de kruissnelheid van het glijden, in schermhoogtes per seconde (js/beweging.js). */
   --kruis:1.4;
-  /* Een korte teug, in dezelfde verhouding (2 : 3): wanneer inhoud wisselt, ademt de oude uit en de nieuwe in. */
-  --teug-in:.4s;--teug-uit:.6s}
+  /* Een rustige teug, in dezelfde verhouding (2 : 3): wanneer inhoud wisselt, ademt de oude uit en de nieuwe in. */
+  --teug-in:1s;--teug-uit:1.5s}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 /* Ankers landen onder de kop, en onder de subnavigatie wanneer de pagina er een heeft (die blijft hangen). */

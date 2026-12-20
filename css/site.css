@@ -60,7 +60,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 @media(max-width:640px){nav[aria-label=Hoofdmenu]{margin-left:0;width:100%;justify-content:space-between}nav[aria-label=Hoofdmenu] a{padding:8px 6px;font-size:14px;flex-direction:column;gap:2px}}
 .sub{padding-block:0;border-bottom:1px solid var(--lijn)}
 .sub .rij{flex-wrap:nowrap;gap:4px}.sub a{flex:none;text-decoration:none;padding:14px 12px;font-weight:500;color:var(--mute)}.sub a:hover{color:var(--ink)}
-.kop-ic{display:flex;gap:12px;align-items:center;margin-bottom:.4em}.kop-ic h1,.kop-ic h2,.kop-ic h3,.kop-ic p{margin:0}.kop-ic .ic{width:30px;height:30px;color:var(--accent-tekst)}
+.kop-ic{display:flex;gap:12px;align-items:center;margin-bottom:.4em}.kop-ic h1,.kop-ic h2,.kop-ic h3,.kop-ic p{margin:0}.kop-ic .ic{width:30px;height:30px;color:var(--mute)}
 .view{display:none}.view.aan{display:block}
 
 /* hero */
@@ -115,7 +115,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .principe:hover{border-color:var(--kleur-tekst)}
 .principe.gekozen{background:var(--blend);border-color:transparent;color:#fff}.principe.gekozen .ic,.principe.gekozen span{color:#fff}
 .principe:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.deel{margin:0 0 4px;font:700 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-tekst)}
+.deel{margin:0 0 4px;font:600 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .afvink{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .afvink li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;border-top:1px solid var(--lijn);padding:13px 0}
 .afvink .ic{width:22px;height:22px;color:var(--kleur-tekst);margin-top:1px}
@@ -126,7 +126,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .stapel>.laag{visibility:hidden}.stapel>.laag.aan{visibility:visible}
 #principeStapel>.laag{display:grid;grid-template-rows:auto auto 1fr}
 #principeStapel .vlak{grid-area:3/1;visibility:hidden}#principeStapel>.laag.aan>.vlak.aan{visibility:visible}
-.principe-detail .ic{width:40px;height:40px;color:var(--accent-tekst)}
+.principe-detail .ic{width:40px;height:40px;color:var(--kleur-tekst)}
 .principe-detail h3{font-size:28px;font-weight:700}
 #principeStapel .kop-ic{margin-bottom:var(--s1)}#principeStapel .kop-ic .ic{width:36px;height:36px}
 .principe-detail .definitie{font-size:18px;margin-bottom:var(--s3)}
@@ -140,18 +140,20 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .statutenzin .ic{width:18px;height:18px;color:var(--mute);margin-top:3px}
 
 /* AI-kader en programma */
-.ai-kader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 40px;background:var(--zacht);border-radius:var(--r);padding:24px;margin:10px 0 28px}
+.ai-kader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 40px;margin:var(--s2) 0 var(--s4)}
 @media(max-width:820px){.ai-kader{grid-template-columns:minmax(0,1fr)}}
 .welniet{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.welniet li{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500}
-.welniet .wel{background:var(--kaart);border:1.5px solid var(--kleur-tekst)}
-.welniet .niet{border:1.5px dashed var(--mute);color:var(--mute);text-decoration:line-through}
+.welniet li{font-size:15px;font-weight:500}
+.welniet{gap:var(--s1) var(--s3)}
+.welniet .niet{color:var(--mute);text-decoration:line-through}
 .programmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
 @media(max-width:420px){.programmas{grid-template-columns:minmax(0,1fr)}}
 .programma{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3) clamp(var(--s3),3vw,var(--s4));display:flex;flex-direction:column;gap:var(--s2)}
 .programma header{display:flex;gap:14px;align-items:flex-start}
-.programma .pnr,.onderzoek .pnr{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 18px Figtree,sans-serif}
-.programma h3{margin:0;font-size:22px}.programma .kop{margin:2px 0 0;color:var(--accent-tekst);font-weight:600}
+/* Nummers en ondertitels zijn neutraal: kleur blijft voor wat verschilt. */
+.programma .pnr,.onderzoek .pnr,.observatorium .pnr,.dimensie .pnr{flex:none;min-width:1.4em;font:600 22px/1.2 Figtree,sans-serif;color:var(--mute)}
+.programma h3{margin:0;font-size:22px}
+.programma .kop,.dimensie .kop,.principe-detail .kop{margin:2px 0 0;color:var(--mute);font-weight:500}
 .programma .intentie{margin:0}.programma dl{margin:0 0 8px}.programma dt{font-weight:600;font-size:14px;color:var(--mute);margin-top:10px}.programma dd{margin:2px 0 0}
 .programma details{border-top:1px solid var(--lijn);padding-top:10px}.programma summary{cursor:pointer;font-weight:600;min-height:32px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -161,14 +163,14 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .lablink .ic{width:18px;height:18px}
 .spanningen{margin-top:40px}
 .spanning-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.spanning{background:var(--zacht);border-radius:14px;padding:16px 18px}
+.spanning{border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .spanning .paar{display:flex;align-items:center;gap:10px;font:700 16px Figtree,sans-serif;flex-wrap:wrap}
 .spanning .paar i{flex:1 1 30px;height:2px;background:linear-gradient(90deg,var(--kleur-tekst),var(--blauw-tekst));min-width:30px}
 .spanning p{margin:8px 0 0;font-size:15px;color:var(--mute)}
 
 /* leren */
 .donker{background:linear-gradient(125deg,#163b36,#14334d);color:#eef3f1}
-.donker .kop-ic .ic{color:var(--accent)}
+.donker .kop-ic .ic{color:rgb(255 255 255/.7)}
 .leerkaart{display:flex;flex-direction:column;gap:6px;background:rgb(255 255 255/.07);border-radius:var(--r);padding:22px;text-decoration:none}
 .leerkaart:hover{background:rgb(255 255 255/.12)}
 .leerkaart .ic{width:30px;height:30px;color:var(--accent)}
@@ -249,7 +251,7 @@ svg.kaart text.s{font-size:5.5px}
 .tijdlijn li.onzeker p{margin:4px 0 0;max-width:62ch}
 .standlegende{margin:0 0 14px}.standlegende span{display:inline-flex;align-items:center;gap:6px}.standlegende .ic{width:18px;height:18px}
 .transparantie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(min-width:1180px){.transparantie{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.transparantie{grid-template-columns:minmax(0,1fr)}}
-.transparantie section{background:var(--kaart);border-radius:14px;padding:18px;border:1.5px solid var(--lijn)}
+.transparantie section{border-top:1px solid var(--lijn);padding-top:var(--s2)}
 .transparantie ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .transparantie li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
 .transparantie li .ic{width:20px;height:20px;margin-top:2px}
@@ -260,7 +262,7 @@ svg.kaart text.s{font-size:5.5px}
 .lab .labhero{background:var(--labblend);color:#fff}
 .labhero .kop-ic .ic{color:#fff}
 .ladder{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.ladder li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--zacht);border-left:4px solid color-mix(in srgb,var(--lab-tekst) 35%,transparent);border-radius:0 10px 10px 0;padding:9px 14px}
+.ladder li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .ladder li b{font-family:Figtree,sans-serif}.ladder li span{color:var(--mute);font-size:14px}
 .ladder li:last-child{border-left-color:var(--lab-tekst)}
 .onderzoeken.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:4px 2px 14px;overscroll-behavior-x:contain}
@@ -311,7 +313,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 /* collectieve intelligentie */
 .badge.labbadge{background:var(--lab);border-color:var(--lab);color:#fff}
 .rol{font-size:13px;font-weight:600;color:var(--blauw-tekst)}
-.groeizin{background:var(--zacht);border-radius:12px;padding:14px 18px;margin:0 0 24px}
+.groeizin{margin:0 0 var(--s4)}
 .groeizin a{color:var(--blauw-tekst);font-weight:600}
 .groei{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:10px 0 30px}
 @media(max-width:760px){.groei{grid-template-columns:minmax(0,1fr)}.groeimodel{max-width:300px;margin:0 auto}}
@@ -382,7 +384,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .registers b{font:700 16px Figtree,sans-serif}.registers span{font-size:14px;color:var(--mute)}
 .spelregels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:1180px){.spelregels{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.spelregels{grid-template-columns:minmax(0,1fr)}}
 .spelregel{background:var(--kaart);border-radius:14px;padding:18px;border:1.5px solid var(--lijn)}.spelregel p{margin:0;font-size:15px}
-.mandaat{background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:20px 22px}
+.mandaat{border-top:1px solid var(--lijn);padding-top:var(--s3)}
 .mandaat h3{margin-top:0}.mandaat ol{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px}
 .openvragen{margin:0;padding-left:1.2em;display:grid;gap:10px}
 .geldcijfers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0 28px}
@@ -404,11 +406,10 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 
 /* ---------- Opvolging: observatorium en soorten grenzen ---------- */
 .observatorium{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.observatorium li{display:flex;gap:14px;align-items:flex-start;background:var(--zacht);border:1.5px solid var(--lijn);border-radius:14px;padding:14px 16px}
+.observatorium li{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .observatorium li.nu{border-color:var(--kleur-tekst);box-shadow:inset 0 0 0 1px var(--kleur-tekst);background:var(--kaart)}
 .observatorium li>div{display:flex;flex-direction:column;gap:2px}.observatorium b{font:700 17px Figtree,sans-serif}
 .observatorium a{font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:32px}
-.observatorium .pnr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
 .observatorium li:not(.nu) .pnr{opacity:.55}
 .soort{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
 .soort-wettelijk{color:var(--kleur-tekst)}.soort-eigen{color:var(--blauw-tekst);border-style:dashed}
@@ -417,13 +418,11 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 
 /* ---------- Opvolging › Statuten ---------- */
 .dimensies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
-.dimensie{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
+.dimensie{border-top:1px solid var(--lijn);padding-top:var(--s2);display:flex;flex-direction:column;gap:8px}
 .dimensie header{display:flex;gap:12px;align-items:flex-start}.dimensie header svg{flex:none;width:26px;height:26px;margin-top:8px;color:var(--blauw-tekst)}
-.dimensie h3{margin:0;font-size:20px}.dimensie .kop{margin:2px 0 0;color:var(--accent-tekst);font-weight:600}
+.dimensie h3{margin:0;font-size:20px}
 .dimensie p{margin:0}.dimensie .klein{margin-top:auto}
-.principe-detail .kop{margin:2px 0 0;color:var(--accent-tekst);font-weight:600}
 #st-artikels .principe-detail p.klein{margin:6px 0 0}
-.dimensie .pnr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blend);color:#fff;display:grid;place-items:center;font:800 16px Figtree,sans-serif}
 
 /* ---------- Laboratorium: relateren, toetsen, medieren ---------- */
 .toets .stap-kop{margin:8px 0 0;font-size:14px}.toets .stap-kop .klein{margin-left:4px}
@@ -431,7 +430,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .oordelen li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;font-size:14px}
 .oordeel{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
 .o-steunt .oordeel{color:var(--kleur-tekst)}.o-spanning .oordeel{color:var(--accent-tekst);border-style:dashed}
-.mediatie{margin:0;font-size:14.5px;background:var(--zacht);border-left:3px solid var(--lab-tekst);border-radius:0 10px 10px 0;padding:8px 12px}
+.mediatie{margin:0;font-size:14.5px;color:var(--mute)}
 
 /* ---------- Laboratorium: portaal naar de labo-omgeving (/lab) ---------- */
 .btn.licht-btn{color:#fff;border-color:rgb(255 255 255/.7)}
@@ -479,7 +478,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .systeemstappen li{border-top:1px solid var(--lijn);padding:13px 0}
 .systeemstappen p{margin:6px 0 0}
 .experiment .resultaat h4{margin:0 0 4px}.experiment .resultaat p{margin:0}
-.voorbehoud{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--zacht);border-radius:0 12px 12px 0}
+.voorbehoud{display:flex;gap:10px;align-items:flex-start;margin:var(--s2) 0 var(--s1)}
 .voorbehoud .ic{color:var(--accent-tekst);margin-top:2px}
 .systemen{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .systemen li{display:grid;gap:6px;justify-items:start;border-top:1px solid var(--lijn);padding:13px 0}
@@ -499,7 +498,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .sysvisual{stroke:#fff}.sysvisual text{stroke:none}.sysvisual .lbl{opacity:.88}.sysvisual .rol{font:800 16px Figtree,sans-serif}
 #ai-identiteit .identiteit{margin-top:20px}
 .pijnen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:18px 0}
-.pijn{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.pijn{border-top:1px solid var(--lijn);padding-top:var(--s2);display:flex;flex-direction:column;gap:10px}
 .pijnketen{list-style:none;margin:2px 0 4px 6px;padding:0 0 0 16px;display:grid;gap:6px;border-left:2px solid var(--lijn)}
 .pijnketen li{position:relative;font-size:14.5px;line-height:1.35}
 .pijnketen li::before{content:"";position:absolute;left:-23px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--kaart);border:2px solid var(--mute)}
@@ -507,7 +506,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .pijn p{margin:0}.pijn .gevolg{font-weight:600}.pijn .visielink{margin-top:auto}
 .pijnslot{font:600 clamp(18px,1.8vw,21px)/1.45 Figtree,sans-serif;max-width:62ch;border-left:4px solid var(--accent);padding-left:16px;margin:8px 0 0}
 .aispanningen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
-.aispanningen .spanning,.chaossysteem .spanning{background:var(--kaart);border:1.5px solid var(--lijn)}
 .chaos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin:14px 0 18px}
 @media(max-width:900px){.chaos{grid-template-columns:minmax(0,1fr)}}
 .constellatie{width:100%;max-width:520px;height:auto;justify-self:center;overflow:visible}
@@ -539,7 +537,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .sysgedrag{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
 .sysgedrag li{display:grid;gap:2px;border-top:1px solid var(--lijn);padding:13px 0}
 .sysgedrag b{font-family:Figtree,sans-serif}.sysgedrag span{font-size:14.5px;color:var(--mute)}
-.sysvoorbeeld{background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:0 var(--r) var(--r) 0;padding:18px 20px}
+.sysvoorbeeld{border-left:2px solid var(--sys);padding:var(--s1) 0 var(--s1) var(--s3)}
 .sysvoorbeeld h3{margin-top:0}.sysvoorbeeld p{margin:0}
 .sysgrenzen{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .sysgrenzen li{display:grid;grid-template-columns:24px 1fr;gap:10px}.sysgrenzen .ic{color:var(--sys-tekst);margin-top:2px}
@@ -565,7 +563,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .perspectief h4{margin:0 0 6px;font:700 16px Figtree,sans-serif}.perspectief p{margin:0;font-size:15px}
 .perspectief.p0{border-style:dashed}.perspectief.p1{border-color:var(--blauw-tekst)}.perspectief.p2{border-color:var(--accent);border-width:2px}
 .meerwaarde{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
-.meerwaarde li{padding:5px 14px;border-radius:999px;background:var(--kaart);border:1.5px solid var(--lijn);font:600 15px Figtree,sans-serif}
+.meerwaarde li{font:600 15px Figtree,sans-serif}
 .meerwaarde li:last-child{border-color:var(--accent);color:var(--accent-tekst)}
 .vannaar{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .vannaar a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--kaart);border:1.5px solid var(--lijn);border-left:4px solid var(--sys);border-radius:12px;padding:8px 12px;text-decoration:none;color:inherit}
@@ -575,7 +573,7 @@ details.verder{margin-top:14px;border:1.5px solid var(--lijn);border-radius:12px
 details.verder>summary{cursor:pointer;font:700 15.5px Figtree,sans-serif;padding:12px 0;min-height:44px;box-sizing:border-box}
 details.verder[open]{padding-bottom:14px}
 .ontslot{font:700 clamp(18px,2vw,22px)/1.35 Figtree,sans-serif;margin:24px 0 0;color:var(--accent-tekst);max-width:none}
-.sysvannaar{margin-top:16px;background:var(--zacht);border-left:4px solid var(--sys);border-radius:0 12px 12px 0;padding:12px 16px}
+.sysvannaar{margin-top:var(--s3);border-top:1px solid var(--lijn);padding-top:var(--s2)}
 .sysvannaar p{margin:0 0 6px}.sysvannaar .klein{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:12px}
 #stArtikels .principe{scroll-margin-top:120px}
 

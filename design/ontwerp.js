@@ -72,6 +72,33 @@ function Portaal() {
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
 }
 
+/* Glijden: een link binnen de pagina springt niet. Zoals een lift vertrekt de beweging zacht, versnelt,
+ * en komt zacht aan (ease-in-out). Hoe verder, hoe langer, binnen 0,6 tot 1,4 seconden.
+ * Wie zelf scrolt, neemt het over; wie minder beweging vraagt, gaat meteen. */
+const zacht = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+let rit = 0;
+function glijd(doel) {
+  const marge = parseFloat(getComputedStyle(doel).scrollMarginTop) || 0;
+  const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - marge, document.documentElement.scrollHeight - innerHeight);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, naar); return; }
+  const duur = Math.min(1400, Math.max(600, 400 + Math.abs(naar - van) * .35)), start = performance.now(), deze = ++rit;
+  const stap = nu => {
+    if (deze !== rit) return;
+    const t = Math.min(1, (nu - start) / duur);
+    scrollTo(0, van + (naar - van) * zacht(t));
+    if (t < 1) requestAnimationFrame(stap);
+  };
+  requestAnimationFrame(stap);
+}
+['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => rit++, { passive: true }));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), doel = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if (!doel || pagina === 'deur') return;
+  e.preventDefault();
+  history.pushState(null, '', a.hash);
+  glijd(doel);
+});
+
 if (pagina === 'portaal') Portaal();
 else if (pagina.startsWith('lijst:')) Lijst(pagina.slice(6));
 else if (pagina === 'deur') { Deur(); addEventListener('hashchange', Deur); }

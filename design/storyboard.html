@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard levende democratie</title>
+<meta name="claude:search" content="Storyboard voor een video van ongeveer twee minuten van een politieke partij in oprichting. Per shot staat de ondertitel naast twee beelden: een AI-beeld of digitale referentie en een foto uit de echte wereld. De video-technische details klappen open per shot. Groen en blauw, met een veld van warme en blauwe punten als terugkerend motief. Ook: shotlist, beeldscript, moodboard.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Eigen stijlblok: dezelfde waarden als css/site.css, zodat de pagina ook los gedeeld kan worden. */
+:root{color-scheme:light dark;
+--groen:#1f5a52;--blauw:#2D85C3;--accent:#e07a4a;
+--bg:light-dark(#fcfbf8,#0f1917);--ink:light-dark(#1b2523,#edf2ef);--mute:light-dark(#55625f,#a8b6b2);
+--zacht:light-dark(#f1efe8,#16221f);--lijn:light-dark(#dfdcd2,#2b3b37);
+--groen-t:light-dark(#1f5a52,#8fd0c4);--blauw-t:light-dark(#1f6a9e,#8cc4ee);--accent-t:light-dark(#b4532a,#f3a37c);
+--warm:#a4683f;--blend:linear-gradient(125deg,#1f5a52 10%,#245f86 95%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.mute{color:var(--mute)}
+.klein{font-size:14px;color:var(--mute)}
+
+/* hero */
+.hero{background:var(--blend);color:#fff;position:relative;overflow:hidden}
+.hero p{color:#e3efec}
+.hero .veld{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.lead{font-size:clamp(17px,1.6vw,20px)}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.14);margin-bottom:14px}
+.terug{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border-radius:999px;border:2px solid currentColor;color:#fff;font-weight:600;text-decoration:none}
+.lijnbalk{display:flex;gap:3px;margin-top:28px;height:clamp(84px,13vw,132px)}
+.lijnbalk a{display:flex;flex-direction:column;justify-content:space-between;padding:8px;border-radius:8px;text-decoration:none;color:#fff;font:600 13px Inter,sans-serif;overflow:hidden;border:1px solid rgba(255,255,255,.25);background-size:cover;background-position:center;position:relative}
+.lijnbalk a::before{content:"";position:absolute;inset:0;background:rgba(10,30,40,.45)}
+.lijnbalk a>*{position:relative}
+.lijnbalk a:hover,.lijnbalk a:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.lijnbalk span{font-weight:500;opacity:.9}
+.as{display:flex;justify-content:space-between;font-size:13px;color:#d6e6e2;margin-top:6px}
+
+/* shots: scheidingslijnen, geen kaders */
+.shot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(16px,3vw,40px);border-top:1px solid var(--lijn);padding-block:clamp(24px,3.5vw,44px)}
+@media(max-width:820px){.shot{grid-template-columns:minmax(0,1fr)}}
+.nr{font:800 15px Figtree,sans-serif;color:var(--accent-t);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.tekst{font:700 clamp(21px,2.2vw,26px)/1.28 Figtree,sans-serif;margin-bottom:14px}
+.beeldzin{color:var(--mute);max-width:52ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media(max-width:480px){.duo{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+.pic{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--zacht)}
+.pic img,.pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic .kant{position:absolute;left:10px;top:10px;font:600 13px Inter,sans-serif;color:#fff;padding:2px 10px;border-radius:999px}
+.ai .kant{background:#1f6a9e}.echt .kant{background:#8a5532}
+.vraag{display:grid;place-items:center;background:#123a55;color:#8cc4ee;font:800 clamp(64px,9vw,112px)/1 Figtree,sans-serif}
+.leeg{display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);font-size:15px;border:1.5px dashed var(--lijn);background:transparent}
+figcaption{margin-top:8px;font-size:15px;line-height:1.45}
+figcaption b{font-weight:600}
+figcaption small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
+figcaption a{text-underline-offset:2px}
+.refs{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.refs a{color:var(--blauw-t)}
+
+/* verdieping: ingeklapt tot je ze opent */
+details{margin-top:16px;border-top:1px solid var(--lijn)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--groen-t)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:4px}
+details[open] summary::before{transform:rotate(45deg)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;margin:4px 0 8px}
+dt{color:var(--mute);font-size:15px}dd{margin:0}
+.duur{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.duur b{display:block;height:8px;border-radius:4px;background:var(--groen-t)}
+.let{margin:8px 0 4px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--zacht);font-size:15px;max-width:none}
+
+/* onderaan */
+.zacht{background:var(--zacht)}
+.twee{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+.ritme{display:grid;gap:6px;margin-top:12px}
+.ritme div{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
+.ritme b{height:14px;border-radius:7px}
+.r-echt{background:var(--warm)}.r-veld{background:var(--blauw)}.r-beide{background:linear-gradient(90deg,var(--warm),var(--blauw))}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:10px;max-width:68ch}
+.credits{columns:2 320px;column-gap:40px;font-size:14px;color:var(--mute)}
+.credits li{break-inside:avoid;margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.lijnbalk a{transition:transform .15s}.lijnbalk a:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<svg class="veld" id="heroveld" aria-hidden="true"></svg>
+<div class="wrap">
+<span class="badge">Ontwerp · Storyboard</span>
+<h1>Een levende democratie, in beeld</h1>
+<p class="lead">Elk shot zet twee werelden naast elkaar: hoe AI en het digitale de democratie verbeelden, en hoe ze er vandaag echt uitziet. Van een plein bij ochtendlicht naar hetzelfde plein bij avond.</p>
+<p><a class="terug" href="https://nieuwe-partij.github.io/design/">Terug naar het ontwerp</a></p>
+<nav class="lijnbalk" id="balk" aria-label="Tijdlijn van de shots"></nav>
+<div class="as"><span>0:00</span><span>1:00</span><span>2:00</span></div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<h2>Shot per shot</h2>
+<p class="mute">Eerst de tekst en de beelden. Wie de video maakt, opent per shot de technische details.</p>
+<div id="shots"></div>
+</div>
+</main>
+
+<section class="band zacht">
+<div class="wrap twee">
+<div>
+<h2>Waar je op let</h2>
+<ul>
+<li><b>Geen logo's of herkenbare gebouwen</b> van banken of instellingen, ook niet onscherp op de achtergrond. Een beeld kan meer beweren dan de tekst.</li>
+<li><b>Geen echte dossiers</b> op de keukentafel: nagemaakte papieren met verzonnen of onleesbare inhoud.</li>
+<li><b>Toestemming</b> van wie herkenbaar in beeld komt, of filmen zonder gezichten: handen, ruggen, silhouetten.</li>
+<li><b>AI-beelden zijn referentie, geen bewijs.</b> Toon ze als verbeelding, nooit als een echte situatie.</li>
+<li><b>Regel 10 na publicatie</b>: zodra de bevindingen online staan, kan de tekst worden "De eerste bevindingen staan online. Lees ze na, en spreek ze tegen."</li>
+</ul>
+</div>
+<div>
+<h2>Ritme</h2>
+<p>De onderzoeksbeelden zijn stil en dichtbij, de samenleving is breed en vol mensen. Zo zie je de beweging van één mens naar het geheel.</p>
+<details>
+<summary>Kaderbreedte per shot</summary>
+<div class="ritme" id="ritme"></div>
+<p class="klein" style="margin-top:10px">Balklengte: van detail tot totaal. Bruin is echt beeld, blauw het veld, het verloop een overgang.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Beelden en licenties</h2>
+<p class="mute">Alle beelden komen van Wikimedia Commons. Bij hergebruik in de video vermeld je maker en licentie; bij CC BY-SA deel je onder dezelfde licentie.</p>
+<ul class="credits" id="credits"></ul>
+</div>
+</section>
+
+<footer class="band zacht">
+<div class="wrap">Ondertitels: <a href="https://nieuwe-partij.github.io/docs/video/levende-democratie-samen.nl.vtt">levende-democratie-samen.nl.vtt</a>. Een partij in oprichting: nog geen kandidaten, nog niet geregistreerd.</div>
+</footer>
+
+<script>
+{
+const C='https://commons.wikimedia.org/wiki/File:';
+/* Beelden: bestand in storyboard/, titel, maker, licentie, Commons-pagina. */
+const B={
+'markt-brugge':['De Markt in Brugge','Steve & Jem Copley','CC BY-SA 2.0','Panorama_of_Brugges_Market_Square.jpg'],
+'stemmen-2024':['Stemmen in België, 2024','Europees Parlement','CC BY 2.0','EU_Elections_2024_-_Voting_in_Belgium_-_2.jpg'],
+'ai-keukentafel':['Telefoon aan tafel, \'s avonds','Gemini, Nizzan Zvi Cohen','Publiek domein','Gemini_Generated_Image_-_the_right_to_disconnect.png'],
+'enveloppen':['Stapel enveloppen','Martin Vorel','Publiek domein','Stack_of_Envelopes_by_Martin_Vorel.jpeg'],
+'kamer':['De Kamer van volksvertegenwoordigers','François Lambregts','CC BY-SA 2.0','Chambre_Belgique_interieur.jpg'],
+'wol':['Wol ontwarren tot bollen','Peter van der Sluijs','CC BY-SA 3.0','Woman_in_Nepal_winding_balls_of_wool.jpg'],
+'archiefdozen':['Oude archiefdozen','MHM55','CC BY-SA 4.0','Einsiedeln_Abbey-old_wooden_archive_boxes-2.jpg'],
+'euro':['Euromunten en -biljetten','Avij','Publiek domein','Euro_coins_and_banknotes_(cropped).jpg'],
+'tram-gent':['Tram op de Korenmarkt, Gent','Smiley.toerist','CC BY-SA 4.0','Tramlijn_1_in_de_Korenmarkt.jpg'],
+'sint-janshospitaal':['Sint-Janshospitaal, Brugge','Dietmar Rabich','CC BY-SA 4.0','Br%C3%BCgge_(B),_Sint-Janshospitaal_--_2018_--_8580.jpg'],
+'code':['Code op een scherm','Sai Kiran Anagani','CC0','CSS_code_on_a_screen_(Unsplash).jpg'],
+'kompas':['Kompas in de hand','Sneha G Gupta','CC BY-SA 4.0','Handheld_compass_with_a_magnetic_needle.jpg'],
+'handtekening':['Pen bij een handtekening','Blogtrepreneur','CC BY 2.0','Legal_Contract_%26_Signature_-_Warm_Tones.jpg'],
+'stemcomputer-leuven':['Stemcomputer in Leuven, 2024','PJ Geest','CC BY-SA 4.0','Stemmen_Leuven_verkiezingen_2024.jpg'],
+'markt-avond':['De Markt in Brugge bij avond','Steven Lek','CC BY-SA 4.0','Grote_Markt_Bruges_2015.jpg']
+};
+/* Referenties: AI en digitale democratie in de echte wereld. */
+const R={
+brugge:['Brugge nagebouwd in een videogame (HLN)','https://www.hln.be/brugge/arne-33-bouwt-brugge-na-in-eigen-videogame-geinspireerd-door-gta-6-ik-wil-zoveel-mogelijk-mensen-mijn-stad-leren-kennen~afe89a03/'],
+synth:['The Synthetic Party: een Deense partij met een AI als leider','https://en.wikipedia.org/wiki/The_Synthetic_Party'],
+diella:['Diella, de AI-"minister" van Albanië','https://www.nbcnews.com/world/europe/albanias-prime-minister-appoints-ai-generated-minister-rcna230963'],
+gent:['AI-chatbot van de politie Gent (VRT)','https://www.vrt.be/vrtnws/nl/2026/09/03/gent-politie-chatbot-24-uur-digitale-inspecteur-artificiele-inte/'],
+twin:['Digitale tweeling van Brugge','https://vloca-kennishub.vlaanderen.be/VlocaTraject:Urban_digital_twin'],
+concordia:['Ons onderzoek: concordia-field','https://github.com/concordia-field'],
+ccai:['Collective Constitutional AI: burgers schrijven de principes van een AI','https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input'],
+habermas:['De Habermas Machine: AI als bemiddelaar','https://www.pon.harvard.edu/daily/mediation/can-ai-mediation-help-bridge-political-divides/'],
+digitaal:['Digitaal stemmen in Vlaanderen (vlaanderen.be)','https://www.vlaanderen.be/vlaanderen-kiest/stemmen/geldig-stemmen/digitaal-stemmen'],
+vtaiwan:['vTaiwan en Pol.is: wetten samen schrijven','https://www.technologyreview.com/2018/08/21/240284/the-simple-but-ingenious-system-taiwan-uses-to-crowdsource-its-laws/']
+};
+const S=[
+{t:.25,k:'echt',a:5,ai:null,aiVraag:['brugge'],echt:'markt-brugge',refs:[],tekst:'Een democratie groeit over generaties. Wat we vandaag beslissen, draagt wie na ons komt.',beeld:'Een Belgisch plein in vroeg licht. Een grootouder en een kind steken het plein over.',kader:'Totaal · traag',cam:'Brede, trage opname vanaf statief of een lichte schuif.',geluid:'Ochtendgeluiden, één vogel, voetstappen op kasseien.'},
+{t:9.375,k:'echt',a:3,ai:null,aiVraag:['synth'],echt:'stemmen-2024',refs:[],tekst:'Jarenlang stemden we. Om de zoveel jaar. En hoopten dat er geluisterd werd.',beeld:'Rode potloden, een stembus, handen die een biljet vouwen. Daarna de lege zaal.',kader:'Halftotaal → detail',cam:'Detail van handen, dan de lege zaal breed.',geluid:'Papier, het kraken van een stoel, daarna stilte.',let:'Naspelen met figuranten, niet filmen op een echte verkiezingsdag.'},
+{t:19.75,k:'echt',a:1,ai:'ai-keukentafel',echt:'enveloppen',refs:[],tekst:'Wie niet gehoord werd, ging zelf zoeken. Ervaringen werden observaties. Observaties werden onderzoek.',beeld:'Een keukentafel \'s avonds met mappen, brieven en een laptop. Iemand markeert een datum.',kader:'Detail · handen',cam:'Dicht op de tafel, warm lamplicht, geen gezicht.',geluid:'Een markeerstift, bladeren, een verre klok.',let:'Nagemaakte papieren, geen echte dossiers, geen herkenbare afzender.'},
+{t:27.75,k:'echt',a:2,ai:null,aiVraag:['diella'],echt:'kamer',refs:[],tekst:'Maar zie jij jezelf nog terug in wat er beslist wordt?',beeld:'Een vergaderzaal achter glas. De weerspiegeling van een voorbijganger valt over de mensen binnen.',kader:'Halftotaal · door glas',cam:'Scherpte schuift van de weerspiegeling naar de zaal.',geluid:'Gedempt, alsof je buiten staat.'},
+{t:35.75,k:'beide',a:1,ai:null,aiVraag:[],echt:'wol',refs:[],tekst:'Vandaag helpt AI om complexe dossiers te ontwarren. Je hoeft geen expert te zijn.',beeld:'De papieren worden losse draden. Het veld verschijnt en de draden groeperen zich rustig.',kader:'Detail → animatie',cam:'Overvloeier van het papier naar de animatie, zelfde kader.',geluid:'Een zachte, open toon zet in.'},
+{t:45.208,k:'veld',a:1,ai:null,aiVraag:['concordia'],echt:'archiefdozen',refs:[],tekst:'Bevinding per bevinding, telkens met bron. Wat nog niet bewezen is, blijft voorwaardelijk.',beeld:'Eén draad wordt een kaartje met de bron eraan vast. Een tweede blijft gestippeld: voorwaardelijk.',kader:'Animatie · dichtbij',cam:'Langzame inzoom op het ene kaartje.',geluid:'Toon blijft, één zachte klik bij het vastmaken.'},
+{t:53.208,k:'veld',a:3,ai:null,echt:'euro',refs:[],tekst:'Volg het publieke geld. Van doel tot begroting, van uitgave tot resultaat.',beeld:'Een geldstroom van doel naar resultaat. Eén schakel blijft open en zichtbaar leeg.',kader:'Animatie · zijwaarts',cam:'Camera volgt de stroom van links naar rechts, stopt bij de lege schakel.',geluid:'Ritme in de muziek, even stil bij de lege schakel.'},
+{t:61.208,k:'beide',a:2,ai:null,echt:'tram-gent',refs:['gent'],tekst:'Stel je vraag in je eigen woorden. Zie hoe een idee groeit tot een voorstel.',beeld:'Iemand op de tram typt een vraag. In het veld schuift een warm punt naar een groep.',kader:'Halftotaal → animatie',cam:'Over de schouder, geen leesbaar scherm, dan het veld.',geluid:'Tram of straat, daarna terug de toon.'},
+{t:70.375,k:'beide',a:4,ai:null,echt:'sint-janshospitaal',refs:['twin'],tekst:'Van één ervaring naar het systeem. Van de begroting tot de zorg rond een geboorte.',beeld:'Een zoom van één punt naar het hele veld, daarna een begroting, een kraamgang, een wieg.',kader:'Animatie → totaal',cam:'Uitzoom in het veld, dan drie korte vaste shots.',geluid:'Muziek opent zich.',let:'Kraamzorg: lege ruimtes en objecten, geen patiënten.'},
+{t:78.375,k:'beide',a:1,ai:null,echt:'code',refs:['concordia'],tekst:'Alles in open broncode. Iedereen kan het nalezen, en tegenspreken.',beeld:'Een cursor typt een opmerking in de repo. Daarna een pen die een uitgeprinte tekst annoteert.',kader:'Detail · scherm en pen',cam:'Dicht op scherm en papier.',geluid:'Toetsen, dan een pen op papier.'},
+{t:86.375,k:'veld',a:4,ai:null,aiVraag:['ccai'],echt:'kompas',refs:[],tekst:'Dertien principes als kompas. De invulling groeit met wie meedenkt.',beeld:'De drie ringen: principes in het midden, de invulling buitenaan. Nieuwe punten groeien aan de rand.',kader:'Animatie · geheel',cam:'Vast kader, de buitenrand groeit.',geluid:'Toon op zijn breedst.'},
+{t:94.375,k:'beide',a:3,ai:null,aiVraag:['habermas','vtaiwan'],echt:null,refs:[],tekst:'AI bereidt voor. Mensen beslissen. Afwijkende stemmen verdwijnen niet.',beeld:'Een gesprek rond een tafel in een buurthuis. Iemand steekt de hand op en wordt gehoord.',kader:'Halftotaal · groep',cam:'Rond de tafel, ooghoogte, de opgestoken hand scherp.',geluid:'Stemmen in de zaal, één stem valt op.'},
+{t:102.458,k:'beide',a:4,ai:'stemcomputer-leuven',echt:'handtekening',refs:['digitaal'],tekst:'Een nieuwe partij, nog in oprichting. Help ons op het stembiljet.',beeld:'Een hand die tekent. De kaart van België met de kieskringen kleurt één voor één in.',kader:'Detail → kaart',cam:'Detail van de hand, dan de kaart vast.',geluid:'Muziek bouwt op.',let:'Martine en itsme naspelen; geen echte gegevens in beeld.'},
+{t:110.458,k:'beide',a:5,ai:null,aiVraag:['brugge'],echt:'markt-avond',refs:[],tekst:'Een levende democratie. Jouw ervaring. Jouw stem. Jouw beslissing.',beeld:'Terug naar het plein van de opening, nu in avondlicht en met meer mensen. Het veld vervaagt naar het logo.',kader:'Totaal · avond',cam:'Zelfde standpunt als shot 1.',geluid:'Avondgeluiden, muziek sluit af.'}
+];
+const EIND=120;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const dur=i=>(i<S.length-1?S[i+1].t:EIND)-S[i].t;
+const afst=['','Detail','Dichtbij','Halftotaal','Breed','Totaal'];
+const src=k=>`storyboard/${k}.jpg`;
+
+/* Het veld: warme punten (mensen) en blauwe (AI) rond één kern. */
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909))>>>0)/4294967296;
+function veld(seed,n,w,h,cx,cy,spread){
+  const r=rnd(seed+1);let o='';
+  for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*spread,x=cx+Math.cos(a)*d*w,y=cy+Math.sin(a)*d*h*1.6,warm=r()<.55,s=1.2+r()*2.6;
+    o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="${warm?'#f3a37c':'#8cc4ee'}" opacity="${(.45+r()*.5).toFixed(2)}"/>`;}
+  return o+`<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" opacity=".9"/>`;
+}
+const veldPic=i=>`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="120" fill="#123a55"/>${veld(i*97,70,160,90,80,60,.32)}</svg>`;
+
+const credit=k=>{const [t,m,l,f]=B[k];return `<small>${m} · <a href="${C+f}">${l}</a></small>`;};
+const fig=(soort,k,i,s)=>{
+  if(k) return `<figure class="${soort}"><div class="pic"><img src="${src(k)}" alt="${B[k][0]}" loading="lazy"><span class="kant">${soort==='ai'?'Digitaal':'Echte wereld'}</span></div><figcaption><b>${B[k][0]}</b>${credit(k)}</figcaption></figure>`;
+  if(soort==='ai'&&s.aiVraag){const links=s.aiVraag.map(r=>`<b><a href="${R[r][1]}">${R[r][0]}</a></b>`).join('<br>');return `<figure class="ai"><div class="pic vraag" aria-hidden="true">?</div><figcaption>${links||'<b>Nog te zoeken</b>'}<small>${links?'Digitaal equivalent nog in te vullen':'Een echt digitaal of AI-equivalent'}</small></figcaption></figure>`;}
+  if(soort==='ai') return `<figure class="ai"><div class="pic">${veldPic(i)}<span class="kant">Het veld</span></div><figcaption><b>Onze eigen animatie</b><small>Warme punten zijn mensen, blauwe zijn AI</small></figcaption></figure>`;
+  return `<figure class="echt"><div class="pic leeg">Zelf te filmen: een gesprek in een buurthuis</div><figcaption><b>Nog geen beeld</b><small>Geen vrij beeld gevonden dat klopt</small></figcaption></figure>`;
+};
+
+document.getElementById('balk').innerHTML=S.map((s,i)=>{const k=s.echt||s.ai||'markt-brugge';return `<a href="#shot-${i+1}" style="flex:${dur(i).toFixed(2)};background-image:url('${src(k)}')" title="${mmss(s.t)} · ${s.kader}"><b>${i+1}</b><span>${mmss(s.t)}</span></a>`;}).join('');
+
+document.getElementById('shots').innerHTML=S.map((s,i)=>{
+  const d=dur(i);
+  const refs=s.refs.length?`<div class="refs">${s.refs.map(r=>`<a href="${R[r][1]}">${R[r][0]}</a>`).join('')}</div>`:'';
+  return `<article class="shot" id="shot-${i+1}">
+  <div>
+    <div class="nr">Shot ${i+1} · ${mmss(s.t)}</div>
+    <div class="tekst">${s.tekst}</div>
+    <p class="beeldzin">${s.beeld}</p>
+    ${refs}
+    <details>
+      <summary>Video-technisch</summary>
+      <dl>
+        <dt>Kader</dt><dd>${s.kader}</dd>
+        <dt>Camera</dt><dd>${s.cam}</dd>
+        <dt>Geluid</dt><dd>${s.geluid}</dd>
+        <dt>Duur</dt><dd class="duur"><b style="width:${(d/12*100).toFixed(0)}px"></b>${d.toFixed(1).replace('.',',')} s · ${mmss(s.t)}–${mmss(s.t+d)}</dd>
+      </dl>
+      ${s.let?`<p class="let"><b>Let op:</b> ${s.let}</p>`:''}
+    </details>
+  </div>
+  <div class="duo">${fig('ai',s.ai,i,s)}${fig('echt',s.echt,i,s)}</div>
+  </article>`;}).join('');
+
+document.getElementById('ritme').innerHTML=S.map((s,i)=>`<div><span>${i+1}</span><b class="r-${s.k}" style="width:${s.a*20}%" title="${afst[s.a]}"></b></div>`).join('');
+
+document.getElementById('credits').innerHTML=Object.keys(B).map(k=>{const [t,m,l,f]=B[k];return `<li><a href="${C+f}">${t}</a>: ${m}, ${l}</li>`;}).join('');
+
+const hv=document.getElementById('heroveld');
+const tek=()=>{const w=hv.clientWidth||800,h=hv.clientHeight||500;hv.setAttribute('viewBox',`0 0 ${w} ${h}`);hv.innerHTML=veld(7,140,w,h,w*.82,h*.32,.22);};
+const ro=new ResizeObserver(tek);ro.observe(hv);
+}
+</script>
+</body>
+</html>

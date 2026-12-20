@@ -105,8 +105,15 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 @container pagina (min-width:1024px){
   .scherm{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
   /* .start: de inhoud begint bovenaan, zodat het begin binnenpiept onder de band ervoor. */
-  /* Een scherm dat bovenaan begint, wordt niet hoger dan het nodig heeft: in een hoog venster bleef het anders half leeg. */
-  .scherm.start{align-content:start;padding-top:var(--s4);min-height:min(calc(100 * var(--svh) - var(--kop,73px) - var(--sub-actief)),52rem)}
+  .scherm.start{align-content:start;padding-top:var(--s4)}
+  /* .vult: de inhoud neemt het scherm in. Tussenruimte en velden groeien mee met de schermhoogte (--open),
+     zodat een hoog scherm niet half leeg blijft. */
+  .vult{--open:clamp(var(--s3),calc(4.2 * var(--svh)),var(--s5))}
+  .vult .demo,.vult .veld{margin-bottom:var(--open)}
+  .vult h2{margin-bottom:var(--open)}
+  .vult .twee-v{column-gap:var(--open)}
+  .vult input{min-height:clamp(46px,calc(5.6 * var(--svh)),60px);font-size:17px}
+  .vult label{font-size:16px}
   /* .piekt: een band vult het scherm op het binnenpiepen na; de inhoud staat in het midden, met ruimte. */
   .piekt{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
   .scherm>.wrap,.piekt>.wrap{width:100%}

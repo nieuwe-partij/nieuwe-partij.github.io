@@ -278,6 +278,9 @@ const COMPONENTEN = [
     beter: 'Alleen onderaan een blok, nooit in een raster van kaarten naast elkaar: daar wordt het een keuzevak.' },
   { id: 'schermsectie', label: 'Schermsectie', status: 'nieuw',
     wat: 'Een sectie die op één laptopscherm past, verticaal gecentreerd.',
+    richtlijnen: [
+      ['Een scherm per sectie', '.scherm: zo hoog als het scherm; .scherm.start begint bovenaan, zodat het begin binnenpiept onder de band ervoor.'],
+      ['De ruimte innemen', '.vult: tussenruimte en velden groeien mee met de schermhoogte (--open), zodat een hoog scherm niet half leeg blijft. Een scherm nooit kleiner maken om leegte te verbergen.']],
     wanneer: 'Een overzicht dat je in één blik wil zien.', beweging: 'Geen.',
     waar: 'Programma › principes.', beter: 'Toepassen op Wat we verdedigen en Hoe we blijven leren.' },
   { id: 'subnavigatie', label: 'Subnavigatie', status: 'goed',

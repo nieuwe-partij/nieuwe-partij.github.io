@@ -47,21 +47,28 @@ $('wAanpak').innerHTML = O.aanpak.map(([ic, titel, tekst]) => `<li>${icoon(ic)}<
 
 /* 7. Het menselijke verhaal: per kolom een shot uit het storyboard, en eronder het stuk leven dat hij draagt.
  *    Eén lijst, zodat beide lagen samen schuiven en een schermlezer ze samen voorleest.
- *    Een kort moment (tot VOLLEDIG woorden) staat er helemaal. Een langer moment toont zijn eerste alinea's (tot
- *    BEGIN woorden, minstens één) en een Lees verder, dat het hele moment in een venster opent: zo blijft de rij
- *    even hoog en verspringt er niets (principe Het kader staat stil). */
+ *    De eerste twee momenten staan er altijd helemaal: ze openen het verhaal. Hun lengte is de maat (VOLLEDIG):
+ *    een moment dat niet langer is, staat er ook helemaal, want het past in dezelfde rij. Een langer moment toont
+ *    zijn eerste alinea's (tot BEGIN woorden, minstens één) en een Lees verder, dat het hele moment in een venster
+ *    opent: zo blijft de rij even hoog en verspringt er niets (principe Het kader staat stil). */
 const v = O.verhaal, n = v.shots.length, nr = i => String(i + 1).padStart(2, '0');
-const VOLLEDIG = 80, BEGIN = 50, woorden = t => t.split(/\s+/).length;
+const woorden = t => t.trim().split(/\s+/).length, lengte = m => woorden(m.tekst.join(' '));
+const VOLLEDIG = Math.max(...v.mijn.slice(0, 2).map(lengte)), BEGIN = 50;
 const begin = tekst => { let som = 0; return tekst.filter((t, j) => (som += woorden(t)) <= BEGIN || j === 0); };
-const kort = m => woorden(m.tekst.join(' ')) <= VOLLEDIG;
+const kort = m => lengte(m) <= VOLLEDIG;
 $('wVerhaalIntro').textContent = v.intro;
 $('wVerhaal').innerHTML = v.shots.map((shot, i) => {
   const m = v.mijn[i];
   const mijn = !m ? '' : `<div class="mijn"><span class="shotnr">Mijn verhaal</span><h3>${esc(m.titel)}</h3>${
     (kort(m) ? m.tekst : begin(m.tekst)).map(alinea).join('')}${
-    kort(m) ? '' : `<button type="button" class="leesverder" data-moment="${i}" aria-haspopup="dialog">Lees verder<span class="chevron" aria-hidden="true"></span></button>`}</div>`;
-  return `<li aria-label="Shot ${i + 1} van ${n}"><div class="shot"><span class="shotnr">${nr(i)} <span>/ ${n}</span></span><p>${esc(shot)}</p></div>${mijn}</li>`;
+    kort(m) ? '' : `<button type="button" class="leesverder" data-moment="${i}" aria-haspopup="dialog">Lees verder<span class="chevron" aria-hidden="true"></span></button>`}${
+    m.verwijzing ? Doorgang(m.verwijzing[0], m.verwijzing[1], { links: true }) : ''}${
+    m.slot ? `<p class="slotzin">${esc(m.slot)}</p>` : ''}</div>`;
+  return `<li aria-label="Shot ${i + 1} van ${n}"${m?.kantelpunt ? ' class="kantelpunt"' : ''}><div class="shot"><span class="shotnr">${nr(i)} <span>/ ${n}</span></span><p>${esc(shot)}</p></div>${mijn}</li>`;
 }).join('');
+/* Het kantelpunt krijgt een bredere kolom: meer lucht rond hetzelfde woord, geen extra inhoud. */
+const k = v.mijn.findIndex(m => m?.kantelpunt);
+if (k >= 0) $('wVerhaal').style.gridTemplateColumns = `repeat(${k}, var(--kolom)) calc(var(--kolom) * 1.3) repeat(${n - k - 1}, var(--kolom))`;
 /* Het venster: het hele moment, met zijn shot erboven. Sluiten met de knop, Escape of een klik ernaast. */
 const venster = $('verhaalDialoog');
 $('wVerhaal').addEventListener('click', e => {
@@ -69,7 +76,7 @@ $('wVerhaal').addEventListener('click', e => {
   if (!knop) return;
   const i = Number(knop.dataset.moment), m = v.mijn[i];
   $('verhaalInhoud').innerHTML = `<span class="shotnr">${nr(i)} <span>/ ${n}</span></span><p class="vraag">${esc(v.shots[i])}</p>
-    <span class="shotnr mijnlabel">Mijn verhaal</span><h2 id="verhaalTitel">${esc(m.titel)}</h2>${m.tekst.map(alinea).join('')}`;
+    <span class="shotnr mijnlabel">Mijn verhaal</span><h2 id="verhaalTitel">${esc(m.titel)}</h2>${m.tekst.map(alinea).join('')}${m.slot ? `<p class="slotzin">${esc(m.slot)}</p>` : ''}`;
   venster.showModal();
 });
 $('verhaalSluit').addEventListener('click', () => venster.close());

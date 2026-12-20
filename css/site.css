@@ -873,7 +873,7 @@ details.verder[open]{padding-bottom:var(--s3)}
    De volgende kolom piept altijd binnen; de knoppen staan rechts onder de rij. */
 .carrousel-veld{display:grid;gap:var(--s2)}
 .carrousel-veld .carousel-knoppen{justify-content:flex-end}
-.shots.carousel{list-style:none;margin:0;grid-template-rows:auto auto;grid-auto-columns:max(15rem,calc((100% - var(--s3)) / 2.2));column-gap:var(--s3);row-gap:0;scroll-behavior:smooth}
+.shots.carousel{--kolom:max(15rem,calc((100% - var(--s3)) / 2.2));list-style:none;margin:0;grid-template-rows:auto auto;grid-auto-columns:var(--kolom);column-gap:var(--s3);row-gap:0;scroll-behavior:smooth}
 .shots li{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:var(--s2)}
 .shots .shot{display:flex;flex-direction:column;gap:var(--s3);min-height:12rem;background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3) var(--s4) var(--s4) var(--s3)}
 .shots .mijn{display:flex;flex-direction:column;gap:var(--s1);border-top:2px solid var(--kleur-tekst);padding:var(--s2) var(--s4) 0 0}
@@ -884,8 +884,18 @@ details.verder[open]{padding-bottom:var(--s3)}
 .shots .mijn h3{font:700 1.1875rem/1.3 Figtree,sans-serif;margin:0}
 .shots .mijn p{font-size:1rem;line-height:1.6;margin:0;max-width:none}
 .shots .mijn p+p{margin-top:var(--s1)}
-@container pagina (max-width:40rem){.shots.carousel{grid-auto-columns:82%}.shots .shot{min-height:10rem;padding:var(--s3)}}
+@container pagina (max-width:40rem){.shots.carousel{--kolom:82%}.shots .shot{min-height:10rem;padding:var(--s3)}}
 @media(prefers-reduced-motion:reduce){.shots.carousel{scroll-behavior:auto}}
+/* Het kantelpunt (Terugkeren naar mezelf): een bredere kolom (1,3 ×, gezet door js/onthaal.js), en binnenin meer lucht:
+   ruimere marges, regels en alinea's. Geen kader en geen andere kleur: het moment valt op door stilte. */
+.shots li.kantelpunt .shot{padding-inline:var(--s5)}
+.shots li.kantelpunt .mijn{padding-inline:var(--s5) var(--s4)}
+.shots li.kantelpunt .mijn p{line-height:1.85}
+.shots li.kantelpunt .mijn p+p{margin-top:var(--s3)}
+@container pagina (max-width:40rem){.shots li.kantelpunt .shot,.shots li.kantelpunt .mijn{padding-inline:var(--s3)}}
+/* Een slotzin staat op zichzelf: groter, met ruimte ervoor en niets erna. */
+.shots .mijn .slotzin,.verhaaldialoog .slotzin{font:600 1.375rem/1.35 Figtree,sans-serif;color:var(--kleur-tekst);margin-top:var(--s4)}
+.shots .mijn .doorgang{margin:var(--s1) 0 0}
 /* Lees verder: een uitnodiging zoals de doorgang, met een chevron die naar rechts wijst. Opent het hele moment. */
 .leesverder{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s1);margin:var(--s1) 0 0 calc(-1 * var(--s2));padding:var(--s1) var(--s2);border:0;border-radius:62.4375rem;background:none;font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);cursor:pointer;transition:background 1.5s var(--adem)}
 .leesverder:hover,.leesverder:focus-visible{background:var(--zacht);transition-duration:.6s}

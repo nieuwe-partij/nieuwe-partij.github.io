@@ -304,7 +304,7 @@ const COMPONENTEN = [
   { id: 'dialoog', label: 'Dialoog', status: 'goed',
     wat: 'Een venster boven de pagina dat je sluit met Escape of een klik ernaast.',
     wanneer: 'Details bij één element uit een lange reeks, zonder je plaats te verliezen.', beweging: 'Verschijnt zonder animatie.',
-    waar: 'Onderzoekslijnen in het laboratorium; Onthaal › Het menselijke verhaal, waar Lees verder een lang moment helemaal toont. Een moment tot 80 woorden staat er volledig; een langer toont zijn eerste alinea\'s en een Lees verder met chevron.' },
+    waar: 'Onderzoekslijnen in het laboratorium; Onthaal › Het menselijke verhaal, waar Lees verder een lang moment helemaal toont. De eerste twee momenten staan er volledig, en elk moment dat niet langer is; een langer toont zijn eerste alinea\'s en een Lees verder met chevron.' },
   { id: 'carrousel', label: 'Carrousel', status: 'beter',
     wat: 'Een horizontale rij die je verschuift.',
     wanneer: 'Zelden: inhoud buiten beeld wordt zelden gelezen. Wel voor een verhaal dat in volgorde gelezen wordt, zoals de veertien shots: de volgende kaart piept altijd binnen.', beweging: 'Schuift bij een klik op de pijlen; elke knop bedient de rij die hij noemt (aria-controls).',

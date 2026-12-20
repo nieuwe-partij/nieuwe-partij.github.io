@@ -19,7 +19,9 @@
   --kruis:1.4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+/* Ankers landen onder de kop, en onder de subnavigatie wanneer de pagina er een heeft (die blijft hangen). */
+html{scroll-padding-top:calc(var(--kop,71px) + var(--s2))}
+html:has(.view.aan>.sub){scroll-padding-top:calc(var(--kop,71px) + var(--subnav,53px) + var(--s2))}
 /* Typografie: een stap kleiner, dichter bij de maat van een gesprek; titels lichter en meegroeiend met het venster.
    Eerst beproefd in design/ (zie design/stijl.html). */
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -64,8 +66,11 @@ nav[aria-label=Hoofdmenu] a[aria-current]{background:var(--zacht);color:var(--kl
 nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 @media(max-width:980px){.top>.wrap>.badge{display:none}}
 @media(max-width:640px){nav[aria-label=Hoofdmenu]{margin-left:0;width:100%;justify-content:space-between}nav[aria-label=Hoofdmenu] a{padding:8px 6px;font-size:14px;flex-direction:column;gap:2px}}
-.sub{padding-block:0;border-bottom:1px solid var(--lijn)}
-.sub .rij{flex-wrap:nowrap;gap:4px}.sub a{flex:none;text-decoration:none;padding:14px 12px;font-weight:500;color:var(--mute)}.sub a:hover{color:var(--ink)}
+/* Subnavigatie: blijft onder de kop hangen zodra je ze voorbijscrolt; de sectie waar je bent, kleurt (.hier). */
+.sub{padding-block:0;border-bottom:1px solid var(--lijn);position:sticky;top:var(--kop,71px);z-index:9;background:var(--bg)}
+.sub .rij{flex-wrap:nowrap;gap:4px}.sub a{flex:none;text-decoration:none;padding:14px 12px;font-weight:500;color:var(--mute);transition:color var(--uitademen) var(--adem),box-shadow var(--uitademen) var(--adem)}.sub a:hover{color:var(--ink)}
+.sub a.hier{color:var(--kleur-tekst);box-shadow:inset 0 -2px 0 var(--kleur-tekst);transition-duration:.6s}
+@media(prefers-reduced-motion:reduce){.sub a{transition:none}}
 .kop-ic{display:flex;gap:12px;align-items:center;margin-bottom:.4em}.kop-ic h1,.kop-ic h2,.kop-ic h3,.kop-ic p{margin:0}.kop-ic .ic{width:30px;height:30px;color:var(--mute)}
 .view{display:none}.view.aan{display:block}
 /* Een andere pagina verschijnt zacht; binnen een pagina glijdt een link naar zijn doel (js/beweging.js). */
@@ -89,7 +94,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Schermritme, voorlopig voor laptops: een .scherm-sectie past op één scherm, en de hero laat
    de titel van de volgende sectie binnenpiepen. --kop en --subnav meet app.js. */
 @media(min-width:1024px){
-  .scherm{min-height:calc(100svh - var(--kop,73px));display:grid;align-content:center;padding-block:var(--s3)}
+  .scherm{min-height:calc(100svh - var(--kop,73px) - var(--subnav,53px));display:grid;align-content:center;padding-block:var(--s2)}
   .scherm p{max-width:none}
   .hero{min-height:calc(100svh - var(--kop,73px) - var(--subnav,53px) - var(--piek));display:grid;align-content:center;padding-block:clamp(var(--s2),4svh,var(--s5))}
   .hero h1{font-size:clamp(32px,min(3.6vw,6svh),46px)}

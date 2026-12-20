@@ -285,9 +285,18 @@ document.querySelectorAll('[data-schuif]').forEach(b => b.addEventListener('clic
 /* Schermritme: de hoogte van kop en subnavigatie als CSS-variabelen, voor .scherm en de hero. */
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--kop', document.querySelector('.top').offsetHeight + 'px');
-  const sub = document.querySelector('#programma .sub');
+  const sub = document.querySelector('.view.aan>.sub') || document.querySelector('#programma .sub');
   if (sub.offsetHeight) document.documentElement.style.setProperty('--subnav', sub.offsetHeight + 'px');
 }).observe(document.body);
+
+/* Subnavigatie: toont rustig in welke sectie je bent. De meetlijn ligt net onder kop en subnavigatie. */
+alle('nav.sub').forEach(nav => {
+  const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(a => [a.hash.slice(1), a]));
+  const waarnemer = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
+  }), { rootMargin: '-140px 0px -70% 0px' });
+  links.forEach((a, id) => { const doel = $(id); if (doel) waarnemer.observe(doel); });
+});
 
 /* ---------- 7. Routing ----------
  * Een hash is een pijler (#teken) of een anker binnen een pijler (#principes, #lijn-open-bestuur).

@@ -68,7 +68,9 @@ const VEREISTEN = [
     { id: 'vlaams', soort: 'wettelijk', tekst: 'Vlaams Parlement', detail: '500 kiezers per kieskring, 400 in Limburg, of de steun van 2 uittredende leden.', bron: 'fod-vlaams', status: 'open' },
     { id: 'europees', soort: 'wettelijk', tekst: 'Europees Parlement', detail: '5.000 kiezers voor het Nederlandstalig kiescollege, of 5 uittredende federale parlementsleden.', bron: 'fod-europees', status: 'open' },
     { id: 'papier', soort: 'wettelijk', tekst: 'Papieren handtekeningen laten controleren', detail: 'Het gemeentebestuur kijkt ze na; daarna worden ze aan de lijst in Martine toegevoegd.', bron: 'fod-kamer', status: 'open' }]},
-  { id: 'eigen', titel: 'Wat we onszelf opleggen', icoon: 'kompas', statuten: true, items: [
+  { id: 'eigen', titel: 'Wat we onszelf opleggen', icoon: 'kompas', statuten: true,
+    intro: 'Naast wat de wet vraagt, binden we onszelf aan afspraken die in onze statuten komen. Niemand verplicht ons ertoe. Ze volgen uit onze principes, en wie wil, kan ons eraan houden.',
+    items: [
     { id: 'statuten', soort: 'eigen', tekst: 'Statuten volgens het soevereiniteitskompas', detail: 'We vertrekken van een bestaand en uitgewerkt statutenmodel, en passen het aan voor een partij.', status: 'bezig' },
     { id: 'rollen', soort: 'eigen', tekst: 'Drie rollen, één evenwicht', detail: 'Een Algemene Vergadering, een onafhankelijk Steering Committee en een Raad van Bestuur. Geen orgaan controleert of legitimeert zichzelf.', status: 'open' },
     { id: 'geld', soort: 'eigen', tekst: 'Geld geeft geen macht', detail: 'Lidgeld en giften maken de werking mogelijk en geven nooit extra stemrecht of invloed. Lid worden kan ongeacht je financiële draagkracht.', status: 'open' },

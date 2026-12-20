@@ -251,7 +251,12 @@ alle('#kieskringen .seg button').forEach(b => b.addEventListener('click', () => 
 }));
 $('oRegelsNoot').textContent = `De vereisten zoals ze golden voor ${REGELS_GELDIG_VOOR}. De FOD Binnenlandse Zaken werkt ze bij voor 2029; we controleren ze opnieuw zodra die versie verschijnt. De status toont onze werkelijke stand.`;
 $('oSoorten').innerHTML = Object.keys(SOORTEN).map(k => `<p>${SoortLabel(k)} ${esc(SOORTEN[k].uitleg)}</p>`).join('');
-$('oVereisten').innerHTML = VEREISTEN.map(g => `<section class="${g.statuten ? 'eigen' : ''}"><div class="kop-ic">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3></div><ul>${g.items.map(VereisteItem).join('')}</ul>${g.statuten ? Doorgang('#statuten', 'Lees het gedachtegoed achter onze statuten', { links: true }) : ''}</section>`).join('');
+/* Vereisten: een bord met de wettelijke groepen, en daaronder wat we onszelf opleggen, met een eigen intro. */
+const eigen = VEREISTEN.find(g => g.statuten);
+$('oVereisten').innerHTML = `<div class="bord">${VEREISTEN.filter(g => g !== eigen).map(VereisteBaan).join('')}</div>
+  <section class="eigen-afspraken"><div class="kop-ic">${icoon(eigen.icoon)}<h3>${esc(eigen.titel)}</h3></div><p>${esc(eigen.intro)}</p>
+    <ul class="bordkaarten evenwichtig">${eigen.items.map(VereisteItem).join('')}</ul>
+    ${Doorgang('#statuten', 'Lees het gedachtegoed achter onze statuten')}</section>`;
 $('oFasen').innerHTML = OBSERVATORIUM.map((f, i) => `<li class="${f.nu ? 'nu' : ''}"><span class="pnr">${i + 1}</span><div><b>${esc(f.titel)}</b>${f.nu ? ' <span class="rol">Vandaag</span>' : ''}<span>${esc(f.wat)}</span>${f.link ? `<a href="${esc(f.link)}">Meer ${icoon('pijl')}</a>` : ''}</div></li>`).join('');
 $('oDeadlines').innerHTML = DEADLINES.map(d => `<li class="${d.onzeker ? 'onzeker' : ''}"><b>${esc(d.wat)}</b>${esc(d.wanneer)}${d.uitleg ? `<p class="klein">${esc(d.uitleg)}</p>` : ''}${d.bron ? '<br>' + EvidenceReference(d.bron) : ''}</li>`).join('');
 /* Vinkje = gedaan, spiraal = loopt, klokje = wacht nog. */

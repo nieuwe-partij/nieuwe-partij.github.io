@@ -186,6 +186,12 @@ function SoortLabel(sleutel) {
   return s ? `<span class="soort soort-${esc(sleutel)}" title="${esc(s.uitleg)}">${esc(s.label)}</span>` : '';
 }
 
+/* Een vereiste als kaart op het bord: stand en soort bovenaan, dan wat het is, waarom, en de bron. */
 function VereisteItem(v) {
-  return `<li class="vereiste st-${esc(v.status)}">${StatusIndicator(v.status, 'stand')}<div><b>${esc(v.tekst)}</b> ${SoortLabel(v.soort)}<p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</div></li>`;
+  return `<li class="bordkaart st-${esc(v.status)}"><div class="boven-rij">${StatusIndicator(v.status, 'stand')}${SoortLabel(v.soort)}</div><b>${esc(v.tekst)}</b><p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</li>`;
+}
+/* Een groep vereisten als baan op het bord, met hoeveel er al gedaan is. */
+function VereisteBaan(g) {
+  const gedaan = g.items.filter(v => v.status === 'gedaan').length;
+  return `<section class="baan"><div class="baan-kop">${icoon(g.icoon)}<h3>${esc(g.titel)}</h3><span class="teller">${gedaan} van ${g.items.length} gedaan</span></div><ul class="bordkaarten">${g.items.map(VereisteItem).join('')}</ul></section>`;
 }

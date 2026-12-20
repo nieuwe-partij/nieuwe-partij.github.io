@@ -219,10 +219,12 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .chip .ic{width:16px;height:16px;color:var(--kleur-tekst)}.chip:hover{border-color:var(--kleur-tekst)}
 .spanningen{margin-top:40px}
 /* Spanning: twee woorden, een oranje lijn ertussen, de bemiddeling in het midden. Oranje is het teken van een spanning. */
-.spanning-rij,.aispanningen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4) var(--s5)}
-.spanning-rij>.spanning,.aispanningen>.spanning{grid-column:span 2}
-.spanning-rij>.spanning:nth-child(4):nth-last-child(2){grid-column:2/span 2}
-@media(max-width:900px){.spanning-rij,.aispanningen{grid-template-columns:minmax(0,1fr)}.spanning-rij>.spanning,.aispanningen>.spanning,.spanning-rij>.spanning:nth-child(4):nth-last-child(2){grid-column:auto}}
+.spanning-rij,.aispanningen{gap:var(--s4) var(--s5)}
+/* Evenwichtig: drie naast elkaar; een tweede rij van twee staat gecentreerd eronder. */
+.evenwichtig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.evenwichtig>*{grid-column:span 2}
+.evenwichtig>:nth-child(4):nth-last-child(2){grid-column:2/span 2}
+@media(max-width:900px){.evenwichtig{grid-template-columns:minmax(0,1fr)}.evenwichtig>*,.evenwichtig>:nth-child(4):nth-last-child(2){grid-column:auto}}
 .spanning .paar{display:grid;grid-template-columns:auto minmax(var(--s4),1fr) auto;gap:var(--s2);align-items:center;margin:0;font:700 17px Figtree,sans-serif;max-width:none}
 .spanning .paar i{height:2px;background:var(--accent)}
 .spanning .bemiddeling{margin:var(--s2) auto 0;max-width:34ch;text-align:center;font-size:15px;color:var(--mute)}
@@ -303,11 +305,6 @@ svg.kaart text.s{font-size:5.5px}
 .seg{display:inline-flex;border:2px solid var(--kleur-tekst);border-radius:999px;overflow:hidden;margin-bottom:16px;flex-wrap:wrap}
 .seg button{font:600 15px Inter,sans-serif;border:0;background:transparent;color:inherit;padding:9px 16px;min-height:42px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--kleur);color:#fff}
-.vereisten{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 40px}
-@media(max-width:420px){.vereisten{grid-template-columns:minmax(0,1fr)}}
-.vereisten ul{list-style:none;padding:0;margin:0}
-.vereiste{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--lijn);align-items:start}
-.vereiste p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
 .tijdlijn{list-style:none;padding:0;margin:0;display:grid;gap:0;border-left:3px solid var(--lijn);margin-left:8px}
 .tijdlijn li{padding:10px 0 18px 24px;position:relative}
 .tijdlijn li::before{content:"";position:absolute;left:-10px;top:14px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
@@ -476,7 +473,21 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .soort{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
 .soort-wettelijk{color:var(--kleur-tekst)}.soort-eigen{color:var(--blauw-tekst);border-style:dashed}
 .soorten{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 18px}.soorten p{margin:0;font-size:14.5px}
-.vereisten section.eigen{grid-column:1/-1;background:var(--zacht);border-radius:var(--r);padding:18px 20px}
+/* Bord: één baan per groep, één kaart per vereiste. Een kaart is hier een taak die van "nog te doen" naar "gedaan" gaat;
+   daarom een kader, ook al klik je er niet op (zie de component Bord in design/). */
+.bord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:start;margin-top:var(--s3)}
+@media(max-width:900px){.bord{grid-template-columns:minmax(0,1fr)}}
+.baan{background:var(--zacht);border-radius:var(--r);padding:var(--s2)}
+.baan-kop{display:flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s1) var(--s2)}
+.baan-kop h3{font-size:17px;margin:0;flex:1}.baan-kop .ic{width:20px;height:20px;color:var(--mute)}.baan-kop .teller{font-size:13px;color:var(--mute);white-space:nowrap}
+.bordkaarten{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.bordkaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:var(--s2) var(--s3) var(--s2);display:grid;gap:6px;align-content:start}
+.bordkaart .boven-rij{display:flex;justify-content:space-between;align-items:center;gap:var(--s1);flex-wrap:wrap}
+.bordkaart b{font:600 15.5px/1.35 Figtree,sans-serif}.bordkaart p{margin:0;font-size:14.5px;color:var(--mute)}
+.bordkaart .bron{margin-top:2px}
+.eigen-afspraken{margin-top:var(--s5)}.eigen-afspraken>p{margin-bottom:var(--s3)}
+.eigen-afspraken .evenwichtig{gap:var(--s2) var(--s3)}
+.eigen-afspraken .soort{display:none}
 
 /* ---------- Opvolging › Statuten ---------- */
 .dimensies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}

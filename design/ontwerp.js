@@ -40,7 +40,7 @@ function Veld(soort, veld, waarde) {
 function Deur() {
   const [soort, id] = decodeURIComponent(location.hash.slice(1)).split('/');
   const S = SOORTEN[soort], x = S && vind(soort, id);
-  if (!x) { inhoud.innerHTML = kopblok('Ontwerp', 'Deze deur bestaat niet', 'Kies een principe, gedraging, component of hefboom in het portaal.'); return; }
+  if (!x) { inhoud.innerHTML = kopblok('Ontwerp', 'Deze deur bestaat niet', 'Kies een deur in het portaal.'); return; }
   document.title = `${x.label} · Ontwerp · Een levende democratie`;
   const i = S.lijst.indexOf(x), vorige = S.lijst[i - 1], volgende = S.lijst[i + 1];
   const proef = x.proef ? `<div class="o-proef">${x.proef.replace(/\{(\w+)\}/g, (_, n) => icoon(n))}</div>` : '';
@@ -96,7 +96,7 @@ const SLOT = [
   ['https://github.com/nieuwe-partij/nieuwe-partij.github.io/tree/main/design', 'link', 'Alles is open', 'De woorden staan in inhoud.js, de weergave in ontwerp.js. Iedereen kan meelezen en voorstellen doen.', 'Naar de broncode'],
 ];
 function Slot() {
-  const ontwerp = ['principe', 'gedraging', 'component', 'schrijfregel', 'les', 'hefboom'].map(s => `<a href="${SOORTEN[s].pagina}">${esc(SOORTEN[s].meervoud)}</a>`).join('');
+  const ontwerp = ['principe', 'gedraging', 'component', 'schrijfregel', 'les', 'hefboom', 'inclusie'].map(s => `<a href="${SOORTEN[s].pagina}">${esc(SOORTEN[s].meervoud)}</a>`).join('');
   document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band donker slot"><div class="wrap">
     <h2>Waar wil je verder?</h2>
     <div class="drie">${SLOT.map(([href, ic, titel, tekst, meer]) => `<a class="leerkaart" href="${href}">${icoon(ic)}<h3>${esc(titel)}</h3><p>${esc(tekst)}</p><span class="meer">${esc(meer)}</span></a>`).join('')}</div>

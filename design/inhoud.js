@@ -355,6 +355,64 @@ const HEFBOMEN = [
     grens: 'Elke hefboom hierboven stopt waar ze iemands vrije keuze zou overnemen.' },
 ];
 
+/* Inclusief: ontwerpen voor iedereen, per groep. status: goed (toegepast), nieuw (deels), beter (nog te doen).
+   `richtlijnen` is [[onderwerp, wat we doen], …]; `nu` zegt eerlijk waar de site vandaag staat. */
+const INCLUSIEF = [
+  { id: 'beperking', label: 'Mensen met een beperking', status: 'nieuw',
+    regel: 'Alles is te zien, te horen en te bedienen, ook zonder muis of met een groter lettertype.',
+    wie: 'Ongeveer één op zes mensen leeft met een fysieke, zintuiglijke of cognitieve beperking. Wie ouder wordt, ziet en hoort vaak minder goed.',
+    richtlijnen: [
+      ['Contrast', 'Tekst haalt minstens 4,5 op 1 tegen zijn achtergrond, grote tekst en iconen 3 op 1. Ook op donkere en getinte vlakken.'],
+      ['Toetsenbord', 'Alles wat met de muis kan, kan ook met Tab, Enter en Escape. De focus is altijd zichtbaar.'],
+      ['Schermlezer', 'Koppen staan in volgorde, elk veld heeft een label en een icoon zonder tekst krijgt een naam. Bovenaan staat een link naar de inhoud.'],
+      ['Vergroten', 'De site blijft heel bij 200% zoom en bij een groter lettertype: geen afgesneden tekst, geen zijwaarts scrollen.'],
+      ['Klikvlak', 'Knoppen en links zijn minstens 24 bij 24 pixels, op mobiel liefst 44.'],
+      ['Beeld en geluid', 'Video krijgt ondertitels en een uitgeschreven tekst. Een afbeelding met betekenis krijgt een alt-tekst, een versiering een lege.']],
+    nu: 'De taal staat op Nederlands, er is een link naar de inhoud, afbeeldingen hebben een alt-tekst en de focus is zichtbaar. Contrast en toetsenbord zijn nog niet overal nagekeken.',
+    bron: 'WHO, Global report on health equity for persons with disabilities, 2022. W3C, WCAG 2.2, 2023.' },
+  { id: 'neurodivers', label: 'Neurodiverse mensen', status: 'nieuw',
+    regel: 'Weinig prikkels, een voorspelbare weg en een scherm dat je zelf kunt bijstellen.',
+    wie: 'Mensen met bijvoorbeeld autisme, ADHD of dyslexie. Schattingen lopen van 15 tot 20 procent van de bevolking.',
+    richtlijnen: [
+      ['Weinig prikkels', 'Eén boodschap per scherm, rustige kleuren, niets dat vanzelf beweegt of geluid maakt.'],
+      ['Voorspelbaar', 'Dezelfde navigatie op elke pagina, één vorm per functie, en een link zegt waar hij heen gaat.'],
+      ['Minder beweging', 'Vraagt je toestel om minder beweging, dan glijdt en ademt er niets meer.'],
+      ['Leesbaar', 'Korte zinnen en alinea’s, links uitgelijnd. Geen lange stukken in hoofdletters of cursief.'],
+      ['Zelf kiezen', 'Een weergaveknop om contrast, lettergrootte en beweging zelf te kiezen.'],
+      ['Tijd', 'Geen tijdslimieten en geen afteltimers. Wat je invulde, blijft staan als je even weggaat.']],
+    nu: 'Kaders staan stil, de stijl is rustig en de navigatie is overal dezelfde. Minder beweging geldt nog niet voor elk onderdeel; de weergaveknop is in opbouw.',
+    bron: 'Doyle, Neurodiversity at work, British Medical Bulletin, 2020 (schatting).' },
+  { id: 'gender', label: 'Gender en seksuele diversiteit', status: 'goed',
+    regel: 'We vragen niet wat we niet nodig hebben, en wie je bent, laten we open.',
+    wie: 'Niet iedereen past in man of vrouw, en niemand hoeft dat aan een formulier uit te leggen.',
+    richtlijnen: [
+      ['Niet vragen', 'Geen gender en geen aanspreektitel. De steunbelofte heeft ze niet nodig.'],
+      ['Als het moet', 'Dan open en nooit verplicht: vrouw, man, non-binair, anders (vrij in te vullen), zeg ik liever niet.'],
+      ['Aanspreken', 'We spreken je aan met je. Over iemand van wie we het niet weten, schrijven we hen of hun.'],
+      ['Beeld', 'Geen beelden die rollen vastleggen, zoals alleen mannen als expert of alleen vrouwen in de zorg.']],
+    nu: 'Geen enkel formulier vraagt naar gender of aanspreektitel.' },
+  { id: 'cultuur', label: 'Etnische en culturele minderheden', status: 'nieuw',
+    regel: 'Elke naam past, en wie de site toont, lijkt op wie in België woont.',
+    wie: 'Mensen met uiteenlopende herkomsten, talen en naamtradities.',
+    richtlijnen: [
+      ['Namen', 'Naamvelden aanvaarden meerdere woorden, koppeltekens, apostrofs, tussenvoegsels en tekens als é, ç of ğ. Niemand hoeft een naam in te korten.'],
+      ['Geen volgorde', '"Voornaam" en "Naam" zeggen wat we bedoelen. Niet "eerste" en "laatste" naam: die volgorde verschilt per cultuur.'],
+      ['Afkomst', 'We vragen geen afkomst. Moet het ooit, dan met meerdere keuzes tegelijk en een vrij veld.'],
+      ['Beeld', 'Illustraties en video tonen de verscheidenheid van België, zonder clichés en zonder iemand als vreemd voor te stellen.']],
+    nu: 'De naamvelden leggen geen tekens of lengte op. De site toont nog geen mensen; het storyboard is de eerste plek waar dit telt.' },
+  { id: 'taal-en-middelen', label: 'Taal, toestel en verbinding', status: 'nieuw',
+    regel: 'Gewone woorden, een lichte site en niets dat een nieuw toestel vraagt.',
+    wie: 'Wie minder vlot Nederlands leest, een ouder toestel heeft of op een trage verbinding zit.',
+    richtlijnen: [
+      ['Taalniveau B1', 'Gewone woorden, korte zinnen, één gedachte per zin. Een vakterm krijgt meteen uitleg.'],
+      ['Licht', 'Geen framework en geen foto waar een tekening volstaat. Elke pagina laadt vlot op een trage verbinding.'],
+      ['Oud toestel', 'Alles werkt op een smal scherm en een trage processor. Zware beweging valt weg.'],
+      ['Eigen bestanden', 'Lettertypes en scripts komen van onze eigen site, niet van een andere dienst. Dat is sneller en lekt niets.'],
+      ['Andere talen', 'Wie geen Nederlands leest, vindt minstens waarover de site gaat. Hoe, ligt nog open.']],
+    nu: 'Geen framework en geen foto’s: alle code samen is ongeveer 340 kB, zonder compressie. De lettertypes komen nog van Google Fonts. Er is nog geen andere taal.',
+    bron: 'Raad van Europa, Europees Referentiekader voor Talen (niveau B1).' },
+];
+
 /* Schrijfregels: hoe de site spreekt. `voorbeeld` is [['Niet', …], ['Wel', …]]. */
 const SCHRIJFREGELS = [
   { id: 'kort-en-open', label: 'Kort en open',
@@ -536,6 +594,11 @@ const SOORTEN = {
     titel: 'Werken met het brein', telling: 'Dertien hefbomen',
     intro: 'Ons brein neemt waar volgens vaste patronen. Een site kan daartegen in werken, of erop meebewegen. Wij kiezen het tweede, altijd binnen een grens: helpen begrijpen, nooit sturen. Sommige effecten zijn sterker onderbouwd dan andere, en dat zeggen we ook.',
     velden: [['brein', 'Wat het brein doet'], ['inzet', 'Hoe we het inzetten'], ['grens', 'Onze grens'], ['bron', 'Bron']] },
+  inclusie: { lijst: INCLUSIEF, enkel: 'Groep', meervoud: 'Inclusief', pagina: 'inclusief.html', statussen: { goed: 'Toegepast', nieuw: 'Deels', beter: 'Nog te doen' },
+    titel: 'Ontwerpen voor iedereen', telling: 'Vijf groepen, één site',
+    intro: 'Een levende democratie is er voor iedereen, ook voor wie de site anders leest, ziet of bedient. Per groep: wie het zijn, wat we concreet doen en waar we vandaag staan. We volgen WCAG 2.2 op niveau AA.',
+    slot: 'De Europese toegankelijkheidswet geldt sinds juni 2025 voor bepaalde commerciële diensten, niet voor een partijsite. Wij volgen ze omdat wat hier helpt, iedereen helpt: een duidelijke zin, een groot klikvlak, een rustig scherm.',
+    velden: [['wie', 'Wie'], ['richtlijnen', 'Wat we doen'], ['nu', 'Waar we staan'], ['bron', 'Bron']] },
 };
 /* Welke soort een verwijzing in een veld aanwijst. */
 const VERWIJST = { verwant: 'principe', principes: 'principe', onderdelen: 'component' };

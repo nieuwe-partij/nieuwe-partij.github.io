@@ -15,8 +15,13 @@
 .o-terug:hover{background:var(--zacht)}.o-terug .ic{width:16px;height:16px;transform:scaleX(-1)}
 
 /* Hero: de kleurovergang van de partij, met de spiraal van dertien als stille achtergrond. */
+/* Adaptief: op elk scherm dezelfde verhouding. De tekst is een gecentreerde kolom van hooguit 36rem en nooit breder
+ * dan 58% van het venster; de spiraal vult de ruimte die rechts overblijft en raakt de tekst op geen enkele breedte. */
+.o-hero{--kolom:min(36rem,58vw)}
 .o-hero .wrap{max-width:1100px}
-.o-spiraal{position:absolute;right:-3%;top:50%;transform:translateY(-50%);width:min(52vw,600px);filter:brightness(0) invert(1);opacity:.06;pointer-events:none}
+.o-hero .wrap>*{max-width:var(--kolom)}
+.o-spiraal{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:clamp(160px,calc((100vw - var(--kolom)) / 2 - 2vw),600px);filter:brightness(0) invert(1);opacity:.06;pointer-events:none}
+@media(max-width:820px){.o-hero .wrap>*{max-width:none}.o-spiraal{width:70vw;right:-20vw;opacity:.04}}
 .o-smal{max-width:760px}
 
 /* Bovenschrift: klein, in onze groene tekstkleur, met de abrikozen kern van het beeldmerk als punt. */

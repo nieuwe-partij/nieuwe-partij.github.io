@@ -47,8 +47,21 @@ function PrincipleChip(id) {
 
 /* Icoon en naam; de betekenis staat in het detailpaneel ernaast. */
 function PrincipleCard(p, gekozen) {
-  return `<button type="button" class="principe kort ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}" title="${esc(p.betekenis)}">
+  return `<button type="button" class="principe kort ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" data-kies="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}" title="${esc(p.betekenis)}">
     ${icoon(p.icoon)}<b>${esc(p.naam)}</b></button>`;
+}
+
+/* Keuzevak: tegels en één detailvak. Alles wordt één keer getekend en gestapeld; het vak neemt
+ * de hoogte van het langste detail. Een keuze wisselt alleen klassen, dus het kader beweegt niet.
+ * Tegels dragen data-kies. Geeft een functie terug die een keuze toont. */
+function Keuzevak(rooster, stapel, items, sleutel, tegel, detail, opKeuze) {
+  rooster.innerHTML = items.map(tegel).join('');
+  stapel.innerHTML = items.map(i => `<div class="laag" data-voor="${esc(sleutel(i))}">${detail(i)}</div>`).join('');
+  rooster.addEventListener('click', e => { const b = e.target.closest('[data-kies]'); if (b) opKeuze(b.dataset.kies); });
+  return id => {
+    rooster.querySelectorAll('[data-kies]').forEach(b => { const aan = b.dataset.kies === String(id); b.classList.toggle('gekozen', aan); b.setAttribute('aria-pressed', aan); });
+    stapel.querySelectorAll(':scope>.laag').forEach(l => l.classList.toggle('aan', l.dataset.voor === String(id)));
+  };
 }
 
 const STAND_VOORSTEL = { ontwerp: 'Ontwerpvoorstel', goedgekeurd: 'Partijstandpunt' };
@@ -71,16 +84,6 @@ function ProposalItem(v) {
   </div>`;
 }
 
-/* Een principe voorbij de wet: belang, werking, ontplooiing en (later) een toetsvraag. Vervangt de definitie niet. */
-function VerderDanDeWet(v, open) {
-  if (!v) return '';
-  return `<details class="verder"${open ? ' open' : ''}><summary>Verder dan de wet</summary>
-    <dl><dt>Wat het beschermt</dt><dd>${esc(v.beschermt)}</dd>
-    <dt>Hoe het werkt</dt><dd>${esc(v.architectuur)}</dd>
-    <dt>Wat het mogelijk maakt</dt><dd>${esc(v.ontplooiing)}</dd>
-    <dt>Toetsvraag</dt><dd>${v.toets ? esc(v.toets) : 'Nog te ontwikkelen in het <a href="#laboratorium">Open Laboratorium</a>.'}</dd></dl>
-    <p class="klein">Een eerste interpretatie, geen bewijs van wettelijke conformiteit. <a href="#ai-ontplooiing">Waarom verder dan de wet?</a></p></details>`;
-}
 
 /* Standaard titel, kernzin en intentie; de rest klapt open. */
 function ProgrammeCard(pp, nr) {

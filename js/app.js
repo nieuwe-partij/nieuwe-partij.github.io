@@ -86,19 +86,30 @@ const gehaald = () => actieveKK().filter(k => telling(k) >= drempel(k)).length;
 const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n) => s + n, 0);
 
 /* ---------- 3. Programma ---------- */
-let gekozenPrincipe = PRINCIPES[0].id;
-function tekenPrincipes() {
-  $('principesRooster').innerHTML = PRINCIPES.map(p => PrincipleCard(p, p.id === gekozenPrincipe)).join('');
-  const p = principe(gekozenPrincipe);
+/* Principes als keuzevak; daarbinnen wisselt "In de praktijk" met "Verder dan de wet". */
+let gekozenPrincipe = PRINCIPES[0].id, principeLaag = 'praktijk';
+function PrincipleDetail(p) {
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
-  $('principeDetail').innerHTML = `${icoon(p.icoon)}<h3>${esc(p.naam)}</h3><p>${esc(p.betekenis)}</p>
-    <dl><dt>Voorbeeld in de praktijk</dt><dd>${esc(p.praktijk)}</dd>
-    <dt>In ons programma</dt><dd>${punten.length ? punten.map(pp => `<a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>`).join(', ') : 'Een algemeen principe, niet aan één programmapunt gebonden.'}</dd></dl>
-    ${VerderDanDeWet(p.verderDanDeWet, verderOpen)}`;
+  const v = p.verderDanDeWet;
+  return `<div class="kop-ic">${icoon(p.icoon)}<h3>${esc(p.naam)}</h3></div><p class="definitie">${esc(p.betekenis)}</p>
+    <div class="vlak" data-vlak="praktijk">
+      <p class="bijschrift">Bijvoorbeeld</p><p>${esc(p.praktijk)}</p>
+      <h4>In ons programma</h4>
+      ${punten.length ? `<ul>${punten.map(pp => `<li><a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a></li>`).join('')}</ul>` : '<p>Een algemeen principe, niet aan één programmapunt gebonden.</p>'}
+    </div>
+    <div class="vlak" data-vlak="verder">${v ? `<dl>
+      <dt>Wat het beschermt</dt><dd>${esc(v.beschermt)}</dd>
+      <dt>Hoe het werkt</dt><dd>${esc(v.architectuur)}</dd>
+      <dt>Wat het mogelijk maakt</dt><dd>${esc(v.ontplooiing)}</dd>
+      ${v.toets ? `<dt>Toetsvraag</dt><dd>${esc(v.toets)}</dd>` : ''}</dl>
+      <p class="klein">Een eerste interpretatie, geen bewijs van wettelijke conformiteit. <a href="#ai-ontplooiing">Waarom verder dan de wet?</a></p>` : ''}</div>`;
 }
-/* "Verder dan de wet" blijft open of dicht wanneer je een ander principe kiest. */
-let verderOpen = false;
-$('principeDetail').addEventListener('toggle', e => { if (e.target.matches('.verder')) verderOpen = e.target.open; }, true);
+const toonPrincipe = Keuzevak($('principesRooster'), $('principeStapel'), PRINCIPES, p => p.id, p => PrincipleCard(p, false), PrincipleDetail, id => kiesPrincipe(id, false));
+function tekenPrincipes() {
+  toonPrincipe(gekozenPrincipe);
+  alle('#principeStapel .vlak').forEach(v => v.classList.toggle('aan', v.dataset.vlak === principeLaag));
+  alle('#principeLagen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.laag === principeLaag));
+}
 function kiesPrincipe(id, scroll) {
   gekozenPrincipe = id;
   tekenPrincipes();
@@ -108,10 +119,9 @@ function kiesPrincipe(id, scroll) {
     $('principes').scrollIntoView();
   }
 }
-$('principesRooster').addEventListener('click', e => { const b = e.target.closest('[data-principe]'); if (b) kiesPrincipe(b.dataset.principe, false); });
+$('principeLagen').addEventListener('click', e => { const b = e.target.closest('[data-laag]'); if (b) { principeLaag = b.dataset.laag; tekenPrincipes(); } });
 document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
 tekenPrincipes();
-$('praktijkTabel').innerHTML = PRINCIPES.map(p => `<tr><th scope="row">${PrincipleChip(p.id)}</th><td>${esc(p.praktijk)}</td></tr>`).join('');
 $('verdedigLijst').innerHTML = VERDEDIGEN.map(v => `<li>${icoon('vink')}<a href="${esc(v.waar)}">${esc(v.tekst)}</a></li>`).join('');
 $('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
 $('spanningen').innerHTML = SPANNINGEN.map(([a, b, t, link]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`).join('');
@@ -267,6 +277,13 @@ document.querySelectorAll('[data-schuif]').forEach(b => b.addEventListener('clic
 }));
 
 /* De experimenten staan in js/experimenten/. */
+
+/* Schermritme: de hoogte van kop en subnavigatie als CSS-variabelen, voor .scherm en de hero. */
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--kop', document.querySelector('.top').offsetHeight + 'px');
+  const sub = document.querySelector('#programma .sub');
+  if (sub.offsetHeight) document.documentElement.style.setProperty('--subnav', sub.offsetHeight + 'px');
+}).observe(document.body);
 
 /* ---------- 7. Routing ----------
  * Een hash is een pijler (#teken) of een anker binnen een pijler (#principes, #lijn-open-bestuur).

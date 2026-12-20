@@ -1,6 +1,6 @@
 /*
  * Genereert het voorlopige beeldmerk (richting B, "spiraal van dertien") als img/logo.svg.
- * Dezelfde formule als in ontwerp/identiteit.html: dertien punten op een groeiende spiraal,
+ * Dezelfde formule als in design/identiteit.html: dertien punten op een groeiende spiraal,
  * afstand en grootte groeien met een vaste factor, een oranje kern in het midden.
  *
  * Gebruik: node scripts/logo.mjs

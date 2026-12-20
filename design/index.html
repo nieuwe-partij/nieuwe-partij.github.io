@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontwerp · Een levende democratie</title>
+<meta name="description" content="Hoe de site eruitziet en waarom: identiteit, interfacepatronen en de hefbomen van ons brein.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<main>
+<div class="band hero"><div class="wrap">
+  <p class="badge licht">Ontwerp</p>
+  <h1>Een site die klopt</h1>
+  <p class="lead">Politieke keuzes gaan over gevoel: je herkent jezelf erin, of niet. Daarom moet niet alleen de boodschap kloppen, ook de site zelf. Rustig, voorspelbaar, en eerlijk over wat ze is.</p>
+  <div class="rij"><a class="btn" href="../">Naar de site</a></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Drie bouwstenen</h2>
+  <p>Eén leidraad: laat complexiteit groeien onder de oppervlakte, niet aan de oppervlakte.</p>
+  <nav class="portaalkaarten" aria-label="Ontwerppagina's">
+    <a href="identiteit.html"><span data-icoon="spiraal"></span><b>Identiteit</b><span>Het beeldmerk: een vaste kern in een groeiend veld, berekend uit de spiraal van dertien.</span></a>
+    <a href="patronen.html"><span data-icoon="venster"></span><b>Interfacepatronen</b><span>Elk element één keer bedacht en overal hergebruikt, ook wat beweegt. Minder prikkels, sneller begrepen.</span></a>
+    <a href="hefbomen.html"><span data-icoon="lamp"></span><b>Hefbomen</b><span>Hoe ons brein waarneemt, en hoe we dat inzetten zonder iemand te sturen.</span></a>
+  </nav>
+</div></div>
+
+<div class="band zacht"><div class="wrap twee">
+  <div><h2>Lezen en werken</h2></div>
+  <div>
+    <p><b>De site leest als een magazine.</b> Ruimte, een duidelijke volgorde, één ding tegelijk. Wie komt kijken, moet niets leren bedienen.</p>
+    <p><b>Het laboratorium is een werkplaats.</b> Daar mag het voller zijn: invoer, keuzes, resultaten. Dezelfde patronen, een andere dichtheid.</p>
+  </div>
+</div></div>
+</main>
+<script src="../js/iconen.js"></script>
+<script>document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });</script>
+</body>
+</html>

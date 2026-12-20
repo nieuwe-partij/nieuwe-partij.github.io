@@ -1,0 +1,22 @@
+/* Gedeeld door de ontwerppagina's in design/. Bouwt op css/site.css; voegt alleen toe wat de site zelf niet nodig heeft. */
+.portaalkaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3)}
+.portaalkaarten a{display:grid;gap:var(--s1);align-content:start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s4) var(--s3);text-decoration:none}
+.portaalkaarten a:hover{border-color:var(--kleur-tekst)}
+.portaalkaarten .ic{width:34px;height:34px;color:var(--accent-tekst)}
+.portaalkaarten b{font:700 21px Figtree,sans-serif}.portaalkaarten span{color:var(--mute)}
+
+/* Eén rij per patroon of hefboom: links de naam, rechts de uitleg; scheidingslijnen, geen kaders. */
+.fiches{list-style:none;margin:var(--s3) 0 0;padding:0}
+.fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s2) var(--s4);border-top:1px solid var(--lijn);padding:var(--s4) 0}
+@media(max-width:820px){.fiche{grid-template-columns:minmax(0,1fr)}}
+.fiche h3{margin:0 0 var(--s1)}.fiche dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:var(--s1) var(--s3)}
+.fiche dt{color:var(--mute);font-size:14px;line-height:1.65}.fiche dd{margin:0}
+.fiche .proef{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:var(--s1);align-items:center}
+.status{display:inline-block;font:600 12.5px Inter,sans-serif;padding:2px 10px;border-radius:999px;border:1px solid var(--lijn)}
+.status.goed{color:var(--kleur-tekst)}.status.beter{color:var(--accent-tekst)}.status.nieuw{color:var(--blauw-tekst)}
+.bril{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--s5)}
+.bril ul{padding-left:1.1em;display:grid;gap:var(--s1)}
+.regels{counter-reset:r;list-style:none;padding:0;display:grid;gap:var(--s2);max-width:78ch}
+.regels li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:var(--s2)}
+.regels li::before{content:counter(r);font:700 18px Figtree,sans-serif;color:var(--accent-tekst)}
+.fiche .bron{margin:var(--s1) 0 0}

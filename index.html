@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261220t">
+<link rel="stylesheet" href="css/site.css?v=20261221a">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -62,20 +62,20 @@
     </div>
   </div></div>
 
-  <div class="band zacht" id="principes"><div class="wrap">
+  <div class="band zacht scherm" id="principes"><div class="wrap">
     <div class="kop-ic"><span data-icoon="kompas"></span><h2>Vanuit welke principes handelen we?</h2></div>
     <p>Dertien principes vormen ons ethisch kompas. Kies er een om te zien wat het betekent en waar het in ons programma terugkomt.</p>
-    <p class="statutenzin"><span data-icoon="zuil"></span><span>Deze principes staan in <a href="#statuten">onze statuten</a>. Zo beschermen we onszelf en onze leden tegen wangedrag, en stellen we ons kwetsbaar op voor controle van buitenaf. Wie ons eraan houdt, helpt ons integer te blijven.</span></p>
     <div class="principes-wrap">
       <div class="principes" id="principesRooster" role="group" aria-label="De dertien principes"></div>
-      <aside class="principe-detail" id="principeDetail" aria-live="polite"></aside>
+      <aside class="principe-detail" aria-live="polite">
+        <div class="stapel" id="principeStapel"></div>
+        <div class="seg klein-seg" id="principeLagen" role="group" aria-label="Wat wil je zien?"><button type="button" data-laag="praktijk" aria-pressed="true">In de praktijk</button><button type="button" data-laag="verder" aria-pressed="false">Verder dan de wet</button></div>
+      </aside>
     </div>
-    <details class="praktijk">
-      <summary>Wat betekenen de principes in de praktijk?</summary>
-      <p class="klein">Herkenbare situaties die tonen wat elk principe betekent. Het zijn voorbeelden, geen definitieve beleidsmaatregelen.</p>
-      <table class="praktijktabel"><thead><tr><th scope="col">Principe</th><th scope="col">Toepassing in de samenleving</th></tr></thead><tbody id="praktijkTabel"></tbody></table>
-    </details>
-    <p class="klein inspiratie">Ze zijn onder meer geïnspireerd door de oud-Egyptische Ma'at, het idee van waarheid en evenwicht, en de Griekse eudaimonia, het streven naar deugd en welzijn. Dat is een filosofisch fundament, geen geloofsovertuiging en geen voorwaarde om mee te doen. De principes vervangen geen wetgeving, mensenrechten of democratische procedures.</p>
+    <div class="voetnoten klein">
+      <p class="statutenzin"><span data-icoon="zuil"></span><span>Deze principes staan in <a href="#statuten">onze statuten</a>. Zo beschermen we onszelf en onze leden tegen wangedrag, en stellen we ons kwetsbaar op voor controle van buitenaf. Wie ons eraan houdt, helpt ons integer te blijven.</span></p>
+      <p>Ze zijn onder meer geïnspireerd door de oud-Egyptische Ma'at, het idee van waarheid en evenwicht, en de Griekse eudaimonia, het streven naar deugd en welzijn. Dat is een filosofisch fundament, geen geloofsovertuiging en geen voorwaarde om mee te doen. De principes vervangen geen wetgeving, mensenrechten of democratische procedures.</p>
+    </div>
   </div></div>
 
   <div class="band" id="verdedigen"><div class="wrap twee">
@@ -392,7 +392,7 @@
     <p>De statuten tellen dertien artikels. Kies er een om te zien wat het regelt en welke dimensie het ondersteunt.</p>
     <div class="principes-wrap">
       <div class="principes" id="stArtikels" role="group" aria-label="De dertien artikels"></div>
-      <aside class="principe-detail" id="stArtikel" aria-live="polite"></aside>
+      <aside class="principe-detail" aria-live="polite"><div class="stapel" id="stArtikel"></div></aside>
     </div>
   </div></div>
 
@@ -598,35 +598,35 @@
 <footer class="band"><div class="wrap voet">
   <div><div class="logo"><i data-logo-merk>L</i><span data-naam>Een levende democratie</span></div><p class="klein">Werktitel van een Belgische partij <span data-status>in oprichting</span>. Laatst nagekeken op <span data-actueel></span>.</p></div>
   <div><b>Pijlers</b><a href="#programma">Programma</a><a href="#teken">Teken</a><a href="#opvolging">Opvolging</a><a href="#laboratorium">Laboratorium</a></div>
-  <div><b>Open</b><a data-broncode href="#">Broncode op GitHub</a><a data-licentie href="#">Licentie (FoL)</a><a data-sjabloon href="#">Partij-starterkit</a><a href="#bronnen">Officiële bronnen</a></div>
+  <div><b>Open</b><a data-broncode href="#">Broncode op GitHub</a><a data-licentie href="#">Licentie (FoL)</a><a data-sjabloon href="#">Partij-starterkit</a><a href="#bronnen">Officiële bronnen</a><a href="design/">Ontwerp</a></div>
   <div><b>Contact</b><span data-contact>Nog geen contactadres.</span><span class="klein" data-privacy>Nog geen privacyverklaring: we verzamelen geen gegevens.</span></div>
 </div></footer>
 
 <datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261220t"></script>
-<script src="config/principes.js?v=20261220t"></script>
-<script src="config/chaos.js?v=20261220t"></script>
-<script src="config/systemen.js?v=20261220t"></script>
-<script src="config/programma.js?v=20261220t"></script>
-<script src="config/onderzoek.js?v=20261220t"></script>
-<script src="config/verkiezingen.js?v=20261220t"></script>
-<script src="config/bronnen.js?v=20261220t"></script>
-<script src="config/collectief.js?v=20261220t"></script>
-<script src="config/governance.js?v=20261220t"></script>
-<script src="config/beleidsdomeinen.js?v=20261220t"></script>
-<script src="data/gemeenten-kieskringen.js?v=20261220t"></script>
-<script src="data/fictief-geldstromen.js?v=20261220t"></script>
-<script src="data/publieke-geldstromen.js?v=20261220t"></script>
-<script src="data/fictief-bijdragen.js?v=20261220t"></script>
-<script src="js/iconen.js?v=20261220t"></script>
-<script src="js/componenten.js?v=20261220t"></script>
-<script src="js/experimenten/collectief.js?v=20261220t"></script>
-<script src="js/experimenten/geldstromen.js?v=20261220t"></script>
-<script src="js/lab/collectieve-intelligentie.js?v=20261220t"></script>
-<script src="js/opvolging/statuten.js?v=20261220t"></script>
-<script src="js/programma/beleidsmatrix.js?v=20261220t"></script>
-<script src="js/ai/chaos.js?v=20261220t"></script>
-<script src="js/app.js?v=20261220t"></script>
+<script src="config.js?v=20261221a"></script>
+<script src="config/principes.js?v=20261221a"></script>
+<script src="config/chaos.js?v=20261221a"></script>
+<script src="config/systemen.js?v=20261221a"></script>
+<script src="config/programma.js?v=20261221a"></script>
+<script src="config/onderzoek.js?v=20261221a"></script>
+<script src="config/verkiezingen.js?v=20261221a"></script>
+<script src="config/bronnen.js?v=20261221a"></script>
+<script src="config/collectief.js?v=20261221a"></script>
+<script src="config/governance.js?v=20261221a"></script>
+<script src="config/beleidsdomeinen.js?v=20261221a"></script>
+<script src="data/gemeenten-kieskringen.js?v=20261221a"></script>
+<script src="data/fictief-geldstromen.js?v=20261221a"></script>
+<script src="data/publieke-geldstromen.js?v=20261221a"></script>
+<script src="data/fictief-bijdragen.js?v=20261221a"></script>
+<script src="js/iconen.js?v=20261221a"></script>
+<script src="js/componenten.js?v=20261221a"></script>
+<script src="js/experimenten/collectief.js?v=20261221a"></script>
+<script src="js/experimenten/geldstromen.js?v=20261221a"></script>
+<script src="js/lab/collectieve-intelligentie.js?v=20261221a"></script>
+<script src="js/opvolging/statuten.js?v=20261221a"></script>
+<script src="js/programma/beleidsmatrix.js?v=20261221a"></script>
+<script src="js/ai/chaos.js?v=20261221a"></script>
+<script src="js/app.js?v=20261221a"></script>
 </body>
 </html>

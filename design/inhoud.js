@@ -427,7 +427,7 @@ const LESSEN = [
     regel: 'Een stijl met een algemene naam, bedoeld voor één plek, kleurt ongemerkt ook een andere.',
     voorval: 'De links in de donkere slotband waren donkerblauw en dus onleesbaar. Een regel .meer uit het laboratorium gold ook daar. In de voet zette .voet span een stukje tekst midden in een zin op een eigen regel.',
     les: 'Geef een stijl de naam van zijn component, of richt hem precies op zijn plek. Kijk op een donkere achtergrond altijd na of links nog te zien zijn.',
-    opgelost: '.leerkaart .meer en .voet>div>span in css/site.css.',
+    opgelost: '.leerkaart .meer en .voet>div>span in css/site.css. Later nog eens: .veld was zowel een formulierveld als de lijst van het spanningsveld; die lijst heet nu .spanningsveld.',
     principes: ['een-onderdeel-een-vorm'] },
   { id: 'rustig-op-een-scherm', label: 'Rustig op het ene scherm, druk op het andere', datum: '20 december 2026',
     regel: 'Een opmaak die op een groot scherm rust uitstraalt, kan in een smaller venster te dicht op elkaar komen.',

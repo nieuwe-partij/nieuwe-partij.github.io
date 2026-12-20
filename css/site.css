@@ -105,7 +105,8 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 @container pagina (min-width:1024px){
   .scherm{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
   /* .start: de inhoud begint bovenaan, zodat het begin binnenpiept onder de band ervoor. */
-  .scherm.start{align-content:start;padding-top:var(--s4)}
+  /* Een scherm dat bovenaan begint, wordt niet hoger dan het nodig heeft: in een hoog venster bleef het anders half leeg. */
+  .scherm.start{align-content:start;padding-top:var(--s4);min-height:min(calc(100 * var(--svh) - var(--kop,73px) - var(--sub-actief)),52rem)}
   /* .piekt: een band vult het scherm op het binnenpiepen na; de inhoud staat in het midden, met ruimte. */
   .piekt{min-height:calc(calc(100 * var(--svh)) - var(--kop,73px) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
   .scherm>.wrap,.piekt>.wrap{width:100%}
@@ -277,12 +278,13 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .vorm b{font:700 17px Figtree,sans-serif}.vorm .status{align-self:flex-start}.vorm p{margin:0;font-size:14.5px}.vorm .klein{margin-top:auto}
 .formgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,calc(4 * var(--vw)),48px);align-items:start}
 @container pagina (max-width:860px){.formgrid{grid-template-columns:minmax(0,1fr)}}
-.subtabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.subtabs{display:flex;gap:6px;margin-bottom:var(--s3);flex-wrap:wrap}
 .subtabs a{text-decoration:none;padding:9px 14px;border-radius:999px;border:1.5px solid var(--lijn);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 .subtabs a[aria-current]{background:var(--blend);border-color:transparent;color:#fff}
-.demo{border-left:4px solid var(--accent);background:var(--kaart);padding:12px 16px;border-radius:0 12px 12px 0;margin:0 0 18px;font-size:15px}
-.veld{display:grid;gap:6px;margin-bottom:16px}
-.twee-v{display:grid;grid-template-columns:1fr 1fr;gap:14px}@container pagina (max-width:480px){.twee-v{grid-template-columns:1fr}}
+.demo{border-left:4px solid var(--accent);background:var(--kaart);padding:var(--s2) var(--s3);border-radius:0 12px 12px 0;margin:0 0 var(--s3);font-size:15px}
+/* Formulierveld: label en invoer, met ruimte volgens het ritme. */
+.veld{display:grid;gap:var(--s1);margin-bottom:var(--s3)}
+.twee-v{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}@container pagina (max-width:480px){.twee-v{grid-template-columns:1fr}}
 label{font-weight:600;font-size:15px}
 input{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--lijn);background:var(--kaart);color:var(--ink);min-height:46px;width:100%}
 .fout{color:var(--accent-tekst);font-weight:500;min-height:1em}
@@ -439,7 +441,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .identiteit b{font:700 24px/1.1 Figtree,sans-serif}.identiteit span:last-child{color:var(--mute);font-size:17px}
 .veld-kop{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;font:700 15px Figtree,sans-serif;margin:18px 0 8px}
 .veld-kop span:first-child{color:var(--accent-tekst)}.veld-kop span:last-child{grid-column:3;color:var(--blauw-tekst)}
-.veld{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.spanningsveld{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
 .spanpaar{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;align-items:stretch}
 .spanpaar p{margin:0;border-radius:12px;padding:14px 16px;max-width:none}
 .spanpaar .vandaag{background:var(--zacht);border-left:4px solid var(--accent)}
@@ -448,7 +450,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .koord{display:flex;align-items:center;gap:4px;color:var(--lab-tekst)}
 .koord i{flex:1;height:2px;background:linear-gradient(90deg,var(--accent),var(--blauw))}
 .koord .ic{width:22px;height:22px}
-@container pagina (max-width:700px){.veld{gap:26px}.veld-kop{display:none}.spanpaar{grid-template-columns:minmax(0,1fr)}.koord{justify-content:center;height:28px}.koord i{max-width:40px;height:2px}
+@container pagina (max-width:700px){.spanningsveld{gap:26px}.veld-kop{display:none}.spanpaar{grid-template-columns:minmax(0,1fr)}.koord{justify-content:center;height:28px}.koord i{max-width:40px;height:2px}
   .spanpaar .vandaag::before{content:"Vandaag";display:block;font-size:13px;font-weight:600;color:var(--accent-tekst)}
   .spanpaar .richting::before{content:"Waar we naartoe willen";display:block;font-size:13px;font-weight:600;color:var(--blauw-tekst)}}
 .schalen{list-style:none;padding:0;margin:0;display:grid;gap:10px}

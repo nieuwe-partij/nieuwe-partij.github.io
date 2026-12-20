@@ -104,8 +104,10 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* principes */
 .principes-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:stretch;margin-top:var(--s3)}
 @media(max-width:900px){.principes-wrap{grid-template-columns:minmax(0,1fr)}}
-.principes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr;gap:var(--s1)}
-.principes>.principe:last-child:nth-child(3n+1){grid-column:1/-1}
+.principes{container-type:inline-size;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 2*var(--s1))/3)),1fr));grid-auto-rows:1fr;gap:var(--s1)}
+/* Het dertiende staat alleen op de laatste rij: in het midden, even groot als de andere. Drie kolommen vanaf 3×150px + 2×8px, twee vanaf 2×150px + 8px */
+@container (min-width:466px){.principes>.principe:last-child:nth-child(3n+1){grid-column:2}}
+@container (min-width:308px) and (max-width:465.98px){.principes>.principe:last-child:nth-child(2n+1){grid-column:1/-1;justify-self:center;width:calc((100% - var(--s1))/2)}}
 .principe.kort{min-height:76px;gap:var(--s1);padding:var(--s2);align-content:space-between}
 .principe.kort b{hyphens:manual;overflow-wrap:normal;font-size:15.5px;line-height:1.2}
 .principe{all:unset;box-sizing:border-box;cursor:pointer;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start;position:relative;min-height:128px}

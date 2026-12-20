@@ -85,23 +85,37 @@ function ProposalItem(v) {
 }
 
 
-/* Standaard titel, kernzin en intentie; de rest klapt open. */
-function ProgrammeCard(pp, nr) {
+/* Vlakken: binnen elk detail van een keuzevak wisselt een segmentknop (data-laag) tussen .vlak[data-vlak].
+ * Alle vlakken liggen gestapeld, dus ook hier beweegt het kader niet. */
+function Vlakken(stapel, knoppen, begin) {
+  const toon = laag => {
+    stapel.querySelectorAll('.vlak').forEach(v => v.classList.toggle('aan', v.dataset.vlak === laag));
+    knoppen.querySelectorAll('[data-laag]').forEach(b => b.setAttribute('aria-pressed', b.dataset.laag === laag));
+  };
+  knoppen.addEventListener('click', e => { const b = e.target.closest('[data-laag]'); if (b) toon(b.dataset.laag); });
+  toon(begin);
+}
+
+/* Een pijler als tegel in het keuzevak: nummer, titel en kernzin. */
+function ProgrammeTile(pp, nr) {
+  return `<button type="button" class="pijler" id="punt-${esc(pp.id)}" data-kies="${esc(pp.id)}" aria-pressed="false">
+    <span class="pnr">${nr}</span><span><b>${esc(pp.titel)}</b><span>${esc(pp.kop)}</span></span></button>`;
+}
+
+/* Het detail van een pijler: intentie vast bovenaan, daaronder twee vlakken. */
+function ProgrammeDetail(pp, nr) {
   const lijn = onderzoekslijn(pp.onderzoek);
   const voorstellen = pp.voorstellen.length
     ? pp.voorstellen.map(ProposalItem).join('') + '<p class="klein">Een ontwerpvoorstel, nog geen partijstandpunt. Juridische haalbaarheid, kostprijs en maatschappelijke impact moeten nog onderzocht worden.</p>'
     : '<p class="klein">Nog geen uitgewerkte beleidsvoorstellen. Dit is een richting, geen maatregel.</p>';
-  return `<article class="programma" id="punt-${esc(pp.id)}">
-    <header><span class="pnr">${nr}</span><div><h3>${esc(pp.titel)}</h3><p class="kop">${esc(pp.kop)}</p></div></header>
-    <p class="intentie">${esc(pp.intentie)}</p>
-    <details><summary>Uitdaging, technologie en waarborgen</summary><dl>
+  return `<div class="pijler-kop"><p class="deel">Pijler ${nr}</p><h3>${esc(pp.titel)}</h3><p class="intentie">${esc(pp.intentie)}</p>
+      ${lijn ? `<p class="lablink">${icoon('kolf')}<a href="#lijn-${esc(lijn.id)}">Naar de onderzoekslijn in het laboratorium</a><span title="${esc(STATUSSEN[lijn.status]?.uitleg)}">Stand: ${esc((STATUSSEN[lijn.status]?.label || lijn.status).toLowerCase())}</span></p>` : ''}</div>
+    <div class="vlak" data-vlak="uitdaging"><dl>
       <dt>De uitdaging</dt><dd>${esc(pp.uitdaging)}</dd>
       <dt>Wat technologie en AI kunnen doen</dt><dd>${esc(pp.technologie)}</dd>
       <dt>Menselijke waarborgen</dt><dd>${esc(pp.waarborgen)}</dd>
-    </dl><div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div></details>
-    <details><summary>Eerste ontwerpvoorstel${pp.voorstellen.length ? `: ${esc(pp.voorstellen[0].titel)}` : ''}</summary>${voorstellen}</details>
-    ${lijn ? `<a class="lablink" href="#lijn-${esc(lijn.id)}">${icoon('kolf')}Onderzoekslijn in het laboratorium: ${esc(lijn.titel)} ${StatusIndicator(lijn.status)}</a>` : ''}
-  </article>`;
+    </dl><div class="chips" aria-label="Verbonden principes">${pp.principes.map(PrincipleChip).join('')}</div></div>
+    <div class="vlak" data-vlak="voorstel">${voorstellen}</div>`;
 }
 
 /*

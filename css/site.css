@@ -127,7 +127,8 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .stapel{display:grid;flex:1}.stapel>*{grid-area:1/1}
 .stapel>.laag{visibility:hidden}.stapel>.laag.aan{visibility:visible}
 #principeStapel>.laag{display:grid;grid-template-rows:auto auto 1fr}
-#principeStapel .vlak{grid-area:3/1;visibility:hidden}#principeStapel>.laag.aan>.vlak.aan{visibility:visible}
+#principeStapel .vlak{grid-area:3/1}
+.stapel .vlak{visibility:hidden}.stapel>.laag.aan>.vlak.aan{visibility:visible}
 .principe-detail .ic{width:40px;height:40px;color:var(--kleur-tekst)}
 .principe-detail h3{font-size:28px;font-weight:700}
 #principeStapel .kop-ic{margin-bottom:var(--s1)}#principeStapel .kop-ic .ic{width:36px;height:36px}
@@ -148,21 +149,28 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .welniet li{font-size:15px;font-weight:500}
 .welniet{gap:var(--s1) var(--s3)}
 .welniet .niet{color:var(--mute);text-decoration:line-through}
-.programmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
-@media(max-width:420px){.programmas{grid-template-columns:minmax(0,1fr)}}
-.programma{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3) clamp(var(--s3),3vw,var(--s4));display:flex;flex-direction:column;gap:var(--s2)}
-.programma header{display:flex;gap:14px;align-items:flex-start}
+/* Pijlers: zes tegels naast elkaar en één vast vak eronder (keuzevak). */
+.pijlers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s3)}
+.pijler{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:var(--s2);align-items:flex-start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:var(--s2) var(--s3)}
+.pijler:hover{border-color:var(--kleur-tekst)}.pijler:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pijler b{display:block;font:700 17px/1.25 Figtree,sans-serif}.pijler span>span{font-size:14px;color:var(--mute)}
+.pijler.gekozen{background:var(--blend);border-color:transparent;color:#fff}.pijler.gekozen .pnr,.pijler.gekozen span>span{color:rgb(255 255 255/.85)}
 /* Nummers en ondertitels zijn neutraal: kleur blijft voor wat verschilt. */
-.programma .pnr,.onderzoek .pnr,.observatorium .pnr,.dimensie .pnr{flex:none;min-width:1.4em;font:600 22px/1.2 Figtree,sans-serif;color:var(--mute)}
-.programma h3{margin:0;font-size:22px}
-.programma .kop,.dimensie .kop,.principe-detail .kop{margin:2px 0 0;color:var(--mute);font-weight:500}
-.programma .intentie{margin:0}.programma dl{margin:0 0 8px}.programma dt{font-weight:600;font-size:14px;color:var(--mute);margin-top:10px}.programma dd{margin:2px 0 0}
-.programma details{border-top:1px solid var(--lijn);padding-top:10px}.programma summary{cursor:pointer;font-weight:600;min-height:32px}
+.pijler .pnr,.onderzoek .pnr,.observatorium .pnr,.dimensie .pnr{flex:none;min-width:1.4em;font:600 22px/1.2 Figtree,sans-serif;color:var(--mute)}
+.dimensie .kop,.principe-detail .kop{margin:2px 0 0;color:var(--mute);font-weight:500}
+.pijler-detail{position:relative;margin-top:var(--s2);background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s4)}
+.pijler-detail .laag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s2) var(--s5)}
+.pijler-detail .vlak{grid-area:1/2}.pijler-kop{grid-area:1/1;padding-bottom:var(--s6)}
+.pijler-kop h3{font-size:24px;font-weight:700}.pijler-kop .intentie{margin:0 0 var(--s3)}
+.pijler-detail .klein-seg{position:absolute;left:var(--s4);bottom:var(--s4)}
+.pijler-detail dl{margin:0 0 var(--s2)}.pijler-detail dt{font-weight:600;font-size:14px;color:var(--mute);margin-top:var(--s2)}.pijler-detail dt:first-child{margin-top:0}.pijler-detail dd{margin:2px 0 0}
+@media(max-width:820px){.pijlers{grid-template-columns:minmax(0,1fr)}.pijler-detail{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s3)}.pijler-detail .klein-seg{position:static;order:-1}
+  .pijler-detail .laag{grid-template-columns:minmax(0,1fr)}.pijler-detail .vlak{grid-area:2/1}.pijler-kop{padding-bottom:0}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;font:500 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--lijn);background:var(--zacht);color:inherit;cursor:pointer;min-height:36px}
 .chip .ic{width:16px;height:16px;color:var(--kleur-tekst)}.chip:hover{border-color:var(--kleur-tekst)}
-.lablink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--lab-tekst);font-weight:500;margin-top:auto}
-.lablink .ic{width:18px;height:18px}
+.lablink{display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap;font-size:14.5px;color:var(--lab-tekst);font-weight:500;margin:0}
+.lablink .ic{width:18px;height:18px}.lablink span{color:var(--mute);font-weight:400}
 .spanningen{margin-top:40px}
 .spanning-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .spanning{border-top:1px solid var(--lijn);padding:var(--s2) 0}
@@ -449,8 +457,8 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 @media(prefers-reduced-motion:reduce){.portaal{transition:none}.portaal:hover{transform:none}}
 
 /* ---------- Programma: ontwerpvoorstellen en ondersteunende systemen ---------- */
-.programma .voorstel{display:grid;gap:8px;margin-top:8px}.programma .voorstel p{margin:0}
-.programma .voorstel ul{margin:0;padding-left:1.1em;font-size:15px}
+.pijler-detail .voorstel{display:grid;gap:8px;margin-top:8px}.pijler-detail .voorstel p{margin:0}
+.pijler-detail .voorstel ul{margin:0;padding-left:1.1em;font-size:15px}
 .s-ontwerp{color:var(--blauw-tekst)}
 .systeem{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--lijn);background:var(--zacht)}
 .systeem .ic{width:17px;height:17px;color:var(--blauw-tekst)}

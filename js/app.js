@@ -87,7 +87,7 @@ const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n)
 
 /* ---------- 3. Programma ---------- */
 /* Principes als keuzevak; daarbinnen wisselt "In de praktijk" met "Verder dan de wet". */
-let gekozenPrincipe = PRINCIPES[0].id, principeLaag = 'praktijk';
+let gekozenPrincipe = PRINCIPES[0].id;
 function PrincipleDetail(p) {
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
   const v = p.verderDanDeWet;
@@ -105,11 +105,8 @@ function PrincipleDetail(p) {
       <p class="klein">Een eerste interpretatie, geen bewijs van wettelijke conformiteit. <a href="#ai-ontplooiing">Waarom verder dan de wet?</a></p>` : ''}</div>`;
 }
 const toonPrincipe = Keuzevak($('principesRooster'), $('principeStapel'), PRINCIPES, p => p.id, p => PrincipleCard(p, false), PrincipleDetail, id => kiesPrincipe(id, false));
-function tekenPrincipes() {
-  toonPrincipe(gekozenPrincipe);
-  alle('#principeStapel .vlak').forEach(v => v.classList.toggle('aan', v.dataset.vlak === principeLaag));
-  alle('#principeLagen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.laag === principeLaag));
-}
+const tekenPrincipes = () => toonPrincipe(gekozenPrincipe);
+Vlakken($('principeStapel'), $('principeLagen'), 'praktijk');
 function kiesPrincipe(id, scroll) {
   gekozenPrincipe = id;
   tekenPrincipes();
@@ -119,11 +116,16 @@ function kiesPrincipe(id, scroll) {
     $('principes').scrollIntoView();
   }
 }
-$('principeLagen').addEventListener('click', e => { const b = e.target.closest('[data-laag]'); if (b) { principeLaag = b.dataset.laag; tekenPrincipes(); } });
 document.addEventListener('click', e => { const c = e.target.closest('.chip[data-principe]'); if (c) kiesPrincipe(c.dataset.principe, true); });
 tekenPrincipes();
 $('verdedigLijst').innerHTML = VERDEDIGEN.map(v => `<li>${icoon('vink')}<a href="${esc(v.waar)}">${esc(v.tekst)}</a></li>`).join('');
-$('programmaLijst').innerHTML = PROGRAMMA.map((pp, i) => ProgrammeCard(pp, i + 1)).join('');
+/* Pijlers als keuzevak; een adres als #punt-open-bestuur kiest die pijler. */
+const nrVan = pp => PROGRAMMA.indexOf(pp) + 1;
+const toonPijler = Keuzevak($('pijlerRooster'), $('pijlerStapel'), PROGRAMMA, pp => pp.id, pp => ProgrammeTile(pp, nrVan(pp)), pp => ProgrammeDetail(pp, nrVan(pp)), id => toonPijler(id));
+Vlakken($('pijlerStapel'), $('pijlerLagen'), 'uitdaging');
+const pijlerUitAdres = () => { const m = location.hash.match(/^#punt-(.+)$/); toonPijler(m && PROGRAMMA.some(pp => pp.id === m[1]) ? m[1] : PROGRAMMA[0].id); };
+addEventListener('hashchange', pijlerUitAdres);
+pijlerUitAdres();
 $('spanningen').innerHTML = SPANNINGEN.map(([a, b, t, link]) => `<div class="spanning"><div class="paar"><span>${esc(a)}</span><i></i><span>${esc(b)}</span></div><p>${esc(t)}${link ? ` <a href="${esc(link)}">Hoe we dat binden</a>` : ''}</p></div>`).join('');
 
 function tekenHero() {

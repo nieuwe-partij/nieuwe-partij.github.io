@@ -60,7 +60,6 @@ figure{margin:0}
 .pic .kant{position:absolute;left:10px;top:10px;font:600 13px Inter,sans-serif;color:#fff;padding:2px 10px;border-radius:999px}
 .ai .kant{background:#1f6a9e}.echt .kant{background:#8a5532}
 .vraag{display:grid;place-items:center;background:#123a55;color:#8cc4ee;font:800 clamp(64px,9vw,112px)/1 Figtree,sans-serif}
-.leeg{display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);font-size:15px;border:1.5px dashed var(--lijn);background:transparent}
 figcaption{margin-top:8px;font-size:15px;line-height:1.45}
 figcaption b{font-weight:600}
 figcaption small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
@@ -149,7 +148,17 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </section>
 
-<footer class="band zacht">
+<section class="band zacht">
+<div class="wrap twee">
+<div><h2>Geïnspireerd door Lehti</h2></div>
+<div>
+<p>Dit storyboard volgt de video van <a href="https://lehti.ai/">Lehti AI</a>, over bosbeheer met AI. Hun boodschap vonden we zo mooi dat we er onze eigen variant van gemaakt hebben: dezelfde opbouw en hetzelfde ritme, met ons eigen verhaal over democratie.</p>
+<p class="klein">Van een bos dat over generaties groeit naar een democratie die dat ook doet. Met dank aan Lehti.</p>
+</div>
+</div>
+</section>
+
+<footer class="band">
 <div class="wrap">Ondertitels: <a href="https://nieuwe-partij.github.io/docs/video/levende-democratie-samen.nl.vtt">levende-democratie-samen.nl.vtt</a>. Een partij in oprichting: nog geen kandidaten, nog niet geregistreerd.</div>
 </footer>
 
@@ -172,6 +181,7 @@ const B={
 'kompas':['Kompas in de hand','Sneha G Gupta','CC BY-SA 4.0','Handheld_compass_with_a_magnetic_needle.jpg'],
 'handtekening':['Pen bij een handtekening','Blogtrepreneur','CC BY 2.0','Legal_Contract_%26_Signature_-_Warm_Tones.jpg'],
 'stemcomputer-leuven':['Stemcomputer in Leuven, 2024','PJ Geest','CC BY-SA 4.0','Stemmen_Leuven_verkiezingen_2024.jpg'],
+'burgerpanel':['Burgerpanel, Belgisch EU-voorzitterschap 2024','Belgian Presidency of the Council of the EU 2024','CC BY 2.0','BeEU_citizen_panel_(24-25-02-2024)_-_IMG_6432copy_(53555510353).jpg'],
 'markt-avond':['De Markt in Brugge bij avond','Steven Lek','CC BY-SA 4.0','Grote_Markt_Bruges_2015.jpg']
 };
 /* Referenties: AI en digitale democratie in de echte wereld. */
@@ -199,7 +209,7 @@ const S=[
 {t:70.375,k:'beide',a:4,ai:null,echt:'sint-janshospitaal',refs:['twin'],tekst:'Van één ervaring naar het systeem. Van de begroting tot de zorg rond een geboorte.',beeld:'Een zoom van één punt naar het hele veld, daarna een begroting, een kraamgang, een wieg.',kader:'Animatie → totaal',cam:'Uitzoom in het veld, dan drie korte vaste shots.',geluid:'Muziek opent zich.',let:'Kraamzorg: lege ruimtes en objecten, geen patiënten.'},
 {t:78.375,k:'beide',a:1,ai:null,echt:'code',refs:['concordia'],tekst:'Alles in open broncode. Iedereen kan het nalezen, en tegenspreken.',beeld:'Een cursor typt een opmerking in de repo. Daarna een pen die een uitgeprinte tekst annoteert.',kader:'Detail · scherm en pen',cam:'Dicht op scherm en papier.',geluid:'Toetsen, dan een pen op papier.'},
 {t:86.375,k:'veld',a:4,ai:null,aiVraag:['ccai'],echt:'kompas',refs:[],tekst:'Dertien principes als kompas. De invulling groeit met wie meedenkt.',beeld:'De drie ringen: principes in het midden, de invulling buitenaan. Nieuwe punten groeien aan de rand.',kader:'Animatie · geheel',cam:'Vast kader, de buitenrand groeit.',geluid:'Toon op zijn breedst.'},
-{t:94.375,k:'beide',a:3,ai:null,aiVraag:['habermas','vtaiwan'],echt:null,refs:[],tekst:'AI bereidt voor. Mensen beslissen. Afwijkende stemmen verdwijnen niet.',beeld:'Een gesprek rond een tafel in een buurthuis. Iemand steekt de hand op en wordt gehoord.',kader:'Halftotaal · groep',cam:'Rond de tafel, ooghoogte, de opgestoken hand scherp.',geluid:'Stemmen in de zaal, één stem valt op.'},
+{t:94.375,k:'beide',a:3,ai:null,aiVraag:['habermas','vtaiwan'],echt:'burgerpanel',refs:[],tekst:'AI bereidt voor. Mensen beslissen. Afwijkende stemmen verdwijnen niet.',beeld:'Een gesprek rond een tafel in een buurthuis. Iemand steekt de hand op en wordt gehoord.',kader:'Halftotaal · groep',cam:'Rond de tafel, ooghoogte, de opgestoken hand scherp.',geluid:'Stemmen in de zaal, één stem valt op.'},
 {t:102.458,k:'beide',a:4,ai:'stemcomputer-leuven',echt:'handtekening',refs:['digitaal'],tekst:'Een nieuwe partij, nog in oprichting. Help ons op het stembiljet.',beeld:'Een hand die tekent. De kaart van België met de kieskringen kleurt één voor één in.',kader:'Detail → kaart',cam:'Detail van de hand, dan de kaart vast.',geluid:'Muziek bouwt op.',let:'Martine en itsme naspelen; geen echte gegevens in beeld.'},
 {t:110.458,k:'beide',a:5,ai:null,aiVraag:['brugge'],echt:'markt-avond',refs:[],tekst:'Een levende democratie. Jouw ervaring. Jouw stem. Jouw beslissing.',beeld:'Terug naar het plein van de opening, nu in avondlicht en met meer mensen. Het veld vervaagt naar het logo.',kader:'Totaal · avond',cam:'Zelfde standpunt als shot 1.',geluid:'Avondgeluiden, muziek sluit af.'}
 ];
@@ -224,10 +234,10 @@ const fig=(soort,k,i,s)=>{
   if(k) return `<figure class="${soort}"><div class="pic"><img src="${src(k)}" alt="${B[k][0]}" loading="lazy"><span class="kant">${soort==='ai'?'Digitaal':'Echte wereld'}</span></div><figcaption><b>${B[k][0]}</b>${credit(k)}</figcaption></figure>`;
   if(soort==='ai'&&s.aiVraag){const links=s.aiVraag.map(r=>`<b><a href="${R[r][1]}">${R[r][0]}</a></b>`).join('<br>');return `<figure class="ai"><div class="pic vraag" aria-hidden="true">?</div><figcaption>${links||'<b>Nog te zoeken</b>'}<small>${links?'Digitaal equivalent nog in te vullen':'Een echt digitaal of AI-equivalent'}</small></figcaption></figure>`;}
   if(soort==='ai') return `<figure class="ai"><div class="pic">${veldPic(i)}<span class="kant">Het veld</span></div><figcaption><b>Onze eigen animatie</b><small>Warme punten zijn mensen, blauwe zijn AI</small></figcaption></figure>`;
-  return `<figure class="echt"><div class="pic leeg">Zelf te filmen: een gesprek in een buurthuis</div><figcaption><b>Nog geen beeld</b><small>Geen vrij beeld gevonden dat klopt</small></figcaption></figure>`;
+  return '';
 };
 
-document.getElementById('balk').innerHTML=S.map((s,i)=>{const k=s.echt||s.ai||'markt-brugge';return `<a href="#shot-${i+1}" style="flex:${dur(i).toFixed(2)};background-image:url('${src(k)}')" title="${mmss(s.t)} · ${s.kader}"><b>${i+1}</b><span>${mmss(s.t)}</span></a>`;}).join('');
+document.getElementById('balk').innerHTML=S.map((s,i)=>{const k=s.echt||s.ai;return `<a href="#shot-${i+1}" style="flex:${dur(i).toFixed(2)};background-image:url('${src(k)}')" title="${mmss(s.t)} · ${s.kader}"><b>${i+1}</b><span>${mmss(s.t)}</span></a>`;}).join('');
 
 document.getElementById('shots').innerHTML=S.map((s,i)=>{
   const d=dur(i);

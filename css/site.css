@@ -191,17 +191,19 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .statutenzin .ic{width:18px;height:18px;color:var(--mute);margin-top:3px}
 
 /* AI-kader en programma */
-.ai-kader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 40px;margin:var(--s2) 0 var(--s4)}
-@media(max-width:820px){.ai-kader{grid-template-columns:minmax(0,1fr)}}
+.ai-kader{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:var(--s3) var(--s5);margin:var(--s2) 0 var(--s4)}
+/* Onder 1200px: eerst de vraag, dan de twee lijsten over de volle breedte, zodat geen item hoeft te breken. */
+@media(max-width:1200px){.ai-kader{grid-template-columns:minmax(0,1fr)}}
 /* Wel en niet: twee kolommen met een label, één item per rij onder een dunne lijn. Wat nooit gebeurt, staat rustig grijs,
    met een streepje ervoor; geen doorhaling, want die leest als geschrapt. */
-.welniet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);align-content:start}
+.welniet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s3) var(--s4);align-content:start}
 @media(max-width:560px){.welniet{grid-template-columns:minmax(0,1fr)}}
 .welniet h4{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 var(--s1)}
 .welniet ul{list-style:none;margin:0;padding:0}
-.welniet li{display:grid;grid-template-columns:18px 1fr;gap:var(--s1);align-items:center;border-top:1px solid var(--lijn);padding:var(--s1) 0;font-weight:500}
-.welniet .wel .ic{width:16px;height:16px;color:var(--kleur-tekst)}
-.welniet .niet li{color:var(--mute)}.welniet .niet li::before{content:"";width:10px;height:1.5px;background:currentColor;justify-self:center}
+.welniet li{display:grid;grid-template-columns:18px 1fr;gap:var(--s1);align-items:start;border-top:1px solid var(--lijn);padding:var(--s1) 0;font-weight:500}
+/* Het teken staat naast de eerste regel, ook als een item over twee regels loopt. */
+.welniet .wel .ic{width:16px;height:16px;color:var(--kleur-tekst);margin-top:.3em}
+.welniet .niet li{color:var(--mute)}.welniet .niet li::before{content:"";width:10px;height:1.5px;background:currentColor;justify-self:center;margin-top:.8em}
 /* Pijlers: zes tegels naast elkaar en één vast vak eronder (keuzevak). */
 .pijlers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s3)}
 .pijler{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:var(--s2);align-items:flex-start;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:14px;padding:var(--s2) var(--s3)}

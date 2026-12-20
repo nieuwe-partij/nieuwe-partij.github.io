@@ -126,8 +126,29 @@ document.addEventListener('click', e => {
   glijd(doel);
 });
 
+/* Slot: zoals op de site wordt elke pagina naar het einde toe donkerder. Eerst een donkere slotband
+ * met drie wegen verder, dan een nog donkerdere voet (gedraging Afronden, component Slot). */
+const SLOT = [
+  ['../#programma', 'boek', 'Terug naar de site', 'Zie hoe deze principes, patronen en schrijfregels er op de site uitzien.', 'Naar het programma'],
+  ['lessen.html', 'lamp', 'Wat we leerden', 'Waar we op botsten en waar het nu is opgelost, zodat we er niet opnieuw op botsen.', 'Naar de geleerde lessen'],
+  ['https://github.com/nieuwe-partij/nieuwe-partij.github.io/tree/main/design', 'link', 'Alles is open', 'De woorden staan in inhoud.js, de weergave in ontwerp.js. Iedereen kan meelezen en voorstellen doen.', 'Naar de broncode'],
+];
+function Slot() {
+  const ontwerp = ['principe', 'gedraging', 'component', 'schrijfregel', 'les', 'hefboom'].map(s => `<a href="${SOORTEN[s].pagina}">${esc(SOORTEN[s].meervoud)}</a>`).join('');
+  document.querySelector('main').insertAdjacentHTML('afterend', `<div class="band donker"><div class="wrap">
+    <h2>Waar wil je verder?</h2>
+    <div class="drie">${SLOT.map(([href, ic, titel, tekst, meer]) => `<a class="leerkaart" href="${href}">${icoon(ic)}<h3>${esc(titel)}</h3><p>${esc(tekst)}</p><span class="meer">${esc(meer)}</span></a>`).join('')}</div>
+  </div></div>
+  <footer class="band"><div class="wrap voet">
+    <div><div class="logo"><i><img src="../img/logo.svg" alt=""></i><span>Een levende democratie</span></div><p class="klein">Het ontwerp van een Belgische partij in oprichting. Deze pagina's zijn ook onze proefomgeving.</p></div>
+    <div><b>Ontwerp</b><a href="./">Het portaal</a>${ontwerp}</div>
+    <div><b>De site</b><a href="../#programma">Programma</a><a href="../#teken">Teken</a><a href="../#opvolging">Opvolging</a><a href="../#laboratorium">Laboratorium</a></div>
+  </div></footer>`);
+}
+
 if (pagina === 'portaal') Portaal();
 else if (pagina.startsWith('lijst:')) Lijst(pagina.slice(6));
 else if (pagina === 'deur') { Deur(); addEventListener('hashchange', Deur); }
+Slot();
 document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });
 }

@@ -172,7 +172,7 @@ const COMPONENTEN = [
       ['Links die je ziet', 'Wit en onderstreept, met een pijltje. Nooit de kleur van een lichte pagina op een donkere achtergrond.']],
     wanneer: 'Het einde van een pagina die de lezer verder wil laten gaan.',
     beweging: 'Alleen een lichtere achtergrond bij aanwijzen.',
-    waar: 'Programma › Hoe blijven we leren en verbeteren?',
+    waar: 'Programma › Hoe blijven we leren en verbeteren?; onderaan elke ontwerppagina (design/ontwerp.js: Slot).',
     proef: '' },
   { id: 'doorgang', label: 'Doorgang', status: 'nieuw',
     wat: 'Een lichte link rechts onder een sectie, met een pijltje en een korte uitleg die verschijnt wanneer je erop wijst.',

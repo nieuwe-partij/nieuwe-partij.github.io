@@ -4,7 +4,6 @@
  * Los van de partijfunctionaliteit; leest enkel config, data en componenten.
  */
 {
-const $ = id => document.getElementById(id);
 
 const PUNTEN_MET_DATA = Object.keys(BIJDRAGEN);
 let cPunt = PUNTEN_MET_DATA[0];
@@ -53,7 +52,7 @@ function tekenCollectief() {
     const status = toets.length ? `${toets.length - spanningen.length} steunt, ${spanningen.length} spanning` : 'nog niet getoetst';
     return `<article class="cluster ${g.minderheid ? 'minderheid' : ''} ${eigenItems.length ? 'met-eigen' : ''} ${isNieuw ? 'nieuw' : ''}">
       <header><h3>${esc(g.titel)}</h3><span class="klein">${n} ${n === 1 ? 'bijdrage' : 'bijdragen'}</span></header>
-      <span class="balk"><i style="width:${(n / max) * 100}%"></i></span>
+      ${Balk(n, max)}
       <p class="toetsstatus klein">Toetsing, vooraf geschreven: ${status}</p>
       ${g.minderheid ? '<p class="minder">Minderheidsstandpunt: blijft zichtbaar, ook als weinig mensen het delen.</p>' : ''}
       ${isNieuw ? '<p class="minder">Past bij geen bestaande groep. Een mens bekijkt of dit een nieuwe groep wordt.</p>' : ''}

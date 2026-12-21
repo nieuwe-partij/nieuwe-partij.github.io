@@ -4,7 +4,6 @@
  * een eigen, deelbaar adres heeft. Alle tekeningen gebruiken dezelfde grammatica: veld, kern, spiraal.
  */
 {
-const $ = id => document.getElementById(id);
 const C = CHAOS;
 const f = n => n.toFixed(1);
 const GOUD = 137.508 * Math.PI / 180;

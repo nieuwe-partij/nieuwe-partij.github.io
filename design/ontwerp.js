@@ -4,17 +4,7 @@
  * Geen gedrag buiten weergave.
  */
 {
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nr = i => String(i + 1).padStart(2, '0');
-/* Een aantal in woorden: vierentwintig, drieëntwintig. Boven de honderd blijft het een getal. */
-const EENHEDEN = ['', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien', 'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien'];
-const TIENTALLEN = ['', '', 'twintig', 'dertig', 'veertig', 'vijftig', 'zestig', 'zeventig', 'tachtig', 'negentig'];
-function telwoord(n) {
-  if (n < 20) return EENHEDEN[n] || String(n);
-  if (n >= 100) return String(n);
-  const e = EENHEDEN[n % 10], t = TIENTALLEN[Math.floor(n / 10)];
-  return e ? `${e}${e.endsWith('e') ? 'ë' : 'e'}n${t}` : t;
-}
+/* esc, nr, telwoord en vulIconen komen uit js/basis.js. */
 /* Tellingen worden nooit met de hand geschreven: {N} of {n} is het aantal van de eigen soort, {N:soort} dat van een andere. */
 const tel = (tekst, eigen) => tekst && tekst.replace(/\{([Nn])(?::(\w+))?\}/g, (_, h, soort) => {
   const w = telwoord(SOORTEN[soort || eigen].lijst.length);
@@ -105,8 +95,8 @@ function Portaal() {
   inhoud.innerHTML = tel(inhoud.innerHTML);
   const secties = [...inhoud.querySelectorAll('[data-sectie]')];
   const kop = inhoud.querySelector('[data-kop]');
-  inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
-    <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
+  inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${nr(i, 0)}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
+    <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${nr(i, 0)}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Trap(e.dataset.deuren); });
   /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
    * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 5.5625rem). */
@@ -176,5 +166,5 @@ else if (pagina.startsWith('lijst:')) Lijst(pagina.slice(6));
 else if (pagina === 'deur') { Deur(); addEventListener('hashchange', Deur); }
 Slot();
 Dank();  // na Slot(), zodat de dank tussen de inhoud en het slot komt
-document.querySelectorAll('[data-icoon]').forEach(e => { e.outerHTML = icoon(e.dataset.icoon); });
+vulIconen();
 }

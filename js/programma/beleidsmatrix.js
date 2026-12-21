@@ -5,7 +5,6 @@
  * Leest config/programma.js, config/beleidsdomeinen.js en config/systemen.js.
  */
 {
-const $ = id => document.getElementById(id);
 const sleutel = (p, d) => `${p}|${d}`;
 let gekozen = sleutel('slagkrachtige-overheid', 'onderwijs');  // start bij het uitgewerkte voorbeeld
 

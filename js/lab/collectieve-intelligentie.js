@@ -3,7 +3,6 @@
  * Tekent de inhoud uit config/collectief.js. Geen gedrag buiten weergave.
  */
 {
-const $ = id => document.getElementById(id);
 const C = COLLECTIEF;
 
 $('ciKop').textContent = C.kop;

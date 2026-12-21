@@ -3,7 +3,6 @@
  * de Constellatie; de principes zelf blijven in config/principes.js.
  */
 {
-const $ = id => document.getElementById(id);
 const O = ONTHAAL;
 const alinea = t => `<p>${esc(t)}</p>`;
 const mail = PARTIJ.contact ? 'mailto:' + PARTIJ.contact : null;
@@ -54,7 +53,7 @@ $('wAanpak').innerHTML = O.aanpak.map(([ic, titel, tekst]) => `<li>${icoon(ic)}<
  *    een moment dat niet langer is, staat er ook helemaal, want het past in dezelfde rij. Een langer moment toont
  *    zijn eerste alinea's (tot BEGIN woorden, minstens één) en een Lees verder, dat het hele moment in een venster
  *    opent: zo blijft de rij even hoog en verspringt er niets (principe Het kader staat stil). */
-const v = O.verhaal, n = v.shots.length, nr = i => String(i + 1).padStart(2, '0');
+const v = O.verhaal, n = v.shots.length;
 const woorden = t => t.trim().split(/\s+/).length, lengte = m => woorden(m.tekst.join(' '));
 const VOLLEDIG = Math.max(...v.mijn.slice(0, 2).map(lengte)), BEGIN = 50;
 const begin = tekst => { let som = 0; return tekst.filter((t, j) => (som += woorden(t)) <= BEGIN || j === 0); };

@@ -13,7 +13,7 @@
  */
 const CONSTELLATIE_VIEWBOX = '-300 -215 600 440';
 function Constellatie(systemen, { adres = s => `#ai-${s.id}`, midden = 'chaOS' } = {}) {
-  const f = n => n.toFixed(1), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const f = n => n.toFixed(1);  // esc komt uit js/basis.js
   const R = 150, cirkel = 36, marge = 6, GOUD = 137.508 * Math.PI / 180;
   const pos = systemen.map((s, i) => { const h = -Math.PI / 2 + i * 2 * Math.PI / 5; return { s, x: R * Math.cos(h), y: R * Math.sin(h) }; });
   /* Een lijn begint en eindigt net buiten de cirkels. */

@@ -2,16 +2,7 @@
  * Herbruikbare componenten: functies die gegevens omzetten in HTML.
  * Alle tekst uit de configuratie gaat door esc(), ook al schrijven we die zelf.
  */
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = n => Number(n).toLocaleString('nl-BE');
-const euro = n => n == null ? null : '€ ' + (n >= 1e6 ? (n / 1e6).toLocaleString('nl-BE', { maximumFractionDigits: 2 }) + ' mln' : fmt(n));
-
-/* 'JJJJ-MM-DD' als lokale datum, niet als UTC. */
-function datum(iso) {
-  if (!iso) return null;
-  const [j, m, d] = iso.split('-').map(Number);
-  return new Date(j, m - 1, d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
-}
+/* esc, fmt, euro, datum en Balk staan in js/basis.js, gedeeld met het ontwerpportaal en het labo. */
 
 const principe = id => PRINCIPES.find(p => p.id === id);
 const programmapunt = id => PROGRAMMA.find(p => p.id === id);
@@ -110,10 +101,9 @@ function Gemeentekeuze(veld, bij = () => '') {
 
 function ProgressIndicator({ label, waarde, doel, sleutel, gekozen }) {
   const nvt = !doel;
-  const pct = nvt ? 0 : Math.min(100, (waarde / doel) * 100);
   const tekst = nvt ? 'n.v.t.' : `${fmt(waarde)} / ${fmt(doel)}`;
   return `<div class="voortgang ${nvt ? 'nvt' : ''} ${waarde >= doel && !nvt ? 'gehaald' : ''} ${gekozen ? 'gekozen' : ''}" data-k="${esc(sleutel)}" role="button" tabindex="0" aria-label="${esc(label)}: ${esc(tekst)}">
-    <span>${esc(label)}</span><span class="balk"><i style="width:${pct}%"></i></span><span class="getal">${esc(tekst)}</span></div>`;
+    <span>${esc(label)}</span>${Balk(nvt ? 0 : waarde, doel)}<span class="getal">${esc(tekst)}</span></div>`;
 }
 
 function PrincipleChip(id) {

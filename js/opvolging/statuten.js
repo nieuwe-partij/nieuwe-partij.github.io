@@ -3,7 +3,6 @@
  * Tekent de inhoud uit config/governance.js. Geen gedrag buiten weergave en de keuze van een artikel.
  */
 {
-const $ = id => document.getElementById(id);
 const S = STATUTEN;
 const dimensie = id => S.dimensies.find(d => d.id === id);
 

@@ -3,17 +3,10 @@
  * Alle inhoud komt uit config.js, config/*.js en data/*.js.
  */
 {
-const $ = id => document.getElementById(id);
 const alle = sel => document.querySelectorAll(sel);
 
 /* ---------- 1. Identiteit ---------- */
-const root = document.documentElement.style;
-root.setProperty('--kleur', PARTIJ.kleur);
-root.setProperty('--accent', PARTIJ.accent);
-root.setProperty('--blauw', PARTIJ.blauw);
-root.setProperty('--lab', PARTIJ.labKleur);
-document.title = PARTIJ.naam;
-alle('[data-naam]').forEach(e => e.textContent = PARTIJ.naam);
+pasIdentiteitToe(PARTIJ);
 alle('[data-status]').forEach(e => e.textContent = e.closest('.badge') ? 'Partij ' + PARTIJ.status : PARTIJ.status);
 alle('[data-motto]').forEach(e => e.textContent = PARTIJ.motto);
 alle('[data-actueel]').forEach(e => e.textContent = datum(PARTIJ.laatsteActualisatie));
@@ -32,7 +25,6 @@ alle('[data-bewijs]').forEach(e => { e.outerHTML = EvidenceReference(e.dataset.b
 alle('[data-broncode]').forEach(e => e.href = TECHNIEK.broncode);
 alle('[data-licentie]').forEach(e => e.href = TECHNIEK.licentie);
 alle('[data-sjabloon]').forEach(e => e.href = TECHNIEK.sjabloon);
-const vulIconen = () => alle('[data-icoon]:empty').forEach(e => e.innerHTML = icoon(e.dataset.icoon));
 vulIconen();
 
 /* Spiraalmotief: een gulden spiraal als achtergrond van de hero. */
@@ -155,7 +147,7 @@ function kkPaneel(el, k) {
   const html = !k ? `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`
     : `<span class="klein">Jouw kieskring</span><h2>${esc(KK[k].n)}</h2>
     <span class="groot">${fmt(g)}</span><span>handtekeningen nodig voor de Kamer</span>
-    <span class="balk" style="margin:14px 0"><i style="width:${Math.min(100, t / g * 100)}%"></i></span>
+    ${Balk(t, g, 'ruim')}
     <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : metMartine('Onze lijst staat nog niet in Martine.')}</p>`;
   if (eerst) el.innerHTML = html; else ademWissel(el, () => { el.innerHTML = html; });
 }

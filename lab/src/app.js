@@ -18,10 +18,8 @@ import blueprint from './views/blueprint.js';
 
 const VIEWS = [ontdek, uitdagingen, denkMee, beleidslab, publiekGeld, observatorium, principes, doeMee, governance, blueprint];
 
-const P = partij(), root = document.documentElement.style;
-[['--kleur', P.kleur], ['--blauw', P.blauw], ['--accent', P.accent], ['--lab', P.labKleur]].forEach(([k, v]) => v && root.setProperty(k, v));
-document.title = `Labo · ${P.naam}`;
-document.querySelectorAll('[data-naam]').forEach(e => { e.textContent = P.naam; });
+const P = partij();
+basis.pasIdentiteitToe(P, `Labo · ${P.naam}`);
 
 const main = document.getElementById('inhoud');
 main.innerHTML = elk(VIEWS, v => `<section class="view lab" id="${esc(v.id)}" aria-label="${esc(v.titel)}"></section>`);

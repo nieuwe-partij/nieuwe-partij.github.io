@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 
 /* De gedeelde klassieke scripts van de partijsite laden, zoals de browser ze als globale waarden ziet. */
 const laad = (pad, naam) => new Function(`${readFileSync(new URL(pad, import.meta.url), 'utf8')}; return ${naam};`)();
+laad('../../js/basis.js', 'basis');  // zet globalThis.basis: esc, euro, datum …
 globalThis.PRINCIPES = laad('../../config/principes.js', 'PRINCIPES');
 globalThis.PROGRAMMA = laad('../../config/programma.js', 'PROGRAMMA');
 globalThis.BIJDRAGEN = laad('../../data/fictief-bijdragen.js', 'BIJDRAGEN');

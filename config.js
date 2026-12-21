@@ -33,11 +33,12 @@ const TECHNIEK = {
   backend: null,           // URL van een API met privacyverklaring en rechtsgrond, of null
   privacyverklaring: null, // URL, of null
   /* De symbolische euro (Teken › Met € 1): een lege rekening, geopend voor dit experiment.
-   * `mededeling`: dezelfde tekst als in de QR; de site zet er de gekozen gemeente achter (indicatief, per kieskring).
-   * `code`: de EPC-QR (SEPA-overschrijving van € 1 met die mededeling). Verander je de mededeling, maak dan ook een nieuwe code.
-   * Met `echt` op false toont de site de noot "Illustratief prototype" bij het beeld. */
+   * `mededeling`: de vrije mededeling; de site zet er de gekozen gemeente achter (indicatief, per kieskring).
+   * Met een gemeente maakt de browser zelf de betaalcode (js/betaalcode.js). Zonder gemeente, of zonder JavaScript,
+   * toont de site `code.beeld`: dezelfde overschrijving, met de mededeling zonder gemeente.
+   * Met `echt` op false toont de site de noot "Illustratief prototype" bij dat beeld. */
   betaling: {
-    iban: 'BE83 3632 8308 2315', bank: 'ING', naam: 'Yves Langeraert', mededeling: 'Nieuwe partij - steunbelofte',
+    iban: 'BE83 3632 8308 2315', bank: 'ING', naam: 'Yves Langeraert', bedrag: 1, mededeling: 'Nieuwe partij - steunbelofte',
     code: { beeld: 'img/betaalcode.png', echt: true }
   },
   broncode: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io',

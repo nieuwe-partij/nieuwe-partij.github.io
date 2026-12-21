@@ -50,13 +50,12 @@ const telling = k => GEVERIFIEERD.stand[k] || 0;
 const drempel = k => KK[k][verkiezing];
 const actieveKK = () => Object.keys(KK).filter(drempel);
 
-const GEM = new Map(GEMEENTEN.map(([n, k]) => [n.toLowerCase(), k]));
-const kieskringVan = v => {
+/* Een gemeente uit de lijst, als [naam, kieskring]: de volle naam, of het eerste deel ervan (Amblève voor Amblève (Amel)). */
+const gemeenteVan = v => {
   v = (v || '').trim().toLowerCase();
-  if (GEM.has(v)) return GEM.get(v);
-  for (const [n, k] of GEM) if (n.split(/ \/ | \(/)[0] === v) return k;
-  return null;
+  return GEMEENTEN.find(([n]) => n.toLowerCase() === v) || GEMEENTEN.find(([n]) => n.toLowerCase().split(/ \/ | \(/)[0] === v) || null;
 };
+const kieskringVan = v => gemeenteVan(v)?.[1] ?? null;
 
 const naarXY = ([lon, lat]) => [(lon - 2.5) * Math.cos(50.5 * Math.PI / 180) * 100, (51.55 - lat) * 100];
 const VORM = VORMEN.map(f => {
@@ -212,13 +211,39 @@ wijzeUitAdres();
 /* De symbolische euro komt uit één instelling (TECHNIEK.betaling): rekening en betaalcode.
  * Zolang de code een voorbeeld is, staat de noot erbij. */
 const betaling = TECHNIEK.betaling, code = betaling.code;
-Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}` : 'Voorbeeld van een betaalcode, niet werkend' });
+Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}, mededeling ${betaling.mededeling}` : 'Voorbeeld van een betaalcode, niet werkend' });
 alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = code.echt; });
 $('bIban').textContent = betaling.iban; $('bNaam').textContent = betaling.naam; $('bBank').textContent = betaling.bank;
-/* De gemeente bij de euro is indicatief: ze komt achter de mededeling, zodat we de spreiding over de kieskringen zien. */
-const mededeling = () => { const g = $('bGemeente').value.trim(); return g ? `${betaling.mededeling} - ${g}` : betaling.mededeling; };
-$('bMededeling').textContent = mededeling();
-$('bGemeente').addEventListener('input', () => { $('bMededeling').textContent = mededeling(); kkPaneel($('tPaneel'), kieskringVan($('bGemeente').value)); });
+/* De gemeente bij de euro is indicatief: ze komt achter de mededeling, zodat we de spreiding over de kieskringen zien.
+ * Alleen een gemeente uit de lijst telt. Dan maakt de browser de betaalcode met die mededeling; anders blijft het vaste beeld. */
+let getoond = betaling.mededeling;
+function toonBetaling() {
+  const g = gemeenteVan($('bGemeente').value), tekst = g ? `${betaling.mededeling} - ${g[0]}` : betaling.mededeling;
+  $('bMededeling').textContent = tekst;
+  kkPaneel($('tPaneel'), g?.[1] ?? null);
+  if (tekst === getoond) return;
+  getoond = tekst;
+  const img = $('bQr'), src = g ? QrBeeld(QrMatrix(EpcTekst({ ...betaling, mededeling: tekst }))) : code.beeld;
+  const alt = g || code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}, mededeling ${tekst}` : 'Voorbeeld van een betaalcode, niet werkend';
+  /* Rustig wisselen: de oude code ademt uit, de nieuwe in. Zonder beweging (rustig, of minder beweging gevraagd) meteen. */
+  img.classList.add('wissel');
+  const uit = parseFloat(getComputedStyle(img).transitionDuration) * 1000 || 0;
+  let klaar = false;
+  const wissel = () => {
+    if (klaar || getoond !== tekst) return;
+    klaar = true;
+    Object.assign(img, { src, alt });
+    alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = !!g || code.echt; });
+    img.classList.remove('wissel');
+  };
+  if (!uit) return wissel();
+  /* Alleen het einde van het uitademen telt, niet dat van een vorige wissel die nog inademde. */
+  const opNul = () => { if (getComputedStyle(img).opacity === '0') { img.removeEventListener('transitionend', opNul); wissel(); } };
+  img.addEventListener('transitionend', opNul);
+  setTimeout(() => { img.removeEventListener('transitionend', opNul); wissel(); }, uit * 2); // vangnet als de overgang niet loopt, zoals in een tabblad op de achtergrond
+}
+toonBetaling();
+$('bGemeente').addEventListener('input', toonBetaling);
 /* Kopieer: lukt het klembord niet, dan staat de tekst geselecteerd en kopieer je hem zelf. Een IBAN gaat zonder spaties. */
 alle('[data-kopieer]').forEach(knop => knop.addEventListener('click', async () => {
   const doel = $(knop.dataset.kopieer);

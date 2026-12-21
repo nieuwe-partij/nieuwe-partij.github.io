@@ -834,11 +834,15 @@ details.verder[open]{padding-bottom:var(--s3)}
 @container pagina (max-width:56.25rem){.kring{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container pagina (max-width:30rem){.kring{grid-template-columns:minmax(0,1fr)}}
 
-/* 5. Drie nuances bij het kantelpunt: elk een eenheid in een zacht vlak; wat het niet is, staat rustig ernaast. */
-.nuances{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
-.nuances li{background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3);font-size:1.0625rem;line-height:1.4}
+/* 5. Drie nuances bij het kantelpunt, boven de tekst: elk een zacht vlak met twee regels, de kern en wat ze afbakent.
+   De vlakken delen hun rijen (subgrid): even hoog, en de tweede regels op één lijn, ook als een kern omloopt.
+   Ze horen bij de aanhef: dichter bij de kop dan bij de tekst eronder. */
+.nuances{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.nuances li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0.25rem;background:color-mix(in srgb,var(--kleur-tekst) 6%,transparent);border-radius:var(--r);padding:var(--s3);font-size:1.0625rem;line-height:1.4}
 .nuances b{font-family:Figtree,sans-serif;font-weight:700}.nuances span{color:var(--mute)}
 @container pagina (max-width:51.25rem){.nuances{grid-template-columns:minmax(0,1fr)}}
+#kantelpunt>.wrap>.aanhef+.nuances{margin-top:var(--lucht,var(--s4))}
+#kantelpunt>.wrap>.nuances+.kolommen{margin-top:calc(var(--lucht,var(--s4)) * 1.5)}
 
 /* 3. Waar geloven we in: de kleur per domein en het voorbeeld, in de uitklapper. */
 /* De domeinen nemen samen één kolom zo breed als het langste woord: zo houden de omschrijvingen hun regel. */

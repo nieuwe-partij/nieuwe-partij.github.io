@@ -40,7 +40,7 @@ $('wSamenhang').insertAdjacentHTML('beforeend', Constellatie(O.perspectief.delen
 const m = O.momentum;
 $('wMomentumKop').textContent = m.kop;
 $('wMomentum').innerHTML = m.tekst.map(alinea).join('');
-$('wNuances').innerHTML = m.nuances.map(([wel, niet]) => `<li><b>${esc(wel)},</b> <span>${esc(niet)}</span></li>`).join('');
+$('wNuances').innerHTML = m.nuances.map(([wel, niet]) => `<li><b>${esc(wel)}</b> <span>${esc(niet)}</span></li>`).join('');
 
 /* 6. Hoe we politiek anders aanpakken: zes stappen die rondgaan. */
 $('wAanpak').innerHTML = O.aanpak.map(([ic, titel, tekst]) => `<li>${icoon(ic)}<b>${esc(titel)}</b><p>${esc(tekst)}</p></li>`).join('');

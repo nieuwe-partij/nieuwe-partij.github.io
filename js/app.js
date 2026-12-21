@@ -203,6 +203,7 @@ wijzeUitAdres();
 
 /* itsme-demonstratie: geen echte authenticatie, niets bewaard. De nagespeelde aanmelding geeft testgegevens. */
 const ITSME_TEST = { naam: 'Test Persoon', gemeente: 'Leuven' };
+$('iMartine').href = BRONNEN['fod-martine-kiezer'].url;  // tot onze lijst in Martine staat: de handleiding voor kiezers
 const stap = n => ['s1', 's2'].forEach((s, i) => { $(s).classList.toggle('actief', i === n - 1); $(s).classList.toggle('klaar', i < n - 1); });
 $('iItsme').addEventListener('click', () => {
   $('iGsm').hidden = false; $('iItsme').disabled = true;

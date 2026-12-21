@@ -163,7 +163,8 @@ const GEDRAGINGEN = [
     regel: 'Onderdelen delen één stel lijnen, zodat het oog zo weinig mogelijk lijnen kruist tussen iets en wat erover gezegd wordt.',
     verschijnt: [
       ['Tegels en vak', 'Het rooster van tegels neemt de hoogte van het vak ernaast.'],
-      ['De inhoudskolom', 'In dit portaal staat de inhoud altijd in dezelfde smalle kolom.']],
+      ['De inhoudskolom', 'In dit portaal staat de inhoud altijd in dezelfde smalle kolom.'],
+      ['Lijsten naast elkaar', 'Lijsten met lijnen delen één rijhoogte: dezelfde opvulling, geen tussenruimte. Zo vallen hun lijnen samen, ook als ze niet even lang zijn.']],
     principes: ['een-onderdeel-een-vorm', 'kader-staat-stil'], onderdelen: ['keuzevak'] },
 ];
 

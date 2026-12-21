@@ -218,8 +218,10 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .boven::before{content:"";flex:none;width:0.4375rem;height:0.4375rem;border-radius:50%;background:var(--accent)}
 .boven a{color:inherit;text-decoration:none}
 .hero .boven,.donker .boven{color:rgb(255 255 255/.85)}
-.afvink{list-style:none;padding:0;margin:0;display:grid;gap:0.5rem}
-.afvink li{display:grid;grid-template-columns:1.5rem 1fr;gap:0.625rem;align-items:start;border-top:1px solid var(--lijn);padding:0.8125rem 0}
+/* Lijsten met lijnen (afvink, kleurlijst) delen één ritme: geen tussenruimte, dezelfde opvulling en lijn,
+   zodat twee zulke lijsten naast elkaar hun lijnen op dezelfde hoogte leggen. */
+.afvink{list-style:none;padding:0;margin:0;display:grid}
+.afvink li{display:grid;grid-template-columns:1.5rem 1fr;gap:0.625rem;align-items:start;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .afvink .ic{width:1.375rem;height:1.375rem;color:var(--kleur-tekst);margin-top:1px}
 .afvink a{color:inherit;text-decoration:none}.afvink a:hover{text-decoration:underline}
 /* Detailvak: icoon, naam en definitie staan altijd op dezelfde plek; alleen de tekst wisselt. */
@@ -839,10 +841,11 @@ details.verder[open]{padding-bottom:var(--s3)}
 @container pagina (max-width:51.25rem){.nuances{grid-template-columns:minmax(0,1fr)}}
 
 /* 3. Waar geloven we in: de kleur per domein en het voorbeeld, in de uitklapper. */
-.kleurlijst{margin:0;display:grid}
-.kleurlijst>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:baseline;gap:var(--s2);border-top:1px solid var(--lijn);padding:0.6875rem 0}
+/* De domeinen nemen samen één kolom zo breed als het langste woord: zo houden de omschrijvingen hun regel. */
+.kleurlijst{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--s2)}
+.kleurlijst>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .kleurlijst dt{font:700 0.9375rem Figtree,sans-serif}.kleurlijst dd{margin:0}
-@container pagina (max-width:30rem){.kleurlijst>div{grid-template-columns:minmax(0,1fr);gap:0.125rem}}
+@container pagina (max-width:30rem){.kleurlijst{grid-template-columns:minmax(0,1fr)}.kleurlijst>div{grid-template-columns:minmax(0,1fr);gap:0.125rem}}
 .voorbeeld{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--lijn)}
 .voorbeeld h3{margin-top:0}.voorbeeld .pijnslot{margin-top:var(--s2)}
 .voorbeeld details.verder{align-self:start;margin-top:0}

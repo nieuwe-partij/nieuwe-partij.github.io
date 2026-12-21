@@ -146,14 +146,18 @@ $('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelij
   ? (v.kanaal === 'mail' ? `<a class="btn vol klein-btn" href="${esc(mailto)}" title="${esc(PARTIJ.contact)}">${icoon('pijl')}Stuur een e-mail</a>` : StatusIndicator('gedaan', 'stand', 'Mogelijk'))
   : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
 
-/* Het paneel naast het formulier: de kieskring van de gekozen gemeente. */
+/* Het paneel naast het formulier: de kieskring van de gekozen gemeente. Een andere kieskring ademt in (ademWissel). */
 function kkPaneel(el, k) {
-  if (!k) { el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`; return; }
-  const g = KK[k].kamer, t = telling(k), link = MARTINE[k];
-  el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>${esc(KK[k].n)}</h2>
+  if (el.dataset.kk === String(k)) return;
+  const eerst = !('kk' in el.dataset);
+  el.dataset.kk = k;
+  const g = k && KK[k].kamer, t = k && telling(k), link = k && MARTINE[k];
+  const html = !k ? `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`
+    : `<span class="klein">Jouw kieskring</span><h2>${esc(KK[k].n)}</h2>
     <span class="groot">${fmt(g)}</span><span>handtekeningen nodig voor de Kamer</span>
     <span class="balk" style="margin:14px 0"><i style="width:${Math.min(100, t / g * 100)}%"></i></span>
     <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : metMartine('Onze lijst staat nog niet in Martine.')}</p>`;
+  if (eerst) el.innerHTML = html; else ademWissel(el, () => { el.innerHTML = html; });
 }
 kkPaneel($('tPaneel'), null);
 
@@ -163,7 +167,7 @@ alle('#tGemeente,#bGemeente').forEach(v => Gemeentekeuze(v, n => KK[kieskringVan
 tGem.addEventListener('input', () => {
   const k = kieskringVan(tGem.value);
   kkPaneel($('tPaneel'), k);
-  $('tGemInfo').textContent = k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.';
+  ademTekst($('tGemInfo'), k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.');
 });
 
 /* Steunbelofte: naam, gemeente en handtekening volstaan. Contact is optioneel, en dient alleen voor de volgende stap.
@@ -180,15 +184,15 @@ $('fTeken').addEventListener('submit', e => {
   if (v.mail && !/^\S+@\S+\.\S+$/.test(v.mail)) fouten.push('Controleer je e-mailadres.');
   if (v.gsm && !/^\+?[\d\s./()-]{9,}$/.test(v.gsm)) fouten.push('Controleer je gsm-nummer.');
   if (fouten.some(f => f.includes('e-mail') || f.includes('gsm'))) $('tContact').open = true;
-  $('tFout').textContent = fouten.join(' ');
+  ademTekst($('tFout'), fouten.join(' '));
   if (fouten.length) return;
   const melding = $('tResultaat');
-  melding.hidden = false;
-  melding.innerHTML = TECHNIEK.backend
+  const tekst = TECHNIEK.backend
     ? '<b>Bedankt.</b> Je steunbelofte is genoteerd.'
     : `<b>Het formulier werkt.</b> In de echte versie telt je belofte mee in de kieskring ${esc(KK[k].n)}.${v.mail || v.gsm ? metMartine(' Wanneer we starten, nodigen we je uit voor de handtekening in Martine.') : ''} Nu is er niets verstuurd of bewaard.`;
+  ademWissel(melding, () => { melding.hidden = false; melding.innerHTML = tekst; });
   $('fTeken').reset(); hand.wis(); $('tContact').open = false;
-  kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
+  kkPaneel($('tPaneel'), null); ademTekst($('tGemInfo'), 'Uit je gemeente volgt je kieskring.');
   melding.scrollIntoView({ block: 'nearest' });
 });
 /* Testgegevens: het proces tonen zonder echte persoonsgegevens. */
@@ -202,8 +206,13 @@ $('tTest').addEventListener('click', () => {
  * Kosteloos eerst; de symbolische euro is vrijwillig; itsme staat doorgehaald, met de reden erbij. */
 function kiesWijze(w) {
   alle('#tWijze [data-wijze]').forEach(b => b.setAttribute('aria-selected', b.dataset.wijze === w));
-  alle('#belofte .stapel>.laag').forEach(l => l.classList.toggle('aan', l.dataset.voor === w));
+  ademWissel($('belofte').querySelector('.stapel'), () => alle('#belofte .stapel>.laag').forEach(l => l.classList.toggle('aan', l.dataset.voor === w)));
+  /* Bij itsme tekent niemand: het paneel met de kieskring ademt uit en verdwijnt. */
+  const paneel = $('tPaneel'), weg = w === 'itsme';
+  if (paneel.hidden !== weg) ademWissel(paneel, () => { paneel.hidden = weg; });
 }
+/* De kaart groeit en krimpt mee met de gekozen wijze, de melding en het paneel (ademKader in js/beweging.js). */
+ademKader($('belofte').querySelector('.formkaart'));
 alle('#belofte [data-wijze]').forEach(b => b.addEventListener('click', () => kiesWijze(b.dataset.wijze)));
 const wijzeUitAdres = () => { if (location.hash === '#teken-itsme') kiesWijze('itsme'); };
 addEventListener('hashchange', wijzeUitAdres);
@@ -225,22 +234,11 @@ function toonBetaling() {
   getoond = tekst;
   const img = $('bQr'), src = g ? QrBeeld(QrMatrix(EpcTekst({ ...betaling, mededeling: tekst }))) : code.beeld;
   const alt = g || code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}, mededeling ${tekst}` : 'Voorbeeld van een betaalcode, niet werkend';
-  /* Rustig wisselen: de oude code ademt uit, de nieuwe in. Zonder beweging (rustig, of minder beweging gevraagd) meteen. */
-  img.classList.add('wissel');
-  const uit = parseFloat(getComputedStyle(img).transitionDuration) * 1000 || 0;
-  let klaar = false;
-  const wissel = () => {
-    if (klaar || getoond !== tekst) return;
-    klaar = true;
+  /* De oude code ademt uit, de nieuwe in (ademWissel in js/beweging.js). */
+  ademWissel(img, () => {
     Object.assign(img, { src, alt });
     alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = !!g || code.echt; });
-    img.classList.remove('wissel');
-  };
-  if (!uit) return wissel();
-  /* Alleen het einde van het uitademen telt, niet dat van een vorige wissel die nog inademde. */
-  const opNul = () => { if (getComputedStyle(img).opacity === '0') { img.removeEventListener('transitionend', opNul); wissel(); } };
-  img.addEventListener('transitionend', opNul);
-  setTimeout(() => { img.removeEventListener('transitionend', opNul); wissel(); }, uit * 2); // vangnet als de overgang niet loopt, zoals in een tabblad op de achtergrond
+  });
 }
 toonBetaling();
 $('bGemeente').addEventListener('input', toonBetaling);

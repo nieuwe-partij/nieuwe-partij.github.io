@@ -132,7 +132,8 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Het keuzevak', 'Een andere tegel, dezelfde ruimte; de principes, de pijlers en de statutenartikels.'],
       ['De segmentknop', 'Een andere weergave, hetzelfde kader, met dezelfde korte teug.'],
-      ['De tabbladen van een formulier', 'Steunbelofte, Met € 1 of het doorgehaalde Met itsme: een andere wijze, dezelfde kaart. Een stap wisselt de kaart, nooit de pagina, en de weg terug staat in de kaart zelf (#belofte in index.html).'],
+      ['De tabbladen van een formulier', 'Steunbelofte, Met € 1 of het doorgehaalde Met itsme: een andere wijze, dezelfde kaart. Een stap wisselt de kaart, nooit de pagina, en de weg terug staat in de kaart zelf (#belofte in index.html). Hier volgt de kaart haar inhoud: ze groeit op een teug in en krimpt op een teug uit. Bij itsme ademt het kieskringpaneel weg, want daar tekent niemand.'],
+      ['Eén gedrag', 'Elke wissel steunt op ademWissel, en een kader dat zijn inhoud volgt op ademKader (js/beweging.js). Geen component bouwt zijn eigen overgang.'],
       ['Wie minder beweging vraagt', 'Ziet de nieuwe tekst meteen.']],
     principes: ['kader-staat-stil', 'kleur-is-verschil'], onderdelen: ['keuzevak', 'segmentknop'] },
   { id: 'vier-weergaven', label: 'Weergaven',
@@ -205,7 +206,7 @@ const COMPONENTEN = [
   { id: 'betaalcode', label: 'Betaalcode', status: 'nieuw',
     wat: 'Een QR-code voor een overschrijving (EPC-QR): naam, IBAN, bedrag en mededeling, op een wit vlak met een stille rand.',
     wanneer: 'De symbolische euro. Kies je een gemeente, dan maakt de browser zelf een code met die gemeente in de mededeling. Zonder gemeente, of zonder JavaScript, blijft het vaste beeld uit img/.',
-    beweging: 'De oude code ademt uit, de nieuwe in. Wie rustig kiest of minder beweging vraagt, ziet de nieuwe meteen. Het beeld wisselt pas als het uitademen echt af is, niet bij het einde van een vorige wissel.',
+    beweging: 'Stil kiezen: de oude code ademt uit, de nieuwe in (ademWissel). Wie rustig kiest of minder beweging vraagt, ziet de nieuwe meteen.',
     waar: 'Teken › Met € 1 (QrMatrix, EpcTekst en QrBeeld in js/betaalcode.js, toonBetaling in js/app.js, .qr in css/site.css). Alle gegevens komen uit TECHNIEK.betaling in config.js.',
     beter: 'Een eigen kleine encoder, geen bibliotheek en geen netwerk: wat je kiest, verlaat de browser niet. Gelezen door een QR-lezer voor alle 565 gemeenten.' },
   { id: 'spanning', label: 'Spanning', status: 'nieuw',
@@ -597,6 +598,12 @@ const LESSEN = [
     les: 'Bouw een keuze die het formulier nodig heeft zelf, en test ze in meer dan één browser. Eén component voor elk veld dat dezelfde keuze vraagt.',
     opgelost: 'Gemeentekeuze in js/componenten.js, .keuzelijst in css/site.css. De steunbelofte en de symbolische euro gebruiken ze allebei.',
     principes: ['een-onderdeel-een-vorm'] },
+  { id: 'elk-zijn-overgang', label: 'Elk zijn eigen overgang', datum: '22 december 2026',
+    regel: 'Wie per onderdeel een overgang bouwt, krijgt onderdelen die springen naast onderdelen die ademen.',
+    voorval: 'De tabbladen van het formulier ademden via de stapel, de betaalcode had een eigen wissel, en het kieskringpaneel, de foutmelding en de melding sprongen. De kaart nam de hoogte van de langste wijze en groeide niet mee.',
+    les: 'Leg een gedrag één keer vast en laat de onderdelen erop steunen. Een nieuw onderdeel vraagt dan geen nieuwe overgang.',
+    opgelost: 'ademWissel, ademKader en ademTekst in js/beweging.js. Het formulier, het paneel, de meldingen en de betaalcode gebruiken ze (js/app.js).',
+    principes: ['een-onderdeel-een-vorm', 'ontvouwen-nooit-vervangen'] },
 ];
 
 /* Hoe elke soort heet en welke velden zijn deur toont. [veld, label]. `vouw`: wat een gevouwen lijst toont als je een item opent. */

@@ -44,3 +44,60 @@ function glijd(doel) {
 ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => rit++, { passive: true }));
 window.glijd = glijd;
 }
+
+/* Ademen: één gedrag voor elke wissel, waarop componenten steunen in plaats van elk hun eigen overgang.
+ *   ademWissel(el, verander)  het oude ademt uit (--teug-uit), de inhoud verandert, het nieuwe ademt in (--teug-in).
+ *                             Komt er tijdens het uitademen een nieuwe wissel, dan telt alleen de laatste.
+ *   ademKader(kader)          het kader volgt zijn inhoud: groeien is inademen (--teug-in), krimpen uitademen (--teug-uit).
+ * Wie rustig kiest (of minder beweging vraagt, zie js/weergave-start.js), ziet de nieuwe stand meteen. */
+{
+const rustig = () => document.documentElement.dataset.beweging === 'rustig';
+const ms = naam => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(naam)) * 1000 || 0;
+const ritme = () => getComputedStyle(document.documentElement).getPropertyValue('--adem').trim() || 'ease-in-out';
+const lopend = new WeakMap();
+
+function ademWissel(el, verander) {
+  const nu = lopend.get(el);
+  if (nu?.fase === 'uit') { nu.verander = verander; return; }
+  const van = parseFloat(getComputedStyle(el).opacity);   // ook midden in een inademing: van daar verder
+  if (nu) el.getAnimations().forEach(a => a.cancel());
+  lopend.delete(el);
+  if (rustig() || el.hidden || !el.getClientRects().length) { verander(); if (!rustig() && !el.hidden) adem(el, { fase: 'in' }); return; }
+  const st = { fase: 'uit', verander };
+  lopend.set(el, st);
+  const duur = ms('--teug-uit') * van;
+  const uit = st.anim = el.animate([{ opacity: van }, { opacity: 0 }], { duration: duur, easing: ritme(), fill: 'forwards' });
+  /* Na het uitademen; een timer vangt op wanneer de browser de animatie ophoudt, zoals in een tabblad op de achtergrond. */
+  const verder = () => { if (st.fase !== 'uit' || lopend.get(el) !== st) return; st.verander(); adem(el, st, uit); };
+  uit.finished.then(verder, () => {});
+  setTimeout(verder, duur * 2 + 100);
+}
+/* Inademen: van 0 naar 1. Het uitademen houdt de 0 vast tot het inademen echt loopt, zodat er geen flits is. */
+function adem(el, st, uit) {
+  st.fase = 'in'; lopend.set(el, st);
+  const anim = st.anim = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--teug-in'), easing: ritme() });
+  if (uit) anim.ready.then(() => uit.cancel());
+  anim.finished.then(() => { if (lopend.get(el) === st) lopend.delete(el); }, () => {});
+}
+
+function ademKader(kader) {
+  let hoogte = kader.getBoundingClientRect().height, anim = null;
+  const volg = () => {
+    const getoond = anim ? kader.getBoundingClientRect().height : hoogte;
+    anim?.cancel(); anim = null;
+    const doel = kader.getBoundingClientRect().height;   // de hoogte die de inhoud vraagt
+    hoogte = doel;
+    if (rustig() || Math.abs(doel - getoond) < 1) return;
+    kader.style.overflow = 'clip';
+    anim = kader.animate([{ height: getoond + 'px' }, { height: doel + 'px' }],
+      { duration: ms(doel > getoond ? '--teug-in' : '--teug-uit'), easing: ritme() });
+    anim.onfinish = () => { anim = null; kader.style.overflow = ''; };
+  };
+  /* De kinderen, niet het kader zelf: zo meet het kader nooit zijn eigen beweging. */
+  const ro = new ResizeObserver(volg);
+  [...kader.children].forEach(k => ro.observe(k));
+}
+/* Een tekst die verandert, ademt mee; dezelfde tekst laat ze met rust. */
+const ademTekst = (el, tekst) => { if (el.textContent !== tekst) ademWissel(el, () => { el.textContent = tekst; }); };
+Object.assign(window, { ademWissel, ademKader, ademTekst });
+}

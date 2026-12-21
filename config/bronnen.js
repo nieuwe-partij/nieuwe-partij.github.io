@@ -15,6 +15,10 @@ const BRONNEN = {
     url: 'https://www.vrt.be/vrtnws/nl/2026/04/03/senaat-maakt-zijn-eigen-afschaffing-mogelijk-na-lang-en-tumultue/', geraadpleegd: '2026-12-19' },
   'fod-martine-kiezer': { titel: 'Handtekeningen van kiezers die een lijst ondersteunen (handleiding MA1R, versie 3.0.0, verkiezingen van 9 juni 2024)', uitgever: 'FOD Binnenlandse Zaken',
     url: 'https://verkiezingen.fgov.be/sites/2024.elections.fgov.be/files/inline-files/GH2024_MA1R_Ondersteunende%20handtekening%20van%20de%20kiezer_NL.pdf', geraadpleegd: '2026-12-21' },
+  'wet-partijfinanciering': { titel: 'Wet van 4 juli 1989 over de verkiezingsuitgaven, de financiering en de open boekhouding van de politieke partijen (art. 16bis)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&table_name=wet&cn=1989070434', geraadpleegd: '2026-12-21' },
+  'itsme-prijs': { titel: 'itsme Identification Service: prijs per actieve gebruiker, in schijven, op aanvraag', uitgever: 'itsme',
+    url: 'https://www.itsme-id.com/business/platform/identification', geraadpleegd: '2026-12-21' },
   'vl-kandidaat': { titel: 'Hoe kandidaat stellen (lokale verkiezingen)', uitgever: 'Vlaamse overheid',
     url: 'https://www.vlaanderen.be/vlaanderen-kiest/kandidaatstelling/hoe-kandidaat-stellen', geraadpleegd: '2026-12-19' }
 };

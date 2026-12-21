@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261225g">
+<link rel="stylesheet" href="css/site.css?v=20261225i">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -366,7 +366,7 @@
 
   <div class="band zacht scherm" id="belofte"><div class="wrap formgrid formkaart">
     <div>
-      <div class="subtabs" role="tablist" aria-label="Hoe je tekent" id="tWijze"><button type="button" role="tab" id="tabBelofte" aria-controls="lBelofte" aria-selected="true" data-wijze="belofte">Steunbelofte</button><button type="button" role="tab" id="tabItsme" aria-controls="teken-itsme" aria-selected="false" data-wijze="itsme">Met itsme (demonstratie)</button></div>
+      <div class="subtabs" role="tablist" aria-label="Hoe je tekent" id="tWijze"><button type="button" role="tab" id="tabBelofte" aria-controls="lBelofte" aria-selected="true" data-wijze="belofte">Steunbelofte</button><button type="button" role="tab" id="tabBijdrage" aria-controls="lBijdrage" aria-selected="false" data-wijze="bijdrage">Met € 1</button><button type="button" role="tab" id="tabItsme" aria-controls="teken-itsme" aria-selected="false" data-wijze="itsme" class="doorgehaald">Met itsme<span class="vh">: doen we bewust niet</span></button></div>
       <!-- Stil kiezen: beide wijzen liggen gestapeld in de kaart; een keuze wisselt de kaart, nooit de pagina. -->
       <div class="stapel">
         <div class="laag aan" data-voor="belofte" id="lBelofte" role="tabpanel" aria-labelledby="tabBelofte">
@@ -396,24 +396,26 @@
           </form>
           <div class="melding" id="tResultaat" hidden></div>
         </div>
+        <div class="laag" data-voor="bijdrage" id="lBijdrage" role="tabpanel" aria-labelledby="tabBijdrage">
+          <div class="kop-ic"><span data-icoon="hart"></span><h2>Steunbelofte</h2></div>
+          <p>Ik wil mijn steun aan dit initiatief uitdrukken via een symbolische bijdrage.</p>
+          <div class="betaalkaart">
+            <span class="bedrag">€ 1,00</span>
+            <figure class="qr"><span id="bQr"></span><figcaption>Scan met je bankapp</figcaption></figure>
+            <p class="klein illustratief">Illustratief prototype · Geen werkende betaalcode</p>
+            <ul class="afvink"><li><span data-icoon="vink"></span><span>Bevestiging via je eigen bank</span></li><li><span data-icoon="vink"></span><span>Geen bijkomende app nodig</span></li></ul>
+          </div>
+          <p><b>Vrijwillig, nooit een voorwaarde.</b> Je steun telt evengoed zonder betaling: <button type="button" class="tekstknop" data-wijze="belofte">geef je steunbelofte</button>.</p>
+          <blockquote class="citaat"><p>De kleinste stap is soms geen nieuwe technologie bouwen, maar een bestaande technologie een nieuwe betekenis geven.</p>
+            <p>Van betalen om identiteit te verifiëren, naar steun ontvangen via een bewuste, geauthenticeerde handeling.</p></blockquote>
+          <p class="klein">We ontvangen nog geen geld. De wet laat een gift aan een partij alleen toe van een persoon, tot € 500 per jaar.<br><span data-bewijs="wet-partijfinanciering"></span></p>
+        </div>
         <div class="laag" data-voor="itsme" id="teken-itsme" role="tabpanel" aria-labelledby="tabItsme">
-          <h2>Teken met itsme</h2>
-          <div class="demo"><b>Demonstratie, geen echte authenticatie.</b> Er wordt niets met itsme uitgewisseld en niets bewaard. Een echte koppeling vraagt een contract met itsme of een erkende partner.</div>
-          <ol class="flow">
-            <li class="stap actief" id="s1"><h3>Bevestig wie je bent</h3>
-              <p>In de echte versie bevestig je in de itsme-app. Wij zouden enkel je naam, geboortejaar en woonplaats ontvangen. Dat is een gemak, geen handtekening.</p>
-              <div class="veld"><label for="iGemeente">Gemeente waar je ingeschreven bent</label>
-                <input id="iGemeente" readonly placeholder="Uit je itsme-gegevens">
-                <span class="klein" id="iGemInfo">Je hoeft niets te kiezen.</span></div>
-              <div class="gsm" id="iGsm" hidden><div id="iGsmTekst"></div></div>
-              <button class="btn itsme" id="iItsme" type="button">Simuleer itsme-bevestiging</button>
-              <p class="klein" id="iBevestigd" hidden></p></li>
-            <li class="stap" id="s2"><h3>Teken officieel in Martine</h3>
-              <p id="iS2"><a data-martine>Martine</a> is de onlinetoepassing van FOD Binnenlandse Zaken. In 2024 tekende een kiezer daar digitaal, met eID of itsme, via een link van de partij. Die handtekening telt wettelijk, net als een op papier; deze demonstratie niet.</p>
-              <a class="btn vol" id="iMartine" data-martine rel="noopener">Handleiding van de FOD voor kiezers</a>
-              <p class="klein" id="iMartineNoot">Onze lijsten staan nog niet in Martine. De FOD werkt de uitleg voor de volgende verkiezingen nog bij.</p></li>
-          </ol>
-          <p class="klein terugweg">Liever zonder itsme? <button type="button" class="tekstknop" data-wijze="belofte">Geef je steunbelofte</button> en kies zelf je gemeente.</p>
+          <h2>Met itsme: bewust niet</h2>
+          <p>Elke aanmelding met itsme kost de organisatie die ze vraagt geld. itsme rekent per actieve gebruiker, in schijven die dalen met het aantal. De prijzen zijn niet publiek.<br><span data-bewijs="itsme-prijs"></span></p>
+          <p>Een overschrijving via je eigen bank draagt al je naam. Daar is geen extra dienst voor nodig.</p>
+          <p>Voor de officiële handtekening in <a data-martine>Martine</a> meld je je wel aan met eID of itsme, bij de overheid en niet bij ons.</p>
+          <p class="klein terugweg"><button type="button" class="tekstknop" data-wijze="belofte">Geef je steunbelofte</button> of <button type="button" class="tekstknop" data-wijze="bijdrage">steun met een symbolische euro</button>.</p>
         </div>
       </div>
     </div>
@@ -739,7 +741,7 @@
 <script src="config/programma.js?v=20261222l"></script>
 <script src="config/onderzoek.js?v=20261222l"></script>
 <script src="config/verkiezingen.js?v=20261225a"></script>
-<script src="config/bronnen.js?v=20261225a"></script>
+<script src="config/bronnen.js?v=20261225b"></script>
 <script src="config/collectief.js?v=20261222l"></script>
 <script src="config/governance.js?v=20261222l"></script>
 <script src="config/beleidsdomeinen.js?v=20261222l"></script>
@@ -749,8 +751,8 @@
 <script src="data/fictief-geldstromen.js?v=20261222l"></script>
 <script src="data/publieke-geldstromen.js?v=20261222l"></script>
 <script src="data/fictief-bijdragen.js?v=20261222l"></script>
-<script src="js/iconen.js?v=20261222l"></script>
-<script src="js/componenten.js?v=20261225b"></script>
+<script src="js/iconen.js?v=20261225h"></script>
+<script src="js/componenten.js?v=20261225c"></script>
 <script src="js/experimenten/collectief.js?v=20261222l"></script>
 <script src="js/experimenten/geldstromen.js?v=20261222l"></script>
 <script src="js/lab/collectieve-intelligentie.js?v=20261222l"></script>
@@ -760,7 +762,7 @@
 <script src="js/ai/chaos.js?v=20261222l"></script>
 <script src="js/onthaal.js?v=20261225c"></script>
 <script src="js/beweging.js?v=20261224a"></script>
-<script src="js/app.js?v=20261225e"></script>
+<script src="js/app.js?v=20261225f"></script>
 <script src="js/weergave.js?v=20261224a"></script>
 </body>
 </html>

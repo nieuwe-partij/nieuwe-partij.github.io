@@ -132,7 +132,7 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Het keuzevak', 'Een andere tegel, dezelfde ruimte; de principes, de pijlers en de statutenartikels.'],
       ['De segmentknop', 'Een andere weergave, hetzelfde kader, met dezelfde korte teug.'],
-      ['De tabbladen van een formulier', 'Steunbelofte of Met itsme: een andere stap, dezelfde kaart. Een stap wisselt de kaart, nooit de pagina, en de weg terug staat in de kaart zelf (#belofte in index.html).'],
+      ['De tabbladen van een formulier', 'Steunbelofte, Met € 1 of het doorgehaalde Met itsme: een andere wijze, dezelfde kaart. Een stap wisselt de kaart, nooit de pagina, en de weg terug staat in de kaart zelf (#belofte in index.html).'],
       ['Wie minder beweging vraagt', 'Ziet de nieuwe tekst meteen.']],
     principes: ['kader-staat-stil', 'kleur-is-verschil'], onderdelen: ['keuzevak', 'segmentknop'] },
   { id: 'vier-weergaven', label: 'Weergaven',
@@ -195,7 +195,7 @@ const COMPONENTEN = [
     wanneer: 'Een steunbelofte die als handtekening moet voelen.',
     beweging: 'De hulptekst "Teken hier" ademt weg zodra je tekent. Wie minder beweging vraagt, ziet hem meteen verdwijnen.',
     waar: 'Teken › Geef je steunbelofte (Handtekenvak in js/componenten.js, .handtekenvak in css/site.css).',
-    beter: 'Wie geen muis of aanraakscherm gebruikt, kan nu niet tekenen. Een andere weg is nodig, bijvoorbeeld met itsme, voor het formulier echt gegevens verzamelt.' },
+    beter: 'Wie geen muis of aanraakscherm gebruikt, kan nu niet tekenen. Een andere weg is nodig voor het formulier echt gegevens verzamelt. De symbolische euro via je eigen bank is er een, maar ze mag nooit de enige zijn: betalen is geen voorwaarde.' },
   { id: 'spanning', label: 'Spanning', status: 'nieuw',
     wat: 'Twee woorden met een oranje lijn ertussen, en de bemiddeling gecentreerd eronder, samen in een zacht getint vlak.',
     richtlijnen: [
@@ -267,7 +267,8 @@ const COMPONENTEN = [
       ['Een label per kolom', 'Kort en in de taal van de lezer: AI helpt ons, AI doet nooit.'],
       ['Eén item per rij', 'Onder een dunne lijn, zodat de rijen uitgelijnd zijn en de structuur zichtbaar wordt.'],
       ['Een vast teken', 'Een vinkje voor wat wel gebeurt; een streepje en grijs voor wat nooit gebeurt. Naast de eerste regel, niet in het midden.'],
-      ['Geen doorhaling', 'Doorgehaalde tekst leest als geschrapt of fout, niet als nooit, en is moeilijker te lezen.']],
+      ['Geen doorhaling', 'Doorgehaalde tekst leest als geschrapt of fout, niet als nooit, en is moeilijker te lezen.'],
+      ['Wel: een keuze die we bewust schrappen', 'Daar betekent het kruis precies geschrapt. Een rood kruis over het tabblad, de tekst zelf blijft leesbaar en de reden staat erbij, met bron. Zo staat Met itsme op de tekenpagina (.subtabs .doorgehaald in css/site.css): het kost per gebruiker, en de prijs is niet publiek.']],
     wanneer: 'Een grens die even duidelijk moet zijn als een belofte. De vorm draagt de structuur: als losse woorden door elkaar voelde dezelfde logica rommelig.',
     beweging: 'Geen.', waar: 'Programma › Wat als we AI inzetten voor onze democratie?' },
   { id: 'segmentknop', label: 'Segmentknop', status: 'goed',

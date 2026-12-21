@@ -131,6 +131,7 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Het keuzevak', 'Een andere tegel, dezelfde ruimte; de principes, de pijlers en de statutenartikels.'],
       ['De segmentknop', 'Een andere weergave, hetzelfde kader, met dezelfde korte teug.'],
+      ['De tabbladen van een formulier', 'Steunbelofte of Met itsme: een andere stap, dezelfde kaart. Een stap wisselt de kaart, nooit de pagina, en de weg terug staat in de kaart zelf (#belofte in index.html).'],
       ['Wie minder beweging vraagt', 'Ziet de nieuwe tekst meteen.']],
     principes: ['kader-staat-stil', 'kleur-is-verschil'], onderdelen: ['keuzevak', 'segmentknop'] },
   { id: 'vier-weergaven', label: 'Weergaven',

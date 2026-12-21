@@ -39,7 +39,7 @@ html[data-contrast=hoog]{--ink:light-dark(#000,#fff);--mute:light-dark(#1b2523,#
 html[data-contrast=hoog] a:not(.btn):not(.logo){text-decoration:underline;text-underline-offset:.18em}
 html[data-contrast=hoog] :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* Minder beweging: niets schuift, vervaagt of glijdt (js/beweging.js springt dan meteen). */
-html[data-beweging=rustig] *,html[data-beweging=rustig] *::before,html[data-beweging=rustig] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-beweging=rustig] *,html[data-beweging=rustig] *::before,html[data-beweging=rustig] *::after,html[data-beweging=rustig] details::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 /* Ruimer lezen: meer ruimte tussen letters, woorden en regels, kortere regels, geen cursief (helpt onder meer bij dyslexie). */
 html[data-lezen=ruim] body{letter-spacing:.05em;word-spacing:.14em;line-height:1.9}
 html[data-lezen=ruim] p,html[data-lezen=ruim] li{max-width:60ch}
@@ -461,7 +461,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .groeimodel .kt{font-size:0.9375rem;font-weight:800;fill:#fff}.groeimodel .ks{font-size:0.75rem;fill:#fff;opacity:.85}
 .groeimodel .rt{font-size:0.75rem;font-weight:600;fill:var(--blauw-tekst)}.groeimodel .bt{font-size:0.7812rem;font-weight:600;fill:var(--lab-tekst)}
 .mechanisme{list-style:none;padding:0;margin:0 0 var(--s2);display:grid;gap:0.25rem}
-.mechanisme summary{cursor:pointer;min-height:2rem}.mechanisme details p{margin:0.25rem 0 var(--s1);color:var(--mute);font-size:0.9375rem}
+.mechanisme summary{min-height:2rem}.mechanisme details p{margin:0.25rem 0 var(--s1);padding-left:1.125rem;color:var(--mute);font-size:0.9375rem}
 .cvijf{list-style:none;padding:0;margin:var(--s2) 0;display:grid;gap:0}
 .cvijf .systeem{white-space:nowrap;justify-self:start}
 .cvijf li{display:grid;grid-template-columns:minmax(0,19em) 1fr;gap:var(--s2);align-items:center;border-top:1px solid var(--lijn);padding:var(--s1) 0}
@@ -479,7 +479,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .cluster header{display:flex;justify-content:space-between;gap:0.5rem;align-items:baseline}.cluster h3{margin:0;font-size:1.0625rem}
 .cluster ul{margin:0;padding-left:1.1em;font-size:0.9062rem;display:grid;gap:0.25rem}
 .cluster .ontdek{margin-top:auto;display:grid}.cluster details.toets{border-top:1px solid var(--lijn);padding-block:0.5rem}
-.cluster details.toets>summary{cursor:pointer;font-weight:600;font-size:0.9062rem;min-height:1.75rem}
+.cluster details.toets>summary{font-weight:600;font-size:0.9062rem;min-height:1.75rem}
 .cluster details.toets>summary .klein{font-weight:400;margin-left:0.25rem}
 .cluster details[open].toets{display:grid;gap:0.5rem}
 .cluster.minderheid,.cluster.nieuw{border-style:dashed}
@@ -717,10 +717,25 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .vannaar a{display:grid;grid-template-columns:2.5rem 1fr;gap:0.75rem;align-items:center;background:var(--kaart);border:1.5px solid var(--lijn);border-left:0.25rem solid var(--sys);border-radius:0.75rem;padding:0.5rem 0.75rem;text-decoration:none;color:inherit}
 .vannaar a:hover{border-color:var(--sys)}.vannaar a>span:last-child{display:grid;font-size:0.9062rem}.vannaar a>span:last-child>b{font-family:Figtree,sans-serif;font-size:0.9688rem}
 .vannaar .sysic{color:var(--sys-tekst)}
+/* Ontvouwen ademt, voor elke uitklapper: hij opent op een teug in en sluit op een langere teug uit.
+   Een pijltje wijst naar rechts en draait mee naar beneden. Wie minder beweging vraagt, ziet de inhoud meteen. */
+details>summary{display:block;list-style:none;cursor:pointer;padding-left:1.125rem;text-indent:-1.125rem}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";display:inline-block;width:0.4375rem;height:0.4375rem;margin:0 0.5625rem 0 0.125rem;vertical-align:0.1em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform var(--teug-uit) var(--adem)}
+details[open]>summary::before{transform:rotate(45deg) translate(-0.125rem,-0.125rem);transition-duration:var(--teug-in)}
+@media(prefers-reduced-motion:no-preference){
+  @supports selector(::details-content){
+    details{interpolate-size:allow-keywords}
+    details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size var(--teug-uit) var(--adem),opacity var(--teug-uit) var(--adem),content-visibility var(--teug-uit) allow-discrete}
+    details[open]::details-content{block-size:auto;opacity:1;transition-duration:var(--teug-in)}
+  }
+  @supports not selector(::details-content){details[open]>:not(summary){animation:adem-in var(--teug-in) var(--adem) both}}
+}
+@keyframes adem-in{from{opacity:0}to{opacity:1}}
 /* Uitklapper: ruimte volgens het ritme, erboven en eronder, zodat ze niet tegen wat volgt aan plakt. */
 details.verder{margin:var(--s4) 0 var(--s3);border:1.5px solid var(--lijn);border-radius:0.75rem;padding:0 var(--s3);background:var(--kaart)}
 details.verder~.klein{margin-bottom:var(--s2)}
-details.verder>summary{cursor:pointer;font:700 0.9688rem Figtree,sans-serif;padding:var(--s2) 0;min-height:2.75rem;box-sizing:border-box}
+details.verder>summary{font:700 0.9688rem Figtree,sans-serif;padding-block:var(--s2);min-height:2.75rem;box-sizing:border-box}
 details.verder[open]{padding-bottom:var(--s3)}
 .ontslot{font:700 clamp(1.125rem,2vw,1.375rem)/1.35 Figtree,sans-serif;margin:1.5rem 0 0;color:var(--accent-tekst);max-width:none}
 .sysvannaar{margin-top:var(--s3);border-top:1px solid var(--lijn);padding-top:var(--s2)}

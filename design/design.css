@@ -93,7 +93,6 @@
 /* Ademen: wat verschijnt, komt zacht; niets springt. */
 @media(prefers-reduced-motion:no-preference){
   #inhoud{animation:o-adem .9s ease both}
-  .ontwerp details[open]>:not(summary){animation:o-adem .9s ease both}
 }
 @keyframes o-adem{from{opacity:0}to{opacity:1}}
 

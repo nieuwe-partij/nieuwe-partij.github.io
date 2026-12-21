@@ -108,7 +108,7 @@ const ONTWERPPRINCIPES = [
 /* Gedragingen: wat de regels doen zodra ze een scherm raken. `principes` en `onderdelen` zijn ids. */
 const GEDRAGINGEN = [
   { id: 'ontvouwen', label: 'Ontvouwen',
-    regel: 'Wat meer bevat, blijft gevouwen; één gebaar opent de volgende laag.',
+    regel: 'Wat meer bevat, blijft gevouwen; één gebaar opent de volgende laag. Elke uitklapper ademt: hij opent op een teug in (1 s) en sluit op een langere teug uit (1,5 s), en zijn pijltje draait mee.',
     verschijnt: [
       ['Programmapunten', 'Titel en intentie; de rest klapt open.'],
       ['Clusters in het experiment', 'Naam, aantal en toetsing; bijdragen en mediatie klappen open.']],
@@ -283,8 +283,8 @@ const COMPONENTEN = [
     waar: 'Programmapunten, bronnen, portalen.',
     beter: 'In het teken-formulier en het laboratorium blijven kaders waar je werkt.' },
   { id: 'uitklapper', label: 'Uitklapper', status: 'beter',
-    wat: 'Een titel met een driehoekje; de inhoud verschijnt eronder.',
-    wanneer: 'Verdieping die niet iedereen nodig heeft.', beweging: 'Duwt wat eronder staat omlaag.',
+    wat: 'Een titel met een pijltje; de inhoud verschijnt eronder.',
+    wanneer: 'Verdieping die niet iedereen nodig heeft.', beweging: 'Ademt open en dicht, in het tempo van een teug. Wat eronder staat, schuift mee. Eén regel voor elke uitklapper (details in css/site.css), geen eigen variant per plek.',
     waar: 'Programmapunten, AI-portaal, experimenten.',
     beter: 'Alleen onderaan een blok, nooit in een raster van kaarten naast elkaar: daar wordt het een keuzevak.' },
   { id: 'schermsectie', label: 'Schermsectie', status: 'nieuw',
@@ -582,9 +582,9 @@ const LESSEN = [
     principes: ['kleur-is-verschil', 'kader-is-handeling'] },
   { id: 'beweging-volgt-de-adem', label: 'Beweging volgt de adem', datum: '21 december 2026',
     regel: 'Wat abrupt of gehaast beweegt, voelt onrustig, ook als het snel en correct is.',
-    voorval: 'Steeds opnieuw: een menu dat sprong, een tip die te vroeg kwam, een scroll die te snel ging, een korte rit die even snel ging als een lange.',
+    voorval: 'Steeds opnieuw: een menu dat sprong, een uitklapper die openklapte, een tip die te vroeg kwam, een scroll die te snel ging, een korte rit die even snel ging als een lange.',
     les: 'Laat beweging de natuur volgen. Zacht vertrekken, zacht aankomen, uitademen langer dan inademen. Eerst de reactie, dan pas de uitleg. Een korte rit haalt de volle snelheid niet.',
-    opgelost: '--inademen, --uitademen, --adem en --kruis in css/site.css; de rit in js/beweging.js; gedragingen Ademen en Glijden.',
+    opgelost: '--inademen, --uitademen, --adem en --kruis in css/site.css; de rit in js/beweging.js; gedragingen Ademen, Glijden en Ontvouwen. Minder beweging moet ook ::details-content stilzetten: * vangt dat pseudo-element niet.',
     principes: ['kader-staat-stil', 'ontvouwen-nooit-vervangen'] },
   { id: 'meenemen-niet-verplaatsen', label: 'Meenemen, niet verplaatsen', datum: '21 december 2026',
     regel: 'Een site die de lezer razendsnel ergens neerzet, behandelt lezen als vervoer. Wij willen de lezer gezelschap houden.',

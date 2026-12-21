@@ -64,18 +64,6 @@ function Handtekenvak(vak) {
   };
 }
 
-/* IllustratieQr: ziet eruit als een QR-code, maar is er geen. De blokjes komen uit een vaste reeks, zonder
- * formaat- of foutcorrectiegegevens, dus een bankapp leest er niets uit. Bewust: dit is een prototype. */
-function IllustratieQr(n = 25) {
-  let z = 7;
-  const toeval = () => (z = (z * 16807) % 2147483647) % 100 < 46;
-  const oog = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
-  const inOog = (x, y) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-  let blokjes = '';
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inOog(x, y) && toeval()) blokjes += `M${x} ${y}h1v1h-1z`;
-  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Voorbeeld van een betaalcode, niet werkend" shape-rendering="crispEdges">${oog(0, 0)}${oog(n - 7, 0)}${oog(0, n - 7)}<path d="${blokjes}"/></svg>`;
-}
-
 function ProgressIndicator({ label, waarde, doel, sleutel, gekozen }) {
   const nvt = !doel;
   const pct = nvt ? 0 : Math.min(100, (waarde / doel) * 100);

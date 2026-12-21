@@ -208,7 +208,10 @@ alle('#belofte [data-wijze]').forEach(b => b.addEventListener('click', () => kie
 const wijzeUitAdres = () => { if (location.hash === '#teken-itsme') kiesWijze('itsme'); };
 addEventListener('hashchange', wijzeUitAdres);
 wijzeUitAdres();
-$('bQr').innerHTML = IllustratieQr();
+/* De betaalcode komt uit één instelling (TECHNIEK.betaalcode). Zolang ze een voorbeeld is, staat de noot erbij. */
+const code = TECHNIEK.betaalcode;
+Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? 'Betaalcode voor een symbolische euro' : 'Voorbeeld van een betaalcode, niet werkend' });
+alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = code.echt; });
 
 /* ---------- 5. Opvolging ---------- */
 const alleItems = VEREISTEN.flatMap(g => g.items);

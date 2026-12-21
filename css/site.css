@@ -366,7 +366,7 @@ input{font:1rem Inter,sans-serif;padding:0.75rem 0.875rem;border-radius:0.625rem
 .betaalkaart{display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3);margin:var(--s3) 0}
 .bedrag{font:700 2.5rem/1 Figtree,sans-serif;color:var(--kleur-tekst)}
 .qr{margin:0;display:grid;justify-items:center;gap:var(--s1);font-size:0.875rem;color:var(--mute)}
-.qr svg{width:9rem;height:9rem;background:#fff;fill:#1b2523;border-radius:0.5rem;padding:0.25rem}
+.qr img{width:9rem;height:9rem;border-radius:0.5rem}
 .illustratief{margin:0;color:var(--accent-tekst);font-weight:600}
 .betaalkaart .afvink{justify-self:stretch;text-align:left}.betaalkaart .afvink li{border-top:0;padding:var(--s1) 0}
 .citaat{margin:var(--s3) 0;padding:0 0 0 var(--s3);border-left:0.25rem solid var(--accent);font:500 1.0625rem/1.5 Figtree,sans-serif}

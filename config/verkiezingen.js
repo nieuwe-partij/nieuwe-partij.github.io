@@ -96,5 +96,5 @@ const STEUNVORMEN = [
   { id: 'belofte', titel: 'Een steunbelofte geven', uitleg: 'Laten weten dat je onze lijst wil steunen, zodat we je de officiële link kunnen sturen.', gewicht: 'Telt niet wettelijk mee.', beschikbaar: false },
   { id: 'lid', titel: 'Lid worden', uitleg: 'Mee beslissen over de partij zodra er statuten en een ledenwerking zijn.', gewicht: 'Kan pas na de oprichting.', beschikbaar: false },
   { id: 'vrijwilliger', titel: 'Vrijwilliger worden', uitleg: 'Mee handtekeningen verzamelen, teksten schrijven of het laboratorium helpen.', gewicht: 'Geen verplichting.', beschikbaar: false },
-  { id: 'voordracht', titel: 'Een voordrachtshandtekening', uitleg: 'Je officiële steun voor onze lijst in jouw kieskring, via Martine of op papier.', gewicht: 'Rechtsgeldig; wordt door de overheid gecontroleerd.', beschikbaar: false, wettelijk: true }
+  { id: 'voordracht', titel: 'Een voordrachtshandtekening', uitleg: 'Je officiële steun voor onze lijst in jouw kieskring: online in Martine, de toepassing van FOD Binnenlandse Zaken, of op papier.', gewicht: 'Rechtsgeldig; wordt door de overheid gecontroleerd.', beschikbaar: false, wettelijk: true }
 ];

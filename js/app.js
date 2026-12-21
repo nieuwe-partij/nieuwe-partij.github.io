@@ -146,16 +146,16 @@ $('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelij
   ? (v.kanaal === 'mail' ? `<a class="btn vol klein-btn" href="${esc(mailto)}" title="${esc(PARTIJ.contact)}">${icoon('pijl')}Stuur een e-mail</a>` : StatusIndicator('gedaan', 'stand', 'Mogelijk'))
   : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
 
-function kkPaneel(el, k) {
-  if (!k) { el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>Kies je gemeente</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`; return; }
+/* Het paneel naast het formulier. Met itsme komt de gemeente uit de itsme-gegevens; anders kies je ze zelf. */
+function kkPaneel(el, k, viaItsme) {
+  if (!k) { el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>${viaItsme ? 'Uit je itsme-gegevens' : 'Kies je gemeente'}</h2><p class="klein">Voor de Kamer zijn 200 tot 500 handtekeningen nodig per kieskring.</p>`; return; }
   const g = KK[k].kamer, t = telling(k), link = MARTINE[k];
-  el.innerHTML = `<span class="klein">Jouw kieskring</span><h2>${esc(KK[k].n)}</h2>
+  el.innerHTML = `<span class="klein">Jouw kieskring${viaItsme ? ', uit je itsme-gegevens' : ''}</span><h2>${esc(KK[k].n)}</h2>
     <span class="groot">${fmt(g)}</span><span>handtekeningen nodig voor de Kamer</span>
     <span class="balk" style="margin:14px 0"><i style="width:${Math.min(100, t / g * 100)}%"></i></span>
     <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : 'Onze lijst staat nog niet in Martine.'}</p>`;
 }
 kkPaneel($('tPaneel'), null);
-kkPaneel($('iPaneel'), null);
 
 const tGem = $('tGemeente');
 tGem.addEventListener('input', () => {
@@ -188,23 +188,36 @@ $('tTest').addEventListener('click', () => {
   tGem.dispatchEvent(new Event('input'));
 });
 
-/* itsme-demonstratie: geen echte authenticatie, niets bewaard. */
-let iKK = null;
-const stap = n => ['s1', 's2', 's3'].forEach((s, i) => { $(s).classList.toggle('actief', i === n - 1); $(s).classList.toggle('klaar', i < n - 1); });
-$('iGemeente').addEventListener('input', e => { iKK = kieskringVan(e.target.value); kkPaneel($('iPaneel'), iKK); $('iGemInfo').textContent = iKK ? `Kieskring ${KK[iKK].n}.` : ''; });
-$('iVerder').addEventListener('click', () => {
-  if (!iKK) { $('iGemInfo').textContent = 'Kies je gemeente uit de lijst.'; return; }
-  stap(2); $('iItsme').disabled = false; $('iItsme').focus();
-});
+/* Twee wijzen in één kaart (Stil kiezen): de kaart wisselt, nooit de pagina. Het paneel volgt de gekozen wijze. */
+let wijze = 'belofte', iKK = null;
+function kiesWijze(w) {
+  wijze = w;
+  alle('#tWijze [data-wijze]').forEach(b => b.setAttribute('aria-selected', b.dataset.wijze === w));
+  alle('#belofte .stapel>.laag').forEach(l => l.classList.toggle('aan', l.dataset.voor === w));
+  kkPaneel($('tPaneel'), w === 'itsme' ? iKK : kieskringVan(tGem.value), w === 'itsme');
+}
+alle('#belofte [data-wijze]').forEach(b => b.addEventListener('click', () => kiesWijze(b.dataset.wijze)));
+const wijzeUitAdres = () => { if (location.hash === '#teken-itsme') kiesWijze('itsme'); };
+addEventListener('hashchange', wijzeUitAdres);
+wijzeUitAdres();
+
+/* itsme-demonstratie: geen echte authenticatie, niets bewaard. De nagespeelde aanmelding geeft testgegevens. */
+const ITSME_TEST = { naam: 'Test Persoon', gemeente: 'Leuven' };
+const stap = n => ['s1', 's2'].forEach((s, i) => { $(s).classList.toggle('actief', i === n - 1); $(s).classList.toggle('klaar', i < n - 1); });
 $('iItsme').addEventListener('click', () => {
   $('iGsm').hidden = false; $('iItsme').disabled = true;
   $('iGsmTekst').textContent = 'Demonstratie: in de echte versie bevestig je hier in de itsme-app.';
   setTimeout(() => {
-    $('iGsmTekst').textContent = 'Gesimuleerd. Er is niets met itsme uitgewisseld.';
-    stap(3);
+    $('iGsm').hidden = $('iItsme').hidden = true;
+    $('iBevestigd').hidden = false;
+    $('iBevestigd').textContent = `Gesimuleerd met testgegevens: ${ITSME_TEST.naam}. Er is niets met itsme uitgewisseld.`;
+    iKK = kieskringVan(ITSME_TEST.gemeente);
+    $('iGemeente').value = ITSME_TEST.gemeente;
+    $('iGemInfo').textContent = `Uit je itsme-gegevens: kieskring ${KK[iKK].n}.`;
+    if (wijze === 'itsme') kkPaneel($('tPaneel'), iKK, true);
+    stap(2);
     const link = MARTINE[iKK];
     if (link) { $('iMartine').href = link; $('iMartine').textContent = 'Teken officieel in Martine'; $('iMartineNoot').textContent = ''; }
-    $('iS3').textContent = `Teken de lijst van ${PARTIJ.naam} in de kieskring ${KK[iKK].n} in Martine, de toepassing van FOD Binnenlandse Zaken. Daar log je zelf in met itsme of eID.`;
   }, 1500);
 });
 

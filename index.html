@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261225d">
+<link rel="stylesheet" href="css/site.css?v=20261225f">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -365,52 +365,51 @@
 
   <div class="band zacht scherm" id="belofte"><div class="wrap formgrid formkaart">
     <div>
-      <div class="subtabs" role="tablist"><a href="#belofte" aria-current="page">Steunbelofte</a><a href="#teken-itsme">Met itsme (demonstratie)</a></div>
-      <h2>Geef je steunbelofte</h2>
-      <div class="demo" data-demo><b>Demonstratiemodus.</b> Dit formulier verstuurt en bewaart niets. Gebruik gerust testgegevens: het gaat om het proces. We verzamelen pas gegevens als er een beveiligde opslag, een privacyverklaring en een duidelijke rechtsgrond zijn.</div>
-      <p class="contactnoot" data-contact-noot hidden>Wil je ons vandaag al echt bereiken? <a data-contact-link href="#">Stuur een e-mail</a>.</p>
-      <form id="fTeken" novalidate>
-        <div class="twee-v">
-          <div class="veld"><label for="tVoornaam">Voornaam</label><input id="tVoornaam" autocomplete="off" placeholder="Test"></div>
-          <div class="veld"><label for="tNaam">Naam</label><input id="tNaam" autocomplete="off" placeholder="Persoon"></div>
+      <div class="subtabs" role="tablist" aria-label="Hoe je tekent" id="tWijze"><button type="button" role="tab" id="tabBelofte" aria-controls="lBelofte" aria-selected="true" data-wijze="belofte">Steunbelofte</button><button type="button" role="tab" id="tabItsme" aria-controls="teken-itsme" aria-selected="false" data-wijze="itsme">Met itsme (demonstratie)</button></div>
+      <!-- Stil kiezen: beide wijzen liggen gestapeld in de kaart; een keuze wisselt de kaart, nooit de pagina. -->
+      <div class="stapel">
+        <div class="laag aan" data-voor="belofte" id="lBelofte" role="tabpanel" aria-labelledby="tabBelofte">
+          <h2>Geef je steunbelofte</h2>
+          <div class="demo" data-demo><b>Demonstratiemodus.</b> Dit formulier verstuurt en bewaart niets. Gebruik gerust testgegevens: het gaat om het proces. We verzamelen pas gegevens als er een beveiligde opslag, een privacyverklaring en een duidelijke rechtsgrond zijn.</div>
+          <p class="contactnoot" data-contact-noot hidden>Wil je ons vandaag al echt bereiken? <a data-contact-link href="#">Stuur een e-mail</a>.</p>
+          <form id="fTeken" novalidate>
+            <div class="twee-v">
+              <div class="veld"><label for="tVoornaam">Voornaam</label><input id="tVoornaam" autocomplete="off" placeholder="Test"></div>
+              <div class="veld"><label for="tNaam">Naam</label><input id="tNaam" autocomplete="off" placeholder="Persoon"></div>
+            </div>
+            <div class="veld"><label for="tGemeente">Gemeente waar je ingeschreven bent</label>
+              <input id="tGemeente" list="gemLijst" autocomplete="off" placeholder="Begin te typen, bv. Leuven">
+              <span class="klein" id="tGemInfo">Uit je gemeente volgt je kieskring.</span></div>
+            <div class="veld"><label for="tMail">E-mailadres</label><input id="tMail" type="email" autocomplete="off" placeholder="test@voorbeeld.be"></div>
+            <p class="fout" id="tFout" role="alert"></p>
+            <div class="rij"><button class="btn vol" type="submit">Probeer het formulier</button><button class="btn" type="button" id="tTest">Vul testgegevens in</button></div>
+          </form>
+          <div class="melding" id="tResultaat" hidden></div>
         </div>
-        <div class="veld"><label for="tGemeente">Gemeente waar je ingeschreven bent</label>
-          <input id="tGemeente" list="gemLijst" autocomplete="off" placeholder="Begin te typen, bv. Leuven">
-          <span class="klein" id="tGemInfo">Uit je gemeente volgt je kieskring.</span></div>
-        <div class="veld"><label for="tMail">E-mailadres</label><input id="tMail" type="email" autocomplete="off" placeholder="test@voorbeeld.be"></div>
-        <p class="fout" id="tFout" role="alert"></p>
-        <div class="rij"><button class="btn vol" type="submit">Probeer het formulier</button><button class="btn" type="button" id="tTest">Vul testgegevens in</button></div>
-      </form>
-      <div class="melding" id="tResultaat" hidden></div>
+        <div class="laag" data-voor="itsme" id="teken-itsme" role="tabpanel" aria-labelledby="tabItsme">
+          <h2>Teken met itsme</h2>
+          <div class="demo"><b>Demonstratie, geen echte authenticatie.</b> Er wordt niets met itsme uitgewisseld en niets bewaard. Een echte koppeling vraagt een contract met itsme of een erkende partner.</div>
+          <ol class="flow">
+            <li class="stap actief" id="s1"><h3>Bevestig wie je bent</h3>
+              <p>In de echte versie bevestig je in de itsme-app. Wij zouden enkel je naam, geboortejaar en woonplaats ontvangen.</p>
+              <div class="veld"><label for="iGemeente">Gemeente waar je ingeschreven bent</label>
+                <input id="iGemeente" readonly placeholder="Uit je itsme-gegevens">
+                <span class="klein" id="iGemInfo">Je hoeft niets te kiezen.</span></div>
+              <div class="gsm" id="iGsm" hidden><div id="iGsmTekst"></div></div>
+              <button class="btn itsme" id="iItsme" type="button">Simuleer itsme-bevestiging</button>
+              <p class="klein" id="iBevestigd" hidden></p></li>
+            <li class="stap" id="s2"><h3>Teken officieel in Martine</h3>
+              <p id="iS2">Martine is de onlinetoepassing van FOD Binnenlandse Zaken. Alleen daar telt je handtekening wettelijk; deze site wijst je de weg. Je meldt je er zelf aan, met itsme of eID.</p>
+              <a class="btn vol" id="iMartine" href="https://verkiezingen.fgov.be/kandidaten/hoe-stel-ik-mij-kandidaat" rel="noopener">Uitleg van de FOD over Martine</a>
+              <p class="klein" id="iMartineNoot">Onze lijsten staan nog niet in Martine.</p></li>
+          </ol>
+          <p class="klein terugweg">Liever zonder itsme? <button type="button" class="tekstknop" data-wijze="belofte">Geef je steunbelofte</button> en kies zelf je gemeente.</p>
+        </div>
+      </div>
     </div>
     <aside class="kkpaneel" aria-live="polite" id="tPaneel"></aside>
   </div></div>
   <div class="band donker slot" data-slot="teken"></div>
-</section>
-
-<section class="view" id="teken-itsme" data-pijler="teken">
-  <div class="band zacht"><div class="wrap formgrid">
-    <div>
-      <div class="subtabs" role="tablist"><a href="#belofte">Steunbelofte</a><a href="#teken-itsme" aria-current="page">Met itsme (demonstratie)</a></div>
-      <h1>Teken met itsme</h1>
-      <div class="demo"><b>Demonstratie, geen echte authenticatie.</b> Deze stappen tonen hoe het later kan werken. Er wordt niets met itsme uitgewisseld en niets bewaard. Een echte koppeling vraagt een contract met itsme of een erkende partner.</div>
-      <ol class="flow">
-        <li class="stap actief" id="s1"><h3>Waar ben je ingeschreven?</h3>
-          <div class="veld"><label for="iGemeente">Gemeente</label><input id="iGemeente" list="gemLijst" autocomplete="off" placeholder="Begin te typen"></div>
-          <p class="klein" id="iGemInfo"></p>
-          <button class="btn vol" id="iVerder" type="button">Verder</button></li>
-        <li class="stap" id="s2"><h3>Bevestig wie je bent</h3>
-          <p>In de echte versie krijg je een vraag in de itsme-app. De partij zou enkel je naam, geboortejaar en woonplaats ontvangen.</p>
-          <div class="gsm" id="iGsm" hidden><div id="iGsmTekst"></div></div>
-          <button class="btn itsme" id="iItsme" type="button" disabled>Simuleer itsme-bevestiging</button></li>
-        <li class="stap" id="s3"><h3>Teken officieel in Martine</h3>
-          <p id="iS3">De rechtsgeldige handtekening zet je in Martine, de toepassing van FOD Binnenlandse Zaken. Daar log je zelf in met itsme of eID.</p>
-          <a class="btn vol" id="iMartine" href="https://verkiezingen.fgov.be/kandidaten/hoe-stel-ik-mij-kandidaat" rel="noopener">Uitleg over Martine</a>
-          <p class="klein" id="iMartineNoot">Onze lijsten staan nog niet in Martine. Deze knop opent de uitleg van de FOD.</p></li>
-      </ol>
-    </div>
-    <aside class="kkpaneel" aria-live="polite" id="iPaneel"></aside>
-  </div></div>
 </section>
 
 <!-- ============ OPVOLGING ============ -->
@@ -717,7 +716,7 @@
 <script src="config/systemen.js?v=20261222l"></script>
 <script src="config/programma.js?v=20261222l"></script>
 <script src="config/onderzoek.js?v=20261222l"></script>
-<script src="config/verkiezingen.js?v=20261222l"></script>
+<script src="config/verkiezingen.js?v=20261225a"></script>
 <script src="config/bronnen.js?v=20261222l"></script>
 <script src="config/collectief.js?v=20261222l"></script>
 <script src="config/governance.js?v=20261222l"></script>
@@ -739,7 +738,7 @@
 <script src="js/ai/chaos.js?v=20261222l"></script>
 <script src="js/onthaal.js?v=20261225c"></script>
 <script src="js/beweging.js?v=20261224a"></script>
-<script src="js/app.js?v=20261224j"></script>
+<script src="js/app.js?v=20261225c"></script>
 <script src="js/weergave.js?v=20261224a"></script>
 </body>
 </html>

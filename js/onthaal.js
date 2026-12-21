@@ -30,11 +30,14 @@ $('wVoorbeeldKop').textContent = g.voorbeeld.titel;
 $('wVoorbeeld').innerHTML = g.voorbeeld.punten.map(t => `<li>${esc(t)}</li>`).join('');
 $('wVoorbeeldSlot').textContent = g.voorbeeld.slot;
 
-/* 4. Een ander perspectief: vijf delen in één veld, rond evenwicht. Geen links: het is een beeld. */
+/* 4. Een ander perspectief: vijf delen in één veld, rond evenwicht. Geen links: wie wil, trekt aan een deel. */
 $('wPerspectiefLead').textContent = O.perspectief.tekst[0];
 $('wPerspectief').innerHTML = O.perspectief.tekst.slice(1).map(alinea).join('');
 $('wSamenhang').setAttribute('viewBox', CONSTELLATIE_VIEWBOX);
 $('wSamenhang').insertAdjacentHTML('beforeend', Constellatie(O.perspectief.delen, { adres: null, midden: O.perspectief.midden }));
+$('wTrekHint').textContent = O.perspectief.hint;
+$('wTerug').textContent = O.perspectief.terug;
+Trekbaar($('wSamenhang'), { terug: $('wTerug') });
 
 /* 5. Een technologisch kantelpunt, met drie nuances. */
 const m = O.momentum;

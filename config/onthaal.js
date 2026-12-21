@@ -80,6 +80,8 @@ const ONTHAAL = {
       { id: 'overheid', naam: 'Overheid', werkwoord: 'beschermt en verbindt', icoon: 'zuil', kleur: '#2D85C3' },
       { id: 'technologie', naam: 'Technologie', werkwoord: 'versterkt en versnelt', icoon: 'lamp', kleur: '#6b6fb5' }],
     midden: 'evenwicht',
+    /* Onder het beeld: wie wil, trekt aan een deel. Het evenwicht in het midden blijft staan. */
+    hint: 'Trek aan een deel en kijk wat meebeweegt.', terug: 'Beginstand',
     tekst: ['Mensen, natuur, economie, overheid en technologie zijn geen losse onderdelen. Ze beïnvloeden elkaar voortdurend.',
       'Wie aan één ervan trekt, verschuift de andere. Een regel voor de economie raakt mensen; een nieuwe technologie verandert wat een overheid kan.',
       'Een goed werkende samenleving ontstaat niet alleen door meer controle of meer regels. Ze ontstaat door evenwicht, verantwoordelijkheid, ruimte en inzicht.'] },

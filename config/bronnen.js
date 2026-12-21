@@ -19,6 +19,14 @@ const BRONNEN = {
     url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&table_name=wet&cn=1989070434', geraadpleegd: '2026-12-21' },
   'itsme-prijs': { titel: 'itsme Identification Service: prijs per actieve gebruiker, in schijven, op aanvraag', uitgever: 'itsme',
     url: 'https://www.itsme-id.com/business/platform/identification', geraadpleegd: '2026-12-21' },
+  'kamer-kiesstelsel': { titel: 'Infofiche: de verkiezing van de Kamer (11 kieskringen, kiesdrempel van 5% per kieskring, D\'Hondt)', uitgever: 'Kamer van volksvertegenwoordigers',
+    url: 'https://www.dekamer.be/pdf_sections/pri/fiche/nl_09_00.pdf', geraadpleegd: '2026-12-22' },
+  'fod-zetelverdeling': { titel: 'Telling, verdeling van de zetels en aanwijzing van de verkozenen', uitgever: 'FOD Binnenlandse Zaken',
+    url: 'https://verkiezingen.fgov.be/algemeen/telling-verdeling-van-de-zetels-en-aanwijzing-van-de-verkozenen', geraadpleegd: '2026-12-22' },
+  'uitslag-kamer-2024': { titel: 'Resultaat verkiezingen Kamer van volksvertegenwoordigers, 9 juni 2024: het Rijk (8.368.029 ingeschreven kiezers)', uitgever: 'FOD Binnenlandse Zaken',
+    url: 'https://verkiezingsresultaten.belgium.be/nl/election-results/kamer-van-volksvertegenwoordigers/2024/rijk/251712', geraadpleegd: '2026-12-22' },
+  'uitslag-kamer-2024-antwerpen': { titel: 'Resultaat verkiezingen Kamer van volksvertegenwoordigers, 9 juni 2024: kieskring Antwerpen (1.191.187 geldige stemmen)', uitgever: 'FOD Binnenlandse Zaken',
+    url: 'https://verkiezingsresultaten.belgium.be/nl/election-results/kamer-van-volksvertegenwoordigers/2024/kieskring/250987', geraadpleegd: '2026-12-22' },
   'vl-kandidaat': { titel: 'Hoe kandidaat stellen (lokale verkiezingen)', uitgever: 'Vlaamse overheid',
     url: 'https://www.vlaanderen.be/vlaanderen-kiest/kandidaatstelling/hoe-kandidaat-stellen', geraadpleegd: '2026-12-19' }
 };

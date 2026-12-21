@@ -50,7 +50,13 @@ cd lab && npm test
 
 Werk bij een inhoudelijke controle ook `PARTIJ.laatsteActualisatie` en de `geraadpleegd`-datums van de bronnen bij.
 
-Verhoog bij elke publicatie het versienummer `?v=` achter de CSS- en JS-bestanden in `index.html`. Anders kan een browser oude en nieuwe bestanden door elkaar gebruiken (GitHub Pages bewaart ze 10 minuten in de cache).
+Voer na elke wijziging aan een CSS- of JS-bestand dit uit:
+
+```bash
+node scripts/versie.mjs
+```
+
+Het zet achter elk bestand dat een pagina laadt (`?v=`) een versie die uit de inhoud volgt, in elke pagina: de site, het ontwerpportaal en het laboratorium. Anders kan een browser oude en nieuwe bestanden door elkaar gebruiken (GitHub Pages bewaart ze 10 minuten in de cache). `node scripts/versie.mjs --controle` schrijft niets en faalt als een versie niet klopt.
 
 Zie [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md) voor de opbouw en [docs/LABORATORIUM.md](docs/LABORATORIUM.md) voor hoe het laboratorium kan groeien.
 

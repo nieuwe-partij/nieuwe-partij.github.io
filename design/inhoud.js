@@ -329,7 +329,7 @@ const COMPONENTEN = [
   { id: 'aanhef', label: 'Aanhef', status: 'nieuw',
     wat: 'De vaste opening van een sectie, naar het voorbeeld van Stap binnen: een klein bovenschrift, een grote titel, een korte beschrijving, en dan de inhoud over de volle breedte.',
     richtlijnen: [
-      ['Bovenschrift', 'Twee of drie woorden die zeggen waar je bent: Wat we zien, Waarom nu, Doe mee. Geen herhaling van de titel.'],
+      ['Bovenschrift', 'De middelste van drie lagen: het navigatiewoord noemt de sectie, het bovenschrift gaat een stap dieper (waar, wanneer), de titel geeft de volle betekenis. Het verhaal, Waar het begon, Het menselijke verhaal. Geen laag herhaalt een andere.'],
       ['Titel', 'Groot en kort, hooguit 24 tekens breed per regel.'],
       ['Korte beschrijving', 'Eén of twee zinnen, hooguit 36rem breed, in een rustiger grijs. Wat langer is, volgt eronder of in kolommen (.kolommen).'],
       ['Inhoud', 'Over de volle breedte, onder de aanhef.'],

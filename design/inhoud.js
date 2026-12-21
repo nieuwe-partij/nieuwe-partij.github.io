@@ -471,7 +471,7 @@ const SCHRIJFREGELS = [
     voorbeeld: [['Niet', 'Ons systeem garandeert transparantie.'], ['Wel', 'Een prototype; nog niet getoetst.']],
     principes: ['niets-verzonnen'] },
   { id: 'link-zegt-waarheen', label: 'Een link zegt waar hij heen gaat',
-    regel: 'De linktekst noemt de bestemming. Ze herhaalt niet wat er al boven staat.',
+    regel: 'De linktekst noemt de bestemming. Ze herhaalt niet wat er al boven staat: een label onder een titel voegt iets toe.',
     waarom: 'Wie de titel twee keer leest, gaat zoeken naar het verschil, en vindt er geen.',
     voorbeeld: [['Niet', 'Onderzoekslijn in het laboratorium: Eerlijke besluitvorming, onder de titel Eerlijke besluitvorming.'], ['Wel', 'Naar de onderzoekslijn in het laboratorium.']],
     principes: ['een-onderdeel-een-vorm', 'elk-onderdeel-een-deur'] },

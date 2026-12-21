@@ -35,10 +35,10 @@ const ONTHAAL = {
   /* 3. Waar geloven we in? Identiteit, richtinggevende formuleringen (elk bij een bestaand principe) en onze kleur. */
   geloven: {
     tekst: 'Dit is geen pleidooi voor individualisme zonder verantwoordelijkheid. Het gaat over een samenleving waarin mensen ruimte krijgen om hun eigen leven vorm te geven, zonder anderen hun overtuigingen, levenswijze of keuzes op te leggen.',
-    /* [zo wel, zonder dat, principe-id] */
+    /* [zo wel, zonder dat, principe-id]: een waarde, wat ze wordt als ze doorslaat, en het principe dat haar in evenwicht houdt. Nooit de waarde zelf. */
     richtingen: [
-      ['Vrijheid', 'zonder afhankelijkheid', 'vrijheid'],
-      ['Verantwoordelijkheid', 'zonder verstikking', 'verantwoordelijkheid'],
+      ['Vrijheid', 'zonder afhankelijkheid', 'creativiteit'],
+      ['Verantwoordelijkheid', 'zonder verstikking', 'evenwicht'],
       ['Solidariteit', 'zonder betutteling', 'zorg'],
       ['Vertrouwen', 'zonder blindheid', 'transparantie'],
       ['Technologie', 'zonder menselijke onderwerping', 'wijsheid'],

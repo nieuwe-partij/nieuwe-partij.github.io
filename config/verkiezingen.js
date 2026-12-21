@@ -81,7 +81,7 @@ const VEREISTEN = [
 /* Deadlines. `datum` alleen als ze vastligt; anders een omschrijving. `onzeker`: een scenario, geen vastgelegde datum. */
 const DEADLINES = [
   { wat: 'Vervroegde verkiezingen?', wanneer: '2027?', onzeker: true,
-    uitleg: 'Niets wijst er officieel op, en toch sluiten we het niet uit. Een nieuwe partij op twee jaar tijd op het stembiljet krijgen leek lang onhaalbaar. Met AI willen we aantonen dat het vandaag plots wel realistisch is. We zetten ons klaar in de startblokken.' },
+    uitleg: 'Niets wijst er officieel op, en toch sluiten we het niet uit. Een nieuwe partij op drie maanden tijd op het stembiljet krijgen leek lang onhaalbaar. Met AI willen we aantonen dat het vandaag plots wel realistisch is. We zetten ons klaar in de startblokken.' },
   { wat: 'Verkiezingen voor Kamer, Vlaams en Europees Parlement', wanneer: '2029, datum nog niet officieel bekend', vast: false },
   { wat: 'Lijsten indienen', wanneer: 'Uiterlijk de 56e dag voor de verkiezingen, om 12 uur (in 2024: zaterdag 13 april)', bron: 'fod-kamer', vast: false },
   { wat: 'Verkiezingsuitgaven aangeven', wanneer: 'Binnen 45 dagen na de verkiezingen; giften vanaf 125 euro registreren', bron: 'fod-kamer', vast: false }

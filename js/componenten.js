@@ -17,11 +17,11 @@ const principe = id => PRINCIPES.find(p => p.id === id);
 const programmapunt = id => PROGRAMMA.find(p => p.id === id);
 const onderzoekslijn = id => ONDERZOEK.find(o => o.id === id);
 
-/* Labels van een onderzoeksstatus of de stand van een vereiste. */
-const STAND = { open: 'Nog te doen', bezig: 'Bezig', gedaan: 'Gedaan' };
+/* De stand van een vereiste of een stap: één woord en één icoon, overal hetzelfde (bord, legende, transparantie). */
+const STAND = { gedaan: { label: 'Gedaan', icoon: 'vink' }, bezig: { label: 'Bezig', icoon: 'spiraal' }, open: { label: 'Nog te doen', icoon: 'klok' } };
 
 function StatusIndicator(sleutel, soort = 'onderzoek', eigenLabel) {
-  const label = eigenLabel || (soort === 'onderzoek' ? STATUSSEN[sleutel]?.label : STAND[sleutel]);
+  const label = eigenLabel || (soort === 'onderzoek' ? STATUSSEN[sleutel]?.label : STAND[sleutel]?.label);
   const uitleg = soort === 'onderzoek' ? STATUSSEN[sleutel]?.uitleg : '';
   return `<span class="status s-${esc(sleutel)}" title="${esc(uitleg)}">${esc(label || sleutel)}</span>`;
 }

@@ -6,6 +6,20 @@
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nr = i => String(i + 1).padStart(2, '0');
+/* Een aantal in woorden: vierentwintig, drieëntwintig. Boven de honderd blijft het een getal. */
+const EENHEDEN = ['', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien', 'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien'];
+const TIENTALLEN = ['', '', 'twintig', 'dertig', 'veertig', 'vijftig', 'zestig', 'zeventig', 'tachtig', 'negentig'];
+function telwoord(n) {
+  if (n < 20) return EENHEDEN[n] || String(n);
+  if (n >= 100) return String(n);
+  const e = EENHEDEN[n % 10], t = TIENTALLEN[Math.floor(n / 10)];
+  return e ? `${e}${e.endsWith('e') ? 'ë' : 'e'}n${t}` : t;
+}
+/* Tellingen worden nooit met de hand geschreven: {N} of {n} is het aantal van de eigen soort, {N:soort} dat van een andere. */
+const tel = (tekst, eigen) => tekst && tekst.replace(/\{([Nn])(?::(\w+))?\}/g, (_, h, soort) => {
+  const w = telwoord(SOORTEN[soort || eigen].lijst.length);
+  return h === 'N' ? w[0].toUpperCase() + w.slice(1) : w;
+});
 const deurLink = (soort, id) => `deur.html#${soort}/${id}`;
 const vind = (soort, id) => SOORTEN[soort].lijst.find(x => x.id === id);
 const pagina = document.body.dataset.pagina || 'vrij';
@@ -81,13 +95,14 @@ function Deur() {
 
 function Lijst(soort) {
   const S = SOORTEN[soort];
-  inhoud.innerHTML = kopblok(S.meervoud, S.titel, S.intro) + band(`${inhoud.innerHTML}
-    <p class="o-telling">${esc(S.telling)}</p>${Deuren(soort)}
+  inhoud.innerHTML = kopblok(S.meervoud, S.titel, tel(S.intro, soort)) + band(`${inhoud.innerHTML}
+    <p class="o-telling">${esc(tel(S.telling, soort))}</p>${Deuren(soort)}
     ${S.slot ? `<p class="o-slot">${esc(S.slot)}</p>` : ''}`);
 }
 
 /* Het portaal: een vaste inhoudskolom links, genummerde secties rechts. Elke lijst toont zich volgens haar trap. */
 function Portaal() {
+  inhoud.innerHTML = tel(inhoud.innerHTML);
   const secties = [...inhoud.querySelectorAll('[data-sectie]')];
   const kop = inhoud.querySelector('[data-kop]');
   inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
@@ -104,6 +119,7 @@ function Portaal() {
 
 /* Glijden: Rit() en glijd() staan sinds stap 5 in js/beweging.js, gedeeld met de site. */
 document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // een nieuw tabblad blijft een nieuw tabblad
   const a = e.target.closest('a[href^="#"]'), doel = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
   if (!doel || pagina === 'deur') return;
   e.preventDefault();

@@ -48,7 +48,8 @@ html[data-lezen=ruim] :is(em,i:not([class]):not(:empty)){font-style:normal}
 body{container:pagina / inline-size}
 /* Ankers landen onder de kop, en onder de subnavigatie wanneer de pagina er een heeft (die blijft hangen). */
 /* --sub-actief: de hoogte van de subnavigatie, alleen op een pagina die er een heeft. */
-html{--sub-actief:0px;scroll-padding-top:calc(var(--kop,4.4375rem) + var(--sub-actief) + var(--s2))}
+/* --kop: de hoogte van de kop, één keer. app.js meet de echte hoogte; dit is de waarde tot dan (gewone grootte). */
+html{--kop:4.375rem;--sub-actief:0px;scroll-padding-top:calc(var(--kop) + var(--sub-actief) + var(--s2))}
 html:has(.view.aan>.sub){--sub-actief:var(--subnav,3.3125rem)}
 /* Typografie: een stap kleiner, dichter bij de maat van een gesprek; titels lichter en meegroeiend met het venster.
    Eerst beproefd in design/ (zie design/stijl.html). */
@@ -124,7 +125,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
   nav[aria-label=Hoofdmenu] a{font-size:.6875rem;padding-inline:.125rem}.logo{font-size:1rem;flex:1}}
 
 /* Subnavigatie: blijft onder de kop hangen zodra je ze voorbijscrolt; de sectie waar je bent, kleurt (.hier). */
-.sub{padding-block:0;border-bottom:1px solid var(--lijn);position:sticky;top:var(--kop,4.4375rem);z-index:9;background:var(--bg)}
+.sub{padding-block:0;border-bottom:1px solid var(--lijn);position:sticky;top:var(--kop);z-index:9;background:var(--bg)}
 .sub .rij{flex-wrap:nowrap;gap:0.25rem}.sub a{flex:none;text-decoration:none;padding:0.875rem 0.75rem;font-weight:500;color:var(--mute);transition:color var(--uitademen) var(--adem),box-shadow var(--uitademen) var(--adem)}.sub a:hover{color:var(--ink)}
 .sub a.hier{color:var(--kleur-tekst);box-shadow:inset 0 -2px 0 var(--kleur-tekst);transition-duration:.6s}
 @media(prefers-reduced-motion:reduce){.sub a{transition:none}}
@@ -151,14 +152,14 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Schermritme, voorlopig voor laptops: een .scherm-sectie past op één scherm, en de hero laat
    de titel van de volgende sectie binnenpiepen. --kop en --subnav meet app.js. */
 @container pagina (min-width:64rem){
-  .scherm{min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
+  .scherm{min-height:calc(100svh - var(--kop) - var(--sub-actief));display:grid;align-content:center;padding-block:var(--s2)}
   /* .start: de inhoud begint bovenaan, zodat het begin binnenpiept onder de band ervoor. */
   .scherm.start{align-content:start;padding-top:var(--s4)}
   /* .piekt: een band vult het scherm op het binnenpiepen na; de inhoud staat in het midden, met ruimte. */
-  .piekt{min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
+  .piekt{min-height:calc(100svh - var(--kop) - var(--sub-actief) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
   .scherm>.wrap,.piekt>.wrap{width:100%}
   .scherm p{max-width:none}
-  .hero{min-height:calc(100svh - var(--kop,4.5625rem) - var(--subnav,3.3125rem) - var(--piek));display:grid;align-content:center;padding-block:clamp(var(--s2),4svh,var(--s5))}
+  .hero{min-height:calc(100svh - var(--kop) - var(--subnav,3.3125rem) - var(--piek));display:grid;align-content:center;padding-block:clamp(var(--s2),4svh,var(--s5))}
   .hero h1{font-size:clamp(2rem,min(3.6vw,6svh),2.875rem)}
   .hero .lead{font-size:clamp(1rem,min(1.25vw,2.3svh),1.125rem)}
   #waarom{padding-top:var(--s5)}
@@ -170,7 +171,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
     .principe-detail h3{font-size:1.5rem}.principe-detail .definitie{font-size:1rem;margin-bottom:var(--s2)}
     .principe-detail h4{margin-top:var(--s2)}.principe-detail dl{gap:0.25rem var(--s3)}
   }
-  .hero svg.kaart{max-height:calc(100svh - var(--kop,4.5625rem) - var(--subnav,3.3125rem) - var(--piek) - 9.375rem);display:block;margin-inline:auto}
+  .hero svg.kaart{max-height:calc(100svh - var(--kop) - var(--subnav,3.3125rem) - var(--piek) - 9.375rem);display:block;margin-inline:auto}
 }
 
 /* waarom */
@@ -814,9 +815,9 @@ details.verder[open]{padding-bottom:var(--s3)}
 @container pagina (min-width:64rem){
   /* Schermritme zonder klassen: elke sectie van het onthaal neemt minstens één scherm in (onder kop en
      subnavigatie), met de inhoud in het midden. Wat langer is, groeit gewoon door. Zie component Schermsectie. */
-  .onthaal>.band:not(.sub,.onthaalhero,.kantel){min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief));display:grid;align-content:center;padding-block:calc(var(--lucht) * 2)}  /* de rand van een scherm: 2 × lucht, ook relatief */
+  .onthaal>.band:not(.sub,.onthaalhero,.kantel){min-height:calc(100svh - var(--kop) - var(--sub-actief));display:grid;align-content:center;padding-block:calc(var(--lucht) * 2)}  /* de rand van een scherm: 2 × lucht, ook relatief */
   .onthaal>.band:not(.sub,.onthaalhero,.kantel)>.wrap{width:100%}
-  .onthaalhero{min-height:calc(100svh - var(--kop,4.5625rem) - var(--subnav,3.3125rem) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
+  .onthaalhero{min-height:calc(100svh - var(--kop) - var(--subnav,3.3125rem) - var(--piek));display:grid;align-content:center;padding-block:var(--s4)}
   .onthaalhero>.wrap{width:100%}
 }
 
@@ -996,7 +997,7 @@ details.verder[open]{padding-bottom:var(--s3)}
    dat rechtsonder opstaat en het scherm vult. De spiraal draait mee in; daarna verschijnt de tekst.
    Zonder scrollgedreven animatie, of wie minder beweging vraagt: meteen de eindtoestand. */
 /* overflow:clip, niet hidden: hidden maakt de band zelf tot scrollcontainer, en dan volgt de tijdlijn de band in plaats van de pagina. */
-.kantel{position:relative;isolation:isolate;overflow:clip;color:#fff;min-height:calc(100svh - var(--kop,4.5625rem) - var(--sub-actief,0px));display:grid;align-content:center}
+.kantel{position:relative;isolation:isolate;overflow:clip;color:#fff;min-height:calc(100svh - var(--kop) - var(--sub-actief,0px));display:grid;align-content:center}
 .kantel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blend)}
 .kantel>.wrap{width:100%}
 .kantel .aanhef h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.05;max-width:none}

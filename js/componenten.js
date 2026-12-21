@@ -17,10 +17,18 @@ function StatusIndicator(sleutel, soort = 'onderzoek', eigenLabel) {
   return `<span class="status s-${esc(sleutel)}" title="${esc(uitleg)}">${esc(label || sleutel)}</span>`;
 }
 
-function EvidenceReference(bronId) {
+/* `metUitgever: false` binnen een groep die de uitgever al als kop draagt. */
+function EvidenceReference(bronId, { metUitgever = true } = {}) {
   const b = BRONNEN[bronId];
   if (!b) return '';
-  return `<a class="bron" href="${esc(b.url)}" rel="noopener">${icoon('link')}<span>${esc(b.uitgever)}: ${esc(b.titel)}<small>geraadpleegd op ${esc(datum(b.geraadpleegd))}</small></span></a>`;
+  return `<a class="bron" href="${esc(b.url)}" rel="noopener">${icoon('link')}<span>${metUitgever ? esc(b.uitgever) + ': ' : ''}${esc(b.titel)}<small>geraadpleegd op ${esc(datum(b.geraadpleegd))}</small></span></a>`;
+}
+
+/* Alle bronnen, gegroepeerd per uitgever, elk onder een uitklapper. */
+function BronnenPerUitgever() {
+  const groepen = new Map();
+  for (const id of Object.keys(BRONNEN)) groepen.set(BRONNEN[id].uitgever, [...(groepen.get(BRONNEN[id].uitgever) || []), id]);
+  return [...groepen].map(([uitgever, ids]) => `<details class="bronnengroep"><summary>${esc(uitgever)}</summary>${ids.map(id => EvidenceReference(id, { metUitgever: false })).join('')}</details>`).join('');
 }
 
 /* Martine: de eerste vermelding in een tekst linkt naar de uitleg van de FOD, zodat je kunt nalezen wat ze betekent.

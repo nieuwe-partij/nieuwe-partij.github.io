@@ -321,7 +321,7 @@ const COMPONENTEN = [
   { id: 'uitklapper', label: 'Uitklapper', status: 'beter',
     wat: 'Een titel met een pijltje; de inhoud verschijnt eronder.',
     wanneer: 'Verdieping die niet iedereen nodig heeft.', beweging: 'Ademt open en dicht, in het tempo van een teug. Wat eronder staat, schuift mee. Eén regel voor elke uitklapper (details in css/site.css), geen eigen variant per plek. Wie minder beweging vraagt, ziet hem meteen open: ook ::details-content staat dan stil, want * vangt dat pseudo-element niet.',
-    waar: 'Programmapunten, AI-portaal, experimenten, de gevouwen lijsten van het ontwerpportaal.',
+    waar: 'Programmapunten, AI-portaal, experimenten, de officiële bronnen (één per uitgever), de gevouwen lijsten van het ontwerpportaal.',
     beter: 'Alleen onderaan een blok, nooit in een raster van kaarten naast elkaar: daar rekt een open kaart haar buren mee en duwt ze de volgende rij uit beeld. Gebruik dan een keuzevak.' },
   { id: 'schermsectie', label: 'Schermsectie', status: 'nieuw',
     wat: 'Een sectie die op één laptopscherm past, verticaal gecentreerd.',

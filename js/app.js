@@ -299,7 +299,7 @@ $('oDeadlines').innerHTML = DEADLINES.map(d => `<li class="${d.onzeker ? 'onzeke
 /* De stand komt uit STAND in componenten.js: vinkje = gedaan, spiraal = bezig, klokje = nog te doen. */
 $('oStandLegende').innerHTML = Object.entries(STAND).map(([s, st]) => `<span class="t-${s}">${icoon(st.icoon)}${st.label}</span>`).join('');
 $('oTransparantie').innerHTML = TRANSPARANTIE.map(g => `<section><h3>${esc(g.titel)}</h3><ul>${g.items.map(([t, s, link]) => `<li class="t-${esc(s)}">${icoon(STAND[s].icoon, STAND[s].label)}<span>${esc(t)}${link ? ` <a href="${esc(link)}">Bekijk de verkenning</a>` : ''}</span></li>`).join('')}</ul></section>`).join('');
-$('oBronnen').innerHTML = Object.keys(BRONNEN).map(EvidenceReference).join('');
+$('oBronnen').innerHTML = BronnenPerUitgever();
 
 /* ---------- 6. Laboratorium ---------- */
 $('lNiveaus').innerHTML = KENNISNIVEAUS.map(([n, u]) => `<li><b>${esc(n)}</b><span>${esc(u)}</span></li>`).join('');

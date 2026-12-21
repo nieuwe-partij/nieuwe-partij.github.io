@@ -32,11 +32,13 @@ const PARTIJ = {
 const TECHNIEK = {
   backend: null,           // URL van een API met privacyverklaring en rechtsgrond, of null
   privacyverklaring: null, // URL, of null
-  /* De betaalcode voor de symbolische euro (Teken › Met € 1). Zolang `echt` false is, toont de site
-   * een illustratie die niet werkt, met de noot "Illustratief prototype". De echte code: zet het bestand
-   * in img/ (bv. img/betaalcode.png), wijs `beeld` ernaar en zet `echt` op true. Kijk dan de zinnen
-   * over geld in #lBijdrage (index.html) opnieuw na. */
-  betaalcode: { beeld: 'img/betaalcode-voorbeeld.svg', echt: false },
+  /* De symbolische euro (Teken › Met € 1): een lege rekening, geopend voor dit experiment.
+   * `code`: zolang `echt` false is, toont de site een illustratie die niet werkt, met de noot
+   * "Illustratief prototype". De echte code: zet het bestand in img/, wijs `beeld` ernaar, zet `echt` op true. */
+  betaling: {
+    iban: 'BE83 3632 8308 2315', bank: 'ING', naam: 'Yves Langeraert',
+    code: { beeld: 'img/betaalcode-voorbeeld.svg', echt: false }
+  },
   broncode: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io',
   licentie: 'https://github.com/nieuwe-partij/nieuwe-partij.github.io/blob/main/LICENSE.md',
   sjabloon: 'https://github.com/nieuwe-partij/template'

@@ -363,11 +363,16 @@ input{font:1rem Inter,sans-serif;padding:0.75rem 0.875rem;border-radius:0.625rem
              linear-gradient(to bottom right,transparent calc(50% - 1px),var(--rood) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 .subtabs .doorgehaald[aria-selected=true]{color:var(--ink);background-color:var(--kaart);border-color:var(--rood)}
 /* De symbolische euro: bedrag, voorbeeldcode en wat je bank doet, in één kaart. */
-.betaalkaart{display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3);margin:var(--s3) 0}
+.betaalkaart{container-type:inline-size;display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3);margin:var(--s3) 0}
 .bedrag{font:700 2.5rem/1 Figtree,sans-serif;color:var(--kleur-tekst)}
 .qr{margin:0;display:grid;justify-items:center;gap:var(--s1);font-size:0.875rem;color:var(--mute)}
 .qr img{width:9rem;height:9rem;border-radius:0.5rem}
 .illustratief{margin:0;color:var(--accent-tekst);font-weight:600}
+.rekening{justify-self:stretch;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s2);margin:0;text-align:left;font-size:0.9375rem;border-top:1px solid var(--lijn);padding-top:var(--s2)}
+.rekening dt{color:var(--mute)}.rekening dd{margin:0;font-weight:600}
+#bIban{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rekening .tekstknop{font-weight:400;font-size:0.875rem;margin-left:var(--s1)}
+@container (max-width:24rem){.rekening{grid-template-columns:1fr;gap:0}.rekening dd+dt{margin-top:var(--s1)}}
 .betaalkaart .afvink{justify-self:stretch;text-align:left}.betaalkaart .afvink li{border-top:0;padding:var(--s1) 0}
 .citaat{margin:var(--s3) 0;padding:0 0 0 var(--s3);border-left:0.25rem solid var(--accent);font:500 1.0625rem/1.5 Figtree,sans-serif}
 .citaat p{margin:0 0 var(--s1)}.citaat p:last-child{margin:0}

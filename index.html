@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261225j">
+<link rel="stylesheet" href="css/site.css?v=20261225k">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -403,12 +403,18 @@
             <span class="bedrag">€ 1,00</span>
             <figure class="qr"><img id="bQr" alt="" width="144" height="144"><figcaption>Scan met je bankapp</figcaption></figure>
             <p class="klein illustratief" data-voorbeeld>Illustratief prototype · Geen werkende betaalcode</p>
+            <dl class="rekening">
+              <dt>Of schrijf over naar</dt><dd><span id="bIban"></span> <button type="button" class="tekstknop" id="bKopieer">Kopieer</button><span class="vh" id="bGekopieerd" aria-live="polite"></span></dd>
+              <dt>Op naam van</dt><dd id="bNaam"></dd>
+              <dt>Bank</dt><dd id="bBank"></dd>
+            </dl>
             <ul class="afvink"><li><span data-icoon="vink"></span><span>Bevestiging via je eigen bank</span></li><li><span data-icoon="vink"></span><span>Geen bijkomende app nodig</span></li></ul>
           </div>
+          <p class="klein">Voor dit experiment openden we een lege rekening. Slaat het aan, dan gaan we gewoon verder.</p>
           <p><b>Vrijwillig, nooit een voorwaarde.</b> Je steun telt evengoed zonder betaling: <button type="button" class="tekstknop" data-wijze="belofte">geef je steunbelofte</button>.</p>
           <blockquote class="citaat"><p>De kleinste stap is soms geen nieuwe technologie bouwen, maar een bestaande technologie een nieuwe betekenis geven.</p>
             <p>Van betalen om identiteit te verifiëren, naar steun ontvangen via een bewuste, geauthenticeerde handeling.</p></blockquote>
-          <p class="klein"><span data-voorbeeld>We ontvangen nog geen geld. </span>De wet laat een gift aan een partij alleen toe van een persoon, tot € 500 per jaar.<br><span data-bewijs="wet-partijfinanciering"></span></p>
+          <p class="klein">De wet laat een gift aan een partij alleen toe van een persoon, tot € 500 per jaar.<br><span data-bewijs="wet-partijfinanciering"></span></p>
         </div>
         <div class="laag" data-voor="itsme" id="teken-itsme" role="tabpanel" aria-labelledby="tabItsme">
           <h2>Met itsme: bewust niet</h2>
@@ -734,7 +740,7 @@
 
 <datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261225a"></script>
+<script src="config.js?v=20261225b"></script>
 <script src="config/principes.js?v=20261224d"></script>
 <script src="config/chaos.js?v=20261222l"></script>
 <script src="config/systemen.js?v=20261222l"></script>
@@ -762,7 +768,7 @@
 <script src="js/ai/chaos.js?v=20261222l"></script>
 <script src="js/onthaal.js?v=20261225c"></script>
 <script src="js/beweging.js?v=20261224a"></script>
-<script src="js/app.js?v=20261225g"></script>
+<script src="js/app.js?v=20261225i"></script>
 <script src="js/weergave.js?v=20261224a"></script>
 </body>
 </html>

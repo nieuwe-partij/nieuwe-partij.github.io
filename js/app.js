@@ -208,10 +208,20 @@ alle('#belofte [data-wijze]').forEach(b => b.addEventListener('click', () => kie
 const wijzeUitAdres = () => { if (location.hash === '#teken-itsme') kiesWijze('itsme'); };
 addEventListener('hashchange', wijzeUitAdres);
 wijzeUitAdres();
-/* De betaalcode komt uit één instelling (TECHNIEK.betaalcode). Zolang ze een voorbeeld is, staat de noot erbij. */
-const code = TECHNIEK.betaalcode;
+/* De symbolische euro komt uit één instelling (TECHNIEK.betaling): rekening en betaalcode.
+ * Zolang de code een voorbeeld is, staat de noot erbij. */
+const betaling = TECHNIEK.betaling, code = betaling.code;
 Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? 'Betaalcode voor een symbolische euro' : 'Voorbeeld van een betaalcode, niet werkend' });
 alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = code.echt; });
+$('bIban').textContent = betaling.iban; $('bNaam').textContent = betaling.naam; $('bBank').textContent = betaling.bank;
+/* Kopieer: lukt het klembord niet, dan staat het IBAN geselecteerd en kopieer je het zelf. */
+$('bKopieer').addEventListener('click', async () => {
+  let melding = 'Gekopieerd';
+  try { await navigator.clipboard.writeText(betaling.iban.replace(/\s/g, '')); }
+  catch { getSelection().selectAllChildren($('bIban')); melding = 'Geselecteerd'; }
+  $('bKopieer').textContent = $('bGekopieerd').textContent = melding;
+  setTimeout(() => { $('bKopieer').textContent = 'Kopieer'; $('bGekopieerd').textContent = ''; }, 2000);
+});
 
 /* ---------- 5. Opvolging ---------- */
 const alleItems = VEREISTEN.flatMap(g => g.items);

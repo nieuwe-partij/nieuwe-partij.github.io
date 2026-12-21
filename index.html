@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261225l">
+<link rel="stylesheet" href="css/site.css?v=20261225m">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -379,7 +379,7 @@
               <div class="veld"><label for="tNaam">Naam</label><input id="tNaam" autocomplete="off" placeholder="Persoon"></div>
             </div>
             <div class="veld"><label for="tGemeente">Gemeente waar je ingeschreven bent</label>
-              <input id="tGemeente" list="gemLijst" autocomplete="off" placeholder="Begin te typen, bv. Leuven">
+              <div class="gemeentekeuze"><input id="tGemeente" autocomplete="off" placeholder="Begin te typen, bv. Leuven"></div>
               <span class="klein" id="tGemInfo">Uit je gemeente volgt je kieskring.</span></div>
             <div class="veld"><span class="label" id="tHandLabel">Je handtekening</span>
               <div class="handtekenvak" id="tHand"><canvas role="img" aria-labelledby="tHandLabel" aria-describedby="tHandInfo"></canvas><span class="leeg" aria-hidden="true">Teken hier</span><span class="lijn" aria-hidden="true">×</span></div>
@@ -399,15 +399,20 @@
         <div class="laag" data-voor="bijdrage" id="lBijdrage" role="tabpanel" aria-labelledby="tabBijdrage">
           <div class="kop-ic"><span data-icoon="hart"></span><h2>Steunbelofte</h2></div>
           <p>Ik wil mijn steun aan dit initiatief uitdrukken via een symbolische bijdrage.</p>
+          <div class="veld"><label for="bGemeente">Je gemeente (indicatief)</label>
+            <div class="gemeentekeuze"><input id="bGemeente" autocomplete="off" placeholder="Begin te typen, bv. Leuven"></div>
+            <span class="klein">Zet ze in de mededeling, ook als je scant. Zo zien we of de steun over alle kieskringen reikt.</span></div>
           <div class="betaalkaart">
             <span class="bedrag">€ 1,00</span>
             <figure class="qr"><img id="bQr" alt="" width="144" height="144"><figcaption>Scan met je bankapp</figcaption></figure>
             <p class="klein illustratief" data-voorbeeld>Illustratief prototype · Geen werkende betaalcode</p>
             <dl class="rekening">
-              <dt>Of schrijf over naar</dt><dd><span id="bIban"></span> <button type="button" class="tekstknop" id="bKopieer">Kopieer</button><span class="vh" id="bGekopieerd" aria-live="polite"></span></dd>
+              <dt>Of schrijf over naar</dt><dd><span id="bIban"></span> <button type="button" class="tekstknop" data-kopieer="bIban">Kopieer</button></dd>
+              <dt>Mededeling</dt><dd><span id="bMededeling"></span> <button type="button" class="tekstknop" data-kopieer="bMededeling">Kopieer</button></dd>
               <dt>Op naam van</dt><dd id="bNaam"></dd>
               <dt>Bank</dt><dd id="bBank"></dd>
             </dl>
+            <span class="vh" id="bGekopieerd" aria-live="polite"></span>
             <ul class="afvink"><li><span data-icoon="vink"></span><span>Bevestiging via je eigen bank</span></li><li><span data-icoon="vink"></span><span>Geen bijkomende app nodig</span></li></ul>
           </div>
           <p class="klein">Voor dit experiment openden we een lege rekening. Slaat het aan, dan gaan we gewoon verder.</p>
@@ -738,9 +743,8 @@
   <div><b>Contact</b><span data-contact>Nog geen contactadres.</span><span class="klein" data-privacy>Nog geen privacyverklaring: we verzamelen geen gegevens.</span></div>
 </div></footer>
 
-<datalist id="gemLijst"></datalist>
 
-<script src="config.js?v=20261225c"></script>
+<script src="config.js?v=20261225d"></script>
 <script src="config/principes.js?v=20261224d"></script>
 <script src="config/chaos.js?v=20261222l"></script>
 <script src="config/systemen.js?v=20261222l"></script>
@@ -758,7 +762,7 @@
 <script src="data/publieke-geldstromen.js?v=20261222l"></script>
 <script src="data/fictief-bijdragen.js?v=20261222l"></script>
 <script src="js/iconen.js?v=20261225h"></script>
-<script src="js/componenten.js?v=20261225d"></script>
+<script src="js/componenten.js?v=20261225e"></script>
 <script src="js/experimenten/collectief.js?v=20261222l"></script>
 <script src="js/experimenten/geldstromen.js?v=20261222l"></script>
 <script src="js/lab/collectieve-intelligentie.js?v=20261222l"></script>
@@ -768,7 +772,7 @@
 <script src="js/ai/chaos.js?v=20261222l"></script>
 <script src="js/onthaal.js?v=20261225c"></script>
 <script src="js/beweging.js?v=20261224a"></script>
-<script src="js/app.js?v=20261225j"></script>
+<script src="js/app.js?v=20261225l"></script>
 <script src="js/weergave.js?v=20261224a"></script>
 </body>
 </html>

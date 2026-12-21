@@ -51,7 +51,6 @@ const drempel = k => KK[k][verkiezing];
 const actieveKK = () => Object.keys(KK).filter(drempel);
 
 const GEM = new Map(GEMEENTEN.map(([n, k]) => [n.toLowerCase(), k]));
-$('gemLijst').innerHTML = GEMEENTEN.map(([n]) => `<option value="${esc(n)}">`).join('');
 const kieskringVan = v => {
   v = (v || '').trim().toLowerCase();
   if (GEM.has(v)) return GEM.get(v);
@@ -160,6 +159,8 @@ function kkPaneel(el, k) {
 kkPaneel($('tPaneel'), null);
 
 const tGem = $('tGemeente');
+/* Eén gemeentekeuze voor elk gemeenteveld; elke suggestie toont haar kieskring. */
+alle('#tGemeente,#bGemeente').forEach(v => Gemeentekeuze(v, n => KK[kieskringVan(n)]?.n));
 tGem.addEventListener('input', () => {
   const k = kieskringVan(tGem.value);
   kkPaneel($('tPaneel'), k);
@@ -214,14 +215,19 @@ const betaling = TECHNIEK.betaling, code = betaling.code;
 Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}` : 'Voorbeeld van een betaalcode, niet werkend' });
 alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = code.echt; });
 $('bIban').textContent = betaling.iban; $('bNaam').textContent = betaling.naam; $('bBank').textContent = betaling.bank;
-/* Kopieer: lukt het klembord niet, dan staat het IBAN geselecteerd en kopieer je het zelf. */
-$('bKopieer').addEventListener('click', async () => {
+/* De gemeente bij de euro is indicatief: ze komt achter de mededeling, zodat we de spreiding over de kieskringen zien. */
+const mededeling = () => { const g = $('bGemeente').value.trim(); return g ? `${betaling.mededeling} - ${g}` : betaling.mededeling; };
+$('bMededeling').textContent = mededeling();
+$('bGemeente').addEventListener('input', () => { $('bMededeling').textContent = mededeling(); kkPaneel($('tPaneel'), kieskringVan($('bGemeente').value)); });
+/* Kopieer: lukt het klembord niet, dan staat de tekst geselecteerd en kopieer je hem zelf. Een IBAN gaat zonder spaties. */
+alle('[data-kopieer]').forEach(knop => knop.addEventListener('click', async () => {
+  const doel = $(knop.dataset.kopieer);
   let melding = 'Gekopieerd';
-  try { await navigator.clipboard.writeText(betaling.iban.replace(/\s/g, '')); }
-  catch { getSelection().selectAllChildren($('bIban')); melding = 'Geselecteerd'; }
-  $('bKopieer').textContent = $('bGekopieerd').textContent = melding;
-  setTimeout(() => { $('bKopieer').textContent = 'Kopieer'; $('bGekopieerd').textContent = ''; }, 2000);
-});
+  try { await navigator.clipboard.writeText(doel === $('bIban') ? betaling.iban.replace(/\s/g, '') : doel.textContent); }
+  catch { getSelection().selectAllChildren(doel); melding = 'Geselecteerd'; }
+  knop.textContent = $('bGekopieerd').textContent = melding;
+  setTimeout(() => { knop.textContent = 'Kopieer'; $('bGekopieerd').textContent = ''; }, 2000);
+}));
 
 /* ---------- 5. Opvolging ---------- */
 const alleItems = VEREISTEN.flatMap(g => g.items);

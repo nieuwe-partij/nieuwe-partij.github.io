@@ -337,6 +337,13 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 label,.label{font-weight:600;font-size:0.9375rem}
 input{font:1rem Inter,sans-serif;padding:0.75rem 0.875rem;border-radius:0.625rem;border:1.5px solid var(--lijn);background:var(--kaart);color:var(--ink);min-height:2.875rem;width:100%}
 .fout{color:var(--accent-tekst);font-weight:500;min-height:1em}
+/* Gemeentekeuze: een eigen lijst suggesties onder het veld, met de kieskring rechts. Werkt in elke browser, anders dan een datalist. */
+.gemeentekeuze{position:relative}
+.keuzelijst{position:absolute;z-index:5;top:calc(100% + 0.25rem);left:0;right:0;margin:0;padding:0.25rem;list-style:none;max-height:min(18rem,50vh);overflow:auto;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:0.625rem;box-shadow:0 0.5rem 1.5rem rgb(0 0 0/.12)}
+.keuzelijst li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:0.625rem 0.75rem;min-height:2.75rem;border-radius:0.5rem;cursor:pointer}
+.keuzelijst li .klein{color:var(--mute);text-align:right}
+.keuzelijst li:hover,.keuzelijst li[aria-selected=true]{background:var(--zacht)}
+.keuzelijst li[aria-selected=true]{outline:2px solid var(--kleur-tekst);outline-offset:-2px}
 .melding{background:var(--kaart);border:1.5px solid var(--kleur-tekst);border-radius:0.875rem;padding:1.125rem;margin-top:1.125rem}
 .kkpaneel{background:var(--blend);color:#fff;border-radius:var(--r);padding:1.375rem;position:sticky;top:6rem}
 /* Formulierkaart: het formulier en zijn paneel samen in één kaart, in het midden van het scherm. Zo houdt het

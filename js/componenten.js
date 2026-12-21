@@ -64,6 +64,50 @@ function Handtekenvak(vak) {
   };
 }
 
+/* Gemeentekeuze: een veld met een eigen lijst suggesties uit alle gemeenten (data/gemeenten-kieskringen.js).
+ * Geen <datalist>: niet elke browser toont daar een lijst bij. Pijltjes kiezen, Enter neemt over, Escape sluit.
+ * Een keuze vult het veld en meldt zich met een input-event. bij(naam) geeft een korte toelichting per suggestie. */
+function Gemeentekeuze(veld, bij = () => '') {
+  const zonder = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const namen = GEMEENTEN.map(([n]) => [n, zonder(n)]);
+  const lijst = Object.assign(document.createElement('ul'), { id: veld.id + 'Lijst', className: 'keuzelijst', hidden: true });
+  lijst.setAttribute('role', 'listbox');
+  veld.after(lijst);
+  Object.entries({ role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': lijst.id }).forEach(([a, w]) => veld.setAttribute(a, w));
+  let treffers = [], actief = -1;
+  const wijs = i => {
+    actief = i;
+    [...lijst.children].forEach((li, j) => li.setAttribute('aria-selected', j === i));
+    if (i < 0) return veld.removeAttribute('aria-activedescendant');
+    veld.setAttribute('aria-activedescendant', lijst.children[i].id);
+    lijst.children[i].scrollIntoView({ block: 'nearest' });
+  };
+  const open = aan => { lijst.hidden = !aan; veld.setAttribute('aria-expanded', aan); if (!aan) wijs(-1); };
+  const zoek = () => {
+    const q = zonder(veld.value.trim());
+    treffers = q ? [...namen.filter(([, z]) => z.startsWith(q)), ...namen.filter(([, z]) => !z.startsWith(q) && z.includes(q))].slice(0, 8).map(([n]) => n) : [];
+    if (treffers.length === 1 && zonder(treffers[0]) === q) treffers = [];
+    lijst.innerHTML = treffers.map((n, i) => `<li role="option" id="${lijst.id}${i}" aria-selected="false"><span>${esc(n)}</span><span class="klein">${esc(bij(n))}</span></li>`).join('');
+    actief = -1; open(treffers.length > 0);
+  };
+  const kies = i => { veld.value = treffers[i]; open(false); veld.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* Alleen wie zelf typt, krijgt suggesties; een keuze of testgegevens openen de lijst niet opnieuw. */
+  veld.addEventListener('input', e => { if (e.isTrusted) zoek(); });
+  veld.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (lijst.hidden) zoek();
+      const n = treffers.length, stap = e.key === 'ArrowDown' ? 1 : -1;
+      if (n) wijs(actief < 0 ? (stap > 0 ? 0 : n - 1) : (actief + stap + n) % n);
+    } else if (e.key === 'Enter' && !lijst.hidden && actief >= 0) { e.preventDefault(); kies(actief); }
+    else if (e.key === 'Escape' && !lijst.hidden) { e.preventDefault(); open(false); }
+  });
+  veld.addEventListener('blur', () => open(false));
+  /* Klikken in de lijst houdt de focus in het veld, zodat blur de lijst niet eerst sluit. */
+  lijst.addEventListener('mousedown', e => e.preventDefault());
+  lijst.addEventListener('click', e => { const li = e.target.closest('li'); if (li) kies([...lijst.children].indexOf(li)); });
+}
+
 function ProgressIndicator({ label, waarde, doel, sleutel, gekozen }) {
   const nvt = !doel;
   const pct = nvt ? 0 : Math.min(100, (waarde / doel) * 100);

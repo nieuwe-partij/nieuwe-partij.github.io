@@ -196,6 +196,12 @@ const COMPONENTEN = [
     beweging: 'De hulptekst "Teken hier" ademt weg zodra je tekent. Wie minder beweging vraagt, ziet hem meteen verdwijnen.',
     waar: 'Teken › Geef je steunbelofte (Handtekenvak in js/componenten.js, .handtekenvak in css/site.css).',
     beter: 'Wie geen muis of aanraakscherm gebruikt, kan nu niet tekenen. Een andere weg is nodig voor het formulier echt gegevens verzamelt. De symbolische euro via je eigen bank is er een, maar ze mag nooit de enige zijn: betalen is geen voorwaarde.' },
+  { id: 'gemeentekeuze', label: 'Gemeentekeuze', status: 'nieuw',
+    wat: 'Een veld waar je je gemeente begint te typen. Eronder verschijnt een korte lijst met gemeenten en hun kieskring.',
+    wanneer: 'Overal waar we naar een gemeente vragen. Eén component, zodat elke vraag naar een gemeente hetzelfde werkt.',
+    beweging: 'Geen. De lijst verschijnt bij het typen en sluit na een keuze, met Escape of als je het veld verlaat.',
+    waar: 'Teken › Geef je steunbelofte en Teken › Met € 1 (Gemeentekeuze in js/componenten.js, .keuzelijst in css/site.css).',
+    beter: 'Bij de euro is de gemeente indicatief. Ze komt achter de mededeling van de overschrijving, want de betaalcode zelf ligt vast.' },
   { id: 'spanning', label: 'Spanning', status: 'nieuw',
     wat: 'Twee woorden met een oranje lijn ertussen, en de bemiddeling gecentreerd eronder, samen in een zacht getint vlak.',
     richtlijnen: [
@@ -579,6 +585,12 @@ const LESSEN = [
     les: 'Gebruik overflow: clip om iets af te knippen zonder een scrollcontainer te maken, zeker rond scrollgedreven animatie en sticky elementen.',
     opgelost: '.kantel in css/site.css, met een noot erbij.',
     principes: ['kader-staat-stil'] },
+  { id: 'datalist-zwijgt', label: 'Een lijst die de browser niet toont', datum: '21 december 2026',
+    regel: 'Een ingebouwd onderdeel van de browser ziet er niet overal hetzelfde uit, en soms verschijnt het helemaal niet.',
+    voorval: 'De gemeente bij de steunbelofte gebruikte een <datalist>. In sommige browsers verscheen bij het typen geen enkele suggestie, en het formulier vroeg toch om een gemeente uit de lijst.',
+    les: 'Bouw een keuze die het formulier nodig heeft zelf, en test ze in meer dan één browser. Eén component voor elk veld dat dezelfde keuze vraagt.',
+    opgelost: 'Gemeentekeuze in js/componenten.js, .keuzelijst in css/site.css. De steunbelofte en de symbolische euro gebruiken ze allebei.',
+    principes: ['een-onderdeel-een-vorm'] },
 ];
 
 /* Hoe elke soort heet en welke velden zijn deur toont. [veld, label]. `vouw`: wat een gevouwen lijst toont als je een item opent. */

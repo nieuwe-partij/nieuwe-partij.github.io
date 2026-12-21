@@ -27,6 +27,7 @@ if (mailto) {
   alle('[data-contact-noot]').forEach(e => e.hidden = false);
 }
 if (TECHNIEK.privacyverklaring) alle('[data-privacy]').forEach(e => e.innerHTML = `<a href="${esc(TECHNIEK.privacyverklaring)}">Privacyverklaring</a>`);
+alle('[data-martine]').forEach(e => { e.href = BRONNEN[MARTINE_BRON].url; e.rel = 'noopener'; });
 alle('[data-broncode]').forEach(e => e.href = TECHNIEK.broncode);
 alle('[data-licentie]').forEach(e => e.href = TECHNIEK.licentie);
 alle('[data-sjabloon]').forEach(e => e.href = TECHNIEK.sjabloon);
@@ -142,7 +143,7 @@ function tekenHero() {
 
 /* ---------- 4. Teken ---------- */
 const kan = v => v.beschikbaar && (v.kanaal !== 'mail' || mailto);
-$('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelijk ? 'wettelijk' : ''} ${kan(v) ? 'kan' : ''}"><b>${esc(v.titel)}</b><p>${esc(v.uitleg)}</p><p class="klein">${esc(v.gewicht)}</p>${kan(v)
+$('steunvormen').innerHTML = STEUNVORMEN.map(v => `<div class="vorm ${v.wettelijk ? 'wettelijk' : ''} ${kan(v) ? 'kan' : ''}"><b>${esc(v.titel)}</b><p>${metMartine(esc(v.uitleg))}</p><p class="klein">${esc(v.gewicht)}</p>${kan(v)
   ? (v.kanaal === 'mail' ? `<a class="btn vol klein-btn" href="${esc(mailto)}" title="${esc(PARTIJ.contact)}">${icoon('pijl')}Stuur een e-mail</a>` : StatusIndicator('gedaan', 'stand', 'Mogelijk'))
   : StatusIndicator('open', 'stand', 'Nog niet mogelijk')}</div>`).join('');
 
@@ -153,7 +154,7 @@ function kkPaneel(el, k, viaItsme) {
   el.innerHTML = `<span class="klein">Jouw kieskring${viaItsme ? ', uit je itsme-gegevens' : ''}</span><h2>${esc(KK[k].n)}</h2>
     <span class="groot">${fmt(g)}</span><span>handtekeningen nodig voor de Kamer</span>
     <span class="balk" style="margin:14px 0"><i style="width:${Math.min(100, t / g * 100)}%"></i></span>
-    <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : 'Onze lijst staat nog niet in Martine.'}</p>`;
+    <p class="klein">${t ? `${fmt(t)} geverifieerd` : 'Nog geen geverifieerde handtekeningen.'} ${link ? `<a href="${esc(link)}" rel="noopener">Teken officieel in Martine</a>` : metMartine('Onze lijst staat nog niet in Martine.')}</p>`;
 }
 kkPaneel($('tPaneel'), null);
 
@@ -164,28 +165,36 @@ tGem.addEventListener('input', () => {
   $('tGemInfo').textContent = k ? `Je hoort bij de kieskring ${KK[k].n}.` : 'Uit je gemeente volgt je kieskring.';
 });
 
-/* Demonstratie: valideert, en verstuurt en bewaart niets zolang er geen backend is. */
+/* Steunbelofte: naam, gemeente en handtekening volstaan. Contact is optioneel, en dient alleen voor de volgende stap.
+ * Demonstratie: valideert, en verstuurt en bewaart niets zolang er geen backend is. */
+const hand = Handtekenvak($('tHand'));
+$('tHandWis').addEventListener('click', () => hand.wis());
 $('fTeken').addEventListener('submit', e => {
   e.preventDefault();
-  const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim() };
+  const v = { voornaam: $('tVoornaam').value.trim(), naam: $('tNaam').value.trim(), mail: $('tMail').value.trim(), gsm: $('tGsm').value.trim() };
   const k = kieskringVan(tGem.value), fouten = [];
   if (!v.voornaam || !v.naam) fouten.push('Vul je voornaam en naam in.');
   if (!k) fouten.push('Kies je gemeente uit de lijst.');
-  if (!/^\S+@\S+\.\S+$/.test(v.mail)) fouten.push('Controleer je e-mailadres.');
+  if (hand.leeg()) fouten.push('Zet je handtekening in het vak.');
+  if (v.mail && !/^\S+@\S+\.\S+$/.test(v.mail)) fouten.push('Controleer je e-mailadres.');
+  if (v.gsm && !/^\+?[\d\s./()-]{9,}$/.test(v.gsm)) fouten.push('Controleer je gsm-nummer.');
+  if (fouten.some(f => f.includes('e-mail') || f.includes('gsm'))) $('tContact').open = true;
   $('tFout').textContent = fouten.join(' ');
   if (fouten.length) return;
   const melding = $('tResultaat');
   melding.hidden = false;
   melding.innerHTML = TECHNIEK.backend
-    ? '<b>Bedankt.</b> Je krijgt een e-mail om je steun te bevestigen.'
-    : `<b>Het formulier werkt.</b> In de echte versie telt je belofte mee in de kieskring ${esc(KK[k].n)} nadat je ze per e-mail bevestigt, en sturen we je de link naar Martine. Nu is er niets verstuurd of bewaard.`;
-  $('fTeken').reset(); kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
+    ? '<b>Bedankt.</b> Je steunbelofte is genoteerd.'
+    : `<b>Het formulier werkt.</b> In de echte versie telt je belofte mee in de kieskring ${esc(KK[k].n)}.${v.mail || v.gsm ? metMartine(' Wanneer we starten, nodigen we je uit voor de handtekening in Martine.') : ''} Nu is er niets verstuurd of bewaard.`;
+  $('fTeken').reset(); hand.wis(); $('tContact').open = false;
+  kkPaneel($('tPaneel'), null); $('tGemInfo').textContent = 'Uit je gemeente volgt je kieskring.';
   melding.scrollIntoView({ block: 'nearest' });
 });
 /* Testgegevens: het proces tonen zonder echte persoonsgegevens. */
 $('tTest').addEventListener('click', () => {
   Object.entries({ tVoornaam: 'Test', tNaam: 'Persoon', tGemeente: 'Leuven', tMail: 'test@voorbeeld.be' }).forEach(([id, w]) => $(id).value = w);
   tGem.dispatchEvent(new Event('input'));
+  hand.voorbeeld();
 });
 
 /* Twee wijzen in één kaart (Stil kiezen): de kaart wisselt, nooit de pagina. Het paneel volgt de gekozen wijze. */
@@ -203,7 +212,6 @@ wijzeUitAdres();
 
 /* itsme-demonstratie: geen echte authenticatie, niets bewaard. De nagespeelde aanmelding geeft testgegevens. */
 const ITSME_TEST = { naam: 'Test Persoon', gemeente: 'Leuven' };
-$('iMartine').href = BRONNEN['fod-martine-kiezer'].url;  // tot onze lijst in Martine staat: de handleiding voor kiezers
 const stap = n => ['s1', 's2'].forEach((s, i) => { $(s).classList.toggle('actief', i === n - 1); $(s).classList.toggle('klaar', i < n - 1); });
 $('iItsme').addEventListener('click', () => {
   $('iGsm').hidden = false; $('iItsme').disabled = true;
@@ -248,9 +256,9 @@ function tekenOpvolging() {
     $('oSelNaam').textContent = 'Alle kieskringen';
     $('oSelTekst').textContent = 'Kies een kieskring op de kaart of in de lijst.';
   }
-  $('oTelNoot').textContent = GEVERIFIEERD.bijgewerkt
-    ? `Geverifieerde steun volgens ${GEVERIFIEERD.bron}, bijgewerkt op ${datum(GEVERIFIEERD.bijgewerkt)}.`
-    : 'We tonen alleen geverifieerde handtekeningen: geteld in Martine of door de gemeente gecontroleerd. Er zijn er nog geen.';
+  $('oTelNoot').innerHTML = GEVERIFIEERD.bijgewerkt
+    ? esc(`Geverifieerde steun volgens ${GEVERIFIEERD.bron}, bijgewerkt op ${datum(GEVERIFIEERD.bijgewerkt)}.`)
+    : metMartine('We tonen alleen geverifieerde handtekeningen: geteld in Martine of door de gemeente gecontroleerd. Er zijn er nog geen.');
   $('oSenaat').hidden = verkiezing !== 'senaat';
   $('oSenaat').textContent = SENAAT_NOOT;
   $('oDrempelBron').innerHTML = EvidenceReference(DREMPEL_BRON[verkiezing]);

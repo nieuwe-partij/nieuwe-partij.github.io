@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=20261225f">
+<link rel="stylesheet" href="css/site.css?v=20261225g">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -361,6 +361,7 @@
     <p class="lead donkertekst">Een nieuwe partij mag pas meedoen als genoeg kiezers haar lijst steunen: 200 tot 500 per kieskring voor de Kamer. Zonder die handtekeningen staan we niet op het biljet.</p>
     <div class="vormen" id="steunvormen"></div>
     <p class="klein">Een voordrachtshandtekening is geen stem. Je mag later stemmen voor wie je wil.</p>
+    <p class="doorgang links"><a href="#verloop">Hoe het verdergaat<span data-icoon="pijl"></span></a></p>
   </div></div>
 
   <div class="band zacht scherm" id="belofte"><div class="wrap formgrid formkaart">
@@ -380,7 +381,16 @@
             <div class="veld"><label for="tGemeente">Gemeente waar je ingeschreven bent</label>
               <input id="tGemeente" list="gemLijst" autocomplete="off" placeholder="Begin te typen, bv. Leuven">
               <span class="klein" id="tGemInfo">Uit je gemeente volgt je kieskring.</span></div>
-            <div class="veld"><label for="tMail">E-mailadres</label><input id="tMail" type="email" autocomplete="off" placeholder="test@voorbeeld.be"></div>
+            <div class="veld"><span class="label" id="tHandLabel">Je handtekening</span>
+              <div class="handtekenvak" id="tHand"><canvas role="img" aria-labelledby="tHandLabel" aria-describedby="tHandInfo"></canvas><span class="leeg" aria-hidden="true">Teken hier</span><span class="lijn" aria-hidden="true">×</span></div>
+              <div class="handteken-voet"><span class="klein" id="tHandInfo">Teken met je muis, of met je vinger op gsm of tablet.</span><button class="tekstknop" type="button" id="tHandWis">Wissen</button></div></div>
+            <details class="verder" id="tContact"><summary>Mogen we je contacteren? (optioneel)</summary>
+              <div class="twee-v">
+                <div class="veld"><label for="tMail">E-mailadres</label><input id="tMail" type="email" autocomplete="off" placeholder="test@voorbeeld.be"></div>
+                <div class="veld"><label for="tGsm">Gsm-nummer</label><input id="tGsm" type="tel" autocomplete="off" placeholder="0470 00 00 00"></div>
+              </div>
+              <p class="klein contactreden">Alleen voor de volgende stap: de handtekening in <a data-martine>Martine</a>. Geen nieuwsbrief, geen spam. <a href="#verloop">Hoe het verdergaat</a></p>
+            </details>
             <p class="fout" id="tFout" role="alert"></p>
             <div class="rij"><button class="btn vol" type="submit">Probeer het formulier</button><button class="btn" type="button" id="tTest">Vul testgegevens in</button></div>
           </form>
@@ -399,8 +409,8 @@
               <button class="btn itsme" id="iItsme" type="button">Simuleer itsme-bevestiging</button>
               <p class="klein" id="iBevestigd" hidden></p></li>
             <li class="stap" id="s2"><h3>Teken officieel in Martine</h3>
-              <p id="iS2">Martine is de onlinetoepassing van FOD Binnenlandse Zaken. In 2024 tekende een kiezer daar digitaal, met eID of itsme, via een link van de partij. Die handtekening telt wettelijk, net als een op papier; deze demonstratie niet.</p>
-              <a class="btn vol" id="iMartine" href="#" rel="noopener">Handleiding van de FOD voor kiezers</a>
+              <p id="iS2"><a data-martine>Martine</a> is de onlinetoepassing van FOD Binnenlandse Zaken. In 2024 tekende een kiezer daar digitaal, met eID of itsme, via een link van de partij. Die handtekening telt wettelijk, net als een op papier; deze demonstratie niet.</p>
+              <a class="btn vol" id="iMartine" data-martine rel="noopener">Handleiding van de FOD voor kiezers</a>
               <p class="klein" id="iMartineNoot">Onze lijsten staan nog niet in Martine. De FOD werkt de uitleg voor de volgende verkiezingen nog bij.</p></li>
           </ol>
           <p class="klein terugweg">Liever zonder itsme? <button type="button" class="tekstknop" data-wijze="belofte">Geef je steunbelofte</button> en kies zelf je gemeente.</p>
@@ -410,6 +420,18 @@
     <aside class="kkpaneel" aria-live="polite" id="tPaneel"></aside>
   </div></div>
   <div class="band donker slot" data-slot="teken"></div>
+</section>
+
+<section class="view" id="verloop" data-pijler="teken">
+  <div class="band zacht"><div class="wrap">
+    <div class="kop-ic"><span data-icoon="handtekening"></span><h1>Hoe het verdergaat</h1></div>
+    <ol class="verloop">
+      <li><h2>Nu: je steunbelofte</h2><p>We kijken of er genoeg interesse is. Daarvoor volstaan je naam, je gemeente en je handtekening.</p></li>
+      <li><h2>Daarna: de voordrachtshandtekening</h2><p>Wanneer we starten, nodigen we je uit om onze lijst officieel te steunen in <a data-martine>Martine</a>, de toepassing van FOD Binnenlandse Zaken. Zonder die handtekeningen mag een nieuwe lijst niet meedoen.</p></li>
+    </ol>
+    <p>Niets meer. Je gegevens dienen alleen voor die volgende stap.</p>
+    <p class="doorgang links"><a href="#belofte">Geef je steunbelofte<span data-icoon="pijl"></span></a></p>
+  </div></div>
 </section>
 
 <!-- ============ OPVOLGING ============ -->
@@ -728,7 +750,7 @@
 <script src="data/publieke-geldstromen.js?v=20261222l"></script>
 <script src="data/fictief-bijdragen.js?v=20261222l"></script>
 <script src="js/iconen.js?v=20261222l"></script>
-<script src="js/componenten.js?v=20261222l"></script>
+<script src="js/componenten.js?v=20261225b"></script>
 <script src="js/experimenten/collectief.js?v=20261222l"></script>
 <script src="js/experimenten/geldstromen.js?v=20261222l"></script>
 <script src="js/lab/collectieve-intelligentie.js?v=20261222l"></script>
@@ -738,7 +760,7 @@
 <script src="js/ai/chaos.js?v=20261222l"></script>
 <script src="js/onthaal.js?v=20261225c"></script>
 <script src="js/beweging.js?v=20261224a"></script>
-<script src="js/app.js?v=20261225d"></script>
+<script src="js/app.js?v=20261225e"></script>
 <script src="js/weergave.js?v=20261224a"></script>
 </body>
 </html>

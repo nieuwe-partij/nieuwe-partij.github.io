@@ -32,6 +32,38 @@ function EvidenceReference(bronId) {
   return `<a class="bron" href="${esc(b.url)}" rel="noopener">${icoon('link')}<span>${esc(b.uitgever)}: ${esc(b.titel)}<small>geraadpleegd op ${esc(datum(b.geraadpleegd))}</small></span></a>`;
 }
 
+/* Martine: de eerste vermelding in een tekst linkt naar de uitleg van de FOD, zodat je kunt nalezen wat ze betekent.
+ * Krijgt al ontsnapte HTML. Een vaste link in de HTML draagt data-martine en krijgt dezelfde bestemming. */
+const MARTINE_BRON = 'fod-martine-kiezer';
+const metMartine = html => html.replace(/\bMartine\b/, `<a href="${esc(BRONNEN[MARTINE_BRON].url)}" rel="noopener">Martine</a>`);
+
+/* Handtekenvak: tekenen met muis, pen of vinger. De lijnen staan relatief bewaard, zodat ze een andere
+ * breedte of grootte overleven. Geeft { leeg, wis, voorbeeld } terug; elke lijn meldt zich met een input-event. */
+function Handtekenvak(vak) {
+  const doek = vak.querySelector('canvas'), ctx = doek.getContext('2d');
+  let lijnen = [], bezig = null;
+  const teken = () => {
+    const { width: w, height: h } = doek.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    doek.width = w * dpr; doek.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = getComputedStyle(vak).color;
+    lijnen.forEach(l => { ctx.beginPath(); l.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * w, y * h)); ctx.stroke(); });
+    vak.classList.toggle('getekend', lijnen.length > 0);
+  };
+  const punt = e => { const r = doek.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  doek.addEventListener('pointerdown', e => { doek.setPointerCapture(e.pointerId); bezig = [punt(e)]; lijnen.push(bezig); teken(); });
+  doek.addEventListener('pointermove', e => { if (bezig) { bezig.push(punt(e)); teken(); } });
+  const stop = () => { if (bezig) { bezig = null; vak.dispatchEvent(new Event('input')); } };
+  doek.addEventListener('pointerup', stop); doek.addEventListener('pointercancel', stop);
+  new ResizeObserver(teken).observe(doek);
+  return {
+    leeg: () => !lijnen.length,
+    wis() { lijnen = []; teken(); },
+    /* Een testhandtekening: een golvende lijn, geen echte. */
+    voorbeeld() { lijnen = [Array.from({ length: 60 }, (_, i) => { const t = i / 59; return [0.12 + 0.7 * t, 0.6 - 0.14 * Math.sin(t * 13) * (1 - t * 0.6)]; })]; teken(); }
+  };
+}
+
 function ProgressIndicator({ label, waarde, doel, sleutel, gekozen }) {
   const nvt = !doel;
   const pct = nvt ? 0 : Math.min(100, (waarde / doel) * 100);
@@ -188,7 +220,7 @@ function SoortLabel(sleutel) {
 
 /* Een vereiste als kaart op het bord: stand en soort bovenaan, dan wat het is, waarom, en de bron. */
 function VereisteItem(v) {
-  return `<li class="bordkaart st-${esc(v.status)}"><div class="boven-rij">${StatusIndicator(v.status, 'stand')}${SoortLabel(v.soort)}</div><b>${esc(v.tekst)}</b><p>${esc(v.detail)}</p>${v.bron ? EvidenceReference(v.bron) : ''}</li>`;
+  return `<li class="bordkaart st-${esc(v.status)}"><div class="boven-rij">${StatusIndicator(v.status, 'stand')}${SoortLabel(v.soort)}</div><b>${esc(v.tekst)}</b><p>${metMartine(esc(v.detail))}</p>${v.bron ? EvidenceReference(v.bron) : ''}</li>`;
 }
 /* Een groep vereisten als baan op het bord, met hoeveel er al gedaan is. */
 function VereisteBaan(g) {

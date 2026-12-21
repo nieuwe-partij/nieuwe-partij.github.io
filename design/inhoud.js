@@ -166,7 +166,7 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Tegels en vak', 'Het rooster van tegels neemt de hoogte van het vak ernaast.'],
       ['De inhoudskolom', 'In dit portaal staat de inhoud altijd in dezelfde smalle kolom.'],
-      ['Lijsten naast elkaar', 'Lijsten met lijnen delen één rijhoogte: dezelfde opvulling, geen tussenruimte. Zo vallen hun lijnen samen, ook als ze niet even lang zijn.'],
+      ['Lijsten naast elkaar', 'Twee lijsten naast elkaar delen hun rijen: elk paar begint op dezelfde hoogte, ook als een regel omloopt. Eén lijn onder elke kop, geen lijnen tussen de rijen: lucht scheidt ze. Op het onthaal: onze uitgangspunten en onze kleur per domein.'],
       ['Vlakken naast elkaar', 'Vlakken met een kern en een tweede regel delen hun rijen: even hoog, en de tweede regels op één lijn, ook als een kern omloopt. Op het onthaal: de drie nuances bij het kantelpunt.']],
     principes: ['een-onderdeel-een-vorm', 'kader-staat-stil'], onderdelen: ['keuzevak'] },
   { id: 'groeien', label: 'Groeien',

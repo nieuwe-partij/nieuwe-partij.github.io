@@ -218,8 +218,8 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .boven::before{content:"";flex:none;width:0.4375rem;height:0.4375rem;border-radius:50%;background:var(--accent)}
 .boven a{color:inherit;text-decoration:none}
 .hero .boven,.donker .boven{color:rgb(255 255 255/.85)}
-/* Lijsten met lijnen (afvink, kleurlijst) delen één ritme: geen tussenruimte, dezelfde opvulling en lijn,
-   zodat twee zulke lijsten naast elkaar hun lijnen op dezelfde hoogte leggen. */
+/* Lijsten met lijnen (afvink, kleurlijst) delen één ritme: geen tussenruimte, dezelfde opvulling en lijn.
+   Staan twee zulke lijsten naast elkaar, dan delen ze ook hun rijen: zie .twee.rijen. */
 .afvink{list-style:none;padding:0;margin:0;display:grid}
 .afvink li{display:grid;grid-template-columns:1.5rem 1fr;gap:0.625rem;align-items:start;border-top:1px solid var(--lijn);padding:var(--s2) 0}
 .afvink .ic{width:1.375rem;height:1.375rem;color:var(--kleur-tekst);margin-top:1px}
@@ -876,6 +876,16 @@ details.verder[open]{padding-bottom:var(--s3)}
 @container pagina (max-width:26rem){.richtingen{grid-template-columns:minmax(0,1fr)}}
 #geloven details.verder h3{margin-top:var(--s3)}
 #geloven .afvink span{font-size:0.9688rem}
+/* Twee lijsten naast elkaar die één ritme delen (.twee.rijen; --rijen gezet door js/onthaal.js). Kop en rijen staan
+   in gedeelde rijen, zodat elk paar op dezelfde hoogte begint, ook als een regel omloopt. Eén lijn onder elke kop,
+   geen lijnen tussen de rijen: lucht scheidt ze, en niets suggereert dat de twee lijsten rij per rij samenhoren. */
+@container pagina (width > 51.25rem){
+  .twee.rijen{grid-template-rows:repeat(var(--rijen),auto);row-gap:0}
+  .twee.rijen>div{display:grid;grid-row:1/-1;grid-template-rows:subgrid}
+  .twee.rijen>div>:is(ul,dl){grid-row:2/-1;grid-template-rows:subgrid}
+}
+.twee.rijen h3{border-bottom:1px solid var(--lijn);padding-bottom:var(--s2);margin-bottom:var(--s1)}
+.twee.rijen :is(.afvink li,.kleurlijst>div){border-top:0;padding:var(--s1) 0}
 
 /* 4. Een ander perspectief: de Constellatie op licht, zonder links; ook op mobiel, want ze is het beeld van de sectie. */
 .samenhangband{align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}

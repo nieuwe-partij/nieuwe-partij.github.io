@@ -26,8 +26,6 @@ $('wRichtingen').innerHTML = g.richtingen.map(([wel, zonder, principe]) =>
 $('wRichtingenNoot').textContent = g.noot;
 $('wUitgangspunten').innerHTML = g.uitgangspunten.map(t => `<li>${icoon('vink')}<span>${esc(t)}</span></li>`).join('');
 $('wDimensies').innerHTML = g.dimensies.map(([d, w]) => `<div><dt>${esc(d)}</dt><dd>${esc(w)}</dd></div>`).join('');
-/* Beide lijsten delen hun rijen: de kop en zoveel rijen als de langste lijst (.twee.rijen in css/site.css). */
-$('wDimensies').closest('.twee').style.setProperty('--rijen', 1 + Math.max(g.uitgangspunten.length, g.dimensies.length));
 $('wVoorbeeldKop').textContent = g.voorbeeld.titel;
 $('wVoorbeeld').innerHTML = g.voorbeeld.punten.map(t => `<li>${esc(t)}</li>`).join('');
 $('wVoorbeeldSlot').textContent = g.voorbeeld.slot;

@@ -55,6 +55,16 @@
 .o-status.nieuw{color:var(--blauw-tekst)}.o-status.beter{color:var(--accent-tekst)}
 .o-slot{font-size:0.875rem;color:var(--mute);margin-top:var(--s4)}
 
+/* Gevouwen lijst (gedraging Groeien): per item naam en kern onder een haarlijn; de verdieping klapt open.
+ * Elke uitklapper ademt via de algemene regel voor details in css/site.css; hier staat alleen de vorm. */
+.o-vouwlijst{border-bottom:1px solid var(--lijn)}
+.o-vouwlijst details{border-top:1px solid var(--lijn)}
+.o-vouwlijst summary{padding-block:var(--s2);min-height:2.75rem;box-sizing:border-box}
+.o-vouwlijst summary b{font:600 1.0625rem/1.35 Figtree,sans-serif;margin-right:var(--s1)}
+.o-vouwlijst summary>span:last-child{display:block;text-indent:0;font-size:0.875rem;color:var(--mute)}
+.o-verdieping{display:grid;gap:var(--s2);padding:0 0 var(--s3) 1.125rem}
+.o-verdieping>p,.o-verdieping>dl{margin:0}.o-verdieping .doorgang.links{margin-top:0}
+
 /* Deur: een zacht vlak bovenaan, dan het item rustig van boven naar onder. */
 .o-deurkop{padding-block:var(--s5) var(--s4)}.o-deurkop .lead{color:var(--mute)}
 .o-veld{margin-top:var(--s4)}.o-veld:first-child{margin-top:0}.o-veld h2{font-size:1.375rem}

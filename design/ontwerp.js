@@ -22,10 +22,33 @@ const kopblok = (bovenschrift, titel, intro) => `<div class="band hero o-hero"><
 const band = (html, smal = true) => `<div class="band"><div class="wrap${smal ? ' o-smal' : ''}">${html}</div></div>`;
 const status = (soort, st) => SOORTEN[soort].statussen && st ? `<span class="o-status ${st}">${SOORTEN[soort].statussen[st]}</span>` : '';
 
-/* Een genummerde rij deuren: nummer, naam, één regel, en een pijltje. */
+/* De kern van een item: de eerste zin van zijn regel. Wat volgt, is verdieping. */
+function kern(x) {
+  const t = x.regel || x.wat || x.brein || '', m = t.match(/^(.+?[.!?])\s+(?=[\p{Lu}"'(])/u);
+  return m ? [m[1], t.slice(m[0].length)] : [t, ''];
+}
+
+/* Een genummerde rij deuren: nummer, naam, de kern, en een pijltje. */
 function Deuren(soort, items = SOORTEN[soort].lijst) {
   return `<ol class="o-deuren">${items.map((x, i) => `<li><a href="${deurLink(soort, x.id)}"><span class="o-nr">${nr(SOORTEN[soort].lijst.indexOf(x))}</span>
-    <span><b>${esc(x.label)}</b>${status(soort, x.status)}<span>${esc(x.regel || x.wat || x.brein)}</span></span>${icoon('pijl')}</a></li>`).join('')}</ol>`;
+    <span><b>${esc(x.label)}</b>${status(soort, x.status)}<span>${esc(kern(x)[0])}</span></span>${icoon('pijl')}</a></li>`).join('')}</ol>`;
+}
+
+/* Een gevouwen lijst: per item de naam en de kern; de verdieping klapt open, met een weg naar de eigen pagina. */
+function Vouwlijst(soort) {
+  const S = SOORTEN[soort];
+  return `<div class="o-vouwlijst">${S.lijst.map(x => { const [k, rest] = kern(x);
+    return `<details><summary><b>${esc(x.label)}</b>${status(soort, x.status)}<span>${esc(k)}</span></summary><div class="o-verdieping">
+      ${rest ? `<p>${esc(rest)}</p>` : ''}${(S.vouw || []).map(v => Veld(soort, v, x[v])).join('')}
+      <p class="doorgang links"><a href="${deurLink(soort, x.id)}">Naar de eigen pagina${icoon('pijl')}</a></p></div></details>`; }).join('')}</div>`;
+}
+
+/* De groeitrap (gedraging Groeien): tot vijf staat elk item open, tot twaalf vouwt het, daarna krijgt de lijst een eigen pagina. */
+function Trap(soort) {
+  const S = SOORTEN[soort], n = S.lijst.length;
+  if (n <= 5) return Deuren(soort);
+  if (n <= 12) return Vouwlijst(soort);
+  return `<p class="doorgang"><a href="${S.pagina}">Naar ${esc(S.titel[0].toLowerCase() + S.titel.slice(1))}${icoon('pijl')}</a></p>`;
 }
 
 /* Een veld van een deur: tekst, paren [label, tekst], of verwijzingen naar andere deuren. */
@@ -63,13 +86,13 @@ function Lijst(soort) {
     ${S.slot ? `<p class="o-slot">${esc(S.slot)}</p>` : ''}`);
 }
 
-/* Het portaal: een vaste inhoudskolom links, genummerde secties rechts. Elke sectie is een drempel naar een deur. */
+/* Het portaal: een vaste inhoudskolom links, genummerde secties rechts. Elke lijst toont zich volgens haar trap. */
 function Portaal() {
   const secties = [...inhoud.querySelectorAll('[data-sectie]')];
   const kop = inhoud.querySelector('[data-kop]');
   inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
     <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${String(i).padStart(2, '0')}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
-  inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Deuren(e.dataset.deuren); });
+  inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Trap(e.dataset.deuren); });
   /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
    * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 5.5625rem). */
   const links = new Map([...inhoud.querySelectorAll('.o-inhoud a')].map(a => [a.hash.slice(1), a]));

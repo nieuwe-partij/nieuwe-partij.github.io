@@ -166,6 +166,15 @@ const GEDRAGINGEN = [
       ['De inhoudskolom', 'In dit portaal staat de inhoud altijd in dezelfde smalle kolom.'],
       ['Lijsten naast elkaar', 'Lijsten met lijnen delen één rijhoogte: dezelfde opvulling, geen tussenruimte. Zo vallen hun lijnen samen, ook als ze niet even lang zijn.']],
     principes: ['een-onderdeel-een-vorm', 'kader-staat-stil'], onderdelen: ['keuzevak'] },
+  { id: 'groeien', label: 'Groeien',
+    regel: 'Een lijst groeit in drie trappen. Tot vijf items staat elk item open. Van zes tot twaalf toont elk item zijn naam en kern, en vouwt de verdieping in een uitklapper. Vanaf dertien krijgt de lijst een eigen pagina, met een doorgang ernaartoe.',
+    verschijnt: [
+      ['Open', 'Inclusief: vijf groepen, elk met zijn regel.'],
+      ['Gevouwen', 'Principes, gedragingen en schrijfregels: een naam en één zin. Uitleg, voorbeeld en verwijzingen klappen open.'],
+      ['Een eigen pagina', 'Componenten, hefbomen en de geleerde lessen: een doorgang in het portaal.'],
+      ['Waarom vijf en dertien', 'Vijf past nog in één blik (hefboom Beperkt werkgeheugen). Dertien gevouwen items vullen een scherm.'],
+      ['Vanzelf', 'Het portaal telt zelf en kiest de trap (Trap in design/ontwerp.js). Een lijst die groeit, schuift mee zonder dat iemand iets herschikt.']],
+    principes: ['neem-wat-nodig-is', 'ontvouwen-nooit-vervangen', 'elk-onderdeel-een-deur'], onderdelen: ['uitklapper', 'doorgang'] },
 ];
 
 /* Componenten: de onderdelen van de site. status: goed (herbruikbaar), nieuw, beter (te verbeteren). */
@@ -286,7 +295,7 @@ const COMPONENTEN = [
   { id: 'uitklapper', label: 'Uitklapper', status: 'beter',
     wat: 'Een titel met een pijltje; de inhoud verschijnt eronder.',
     wanneer: 'Verdieping die niet iedereen nodig heeft.', beweging: 'Ademt open en dicht, in het tempo van een teug. Wat eronder staat, schuift mee. Eén regel voor elke uitklapper (details in css/site.css), geen eigen variant per plek.',
-    waar: 'Programmapunten, AI-portaal, experimenten.',
+    waar: 'Programmapunten, AI-portaal, experimenten, de gevouwen lijsten van het ontwerpportaal.',
     beter: 'Alleen onderaan een blok, nooit in een raster van kaarten naast elkaar: daar wordt het een keuzevak.' },
   { id: 'schermsectie', label: 'Schermsectie', status: 'nieuw',
     wat: 'Een sectie die op één laptopscherm past, verticaal gecentreerd.',
@@ -612,16 +621,18 @@ const LESSEN = [
     principes: ['kader-staat-stil'] },
 ];
 
-/* Hoe elke soort heet en welke velden zijn deur toont. [veld, label] */
+/* Hoe elke soort heet en welke velden zijn deur toont. [veld, label]. `vouw`: wat een gevouwen lijst toont als je een item opent. */
 const SOORTEN = {
   principe: { lijst: ONTWERPPRINCIPES, enkel: 'Principe', meervoud: 'Principes', pagina: 'principes.html',
     titel: 'De principes', telling: 'Acht deuren, één per regel',
     intro: 'Acht regels die de site wil houden. Elk heeft een deur: waarom de regel geldt, hoe je hem ziet, waar hij in de code wordt vastgehouden en wat hij kost. Wat ze doen zodra ze een scherm raken, staat bij de gedragingen.',
     slot: 'Een regel die nergens wordt vastgehouden, is alleen een voorkeur. Daarom noemt elke deur het bestand waar het principe leeft.',
+    vouw: ['waarom', 'verwant'],
     velden: [['waarom', 'Waarom het geldt'], ['verschijnt', 'Hoe je het ziet'], ['vastgehouden', 'Waar het wordt vastgehouden'], ['kost', 'Wat het kost'], ['verwant', 'Verwante principes']] },
   gedraging: { lijst: GEDRAGINGEN, enkel: 'Gedraging', meervoud: 'Gedragingen', pagina: 'gedragingen.html',
-    titel: 'De gedragingen', telling: 'Negen gedragingen',
+    titel: 'De gedragingen', telling: 'Tien gedragingen',
     intro: 'Een principe is een regel. Een gedraging is wat die regel doet zodra hij een scherm raakt. Elke gedraging noemt de principes die ze draagt en de componenten die haar tonen.',
+    vouw: ['verschijnt', 'principes'],
     velden: [['verschijnt', 'Waar je het ziet'], ['principes', 'De principes die het draagt'], ['onderdelen', 'De componenten die het tonen']] },
   component: { lijst: COMPONENTEN, enkel: 'Component', meervoud: 'Componenten', pagina: 'patronen.html', statussen: { goed: 'Herbruikbaar', nieuw: 'Nieuw', beter: 'Te verbeteren' },
     titel: 'Interfacepatronen', telling: 'Drieëntwintig componenten',
@@ -630,11 +641,13 @@ const SOORTEN = {
   schrijfregel: { lijst: SCHRIJFREGELS, enkel: 'Schrijfregel', meervoud: 'Schrijven', pagina: 'schrijven.html',
     titel: 'Hoe we schrijven', telling: 'Zeven schrijfregels',
     intro: 'De vorm draagt veel, de woorden dragen meer. Zeven regels voor hoe de site spreekt, elk met een voorbeeld van hoe het niet en hoe het wel klinkt.',
+    vouw: ['voorbeeld', 'principes'],
     velden: [['waarom', 'Waarom'], ['voorbeeld', 'Voorbeeld'], ['principes', 'Verwante principes']] },
   les: { lijst: LESSEN, enkel: 'Les', meervoud: 'Geleerde lessen', pagina: 'lessen.html',
     titel: 'Geleerde lessen', telling: 'Waar we op botsten',
     intro: 'Elke keer dat iets op de site niet klopte, schrijven we op wat er gebeurde, wat we eruit leerden en waar het nu is opgelost. Zo botsen we er elders niet opnieuw op.',
     slot: 'Een nieuwe les komt hier eerst. Wordt ze een regel, dan verhuist ze naar de principes of de schrijfregels.',
+    vouw: ['les', 'principes'],
     velden: [['voorval', 'Wat er gebeurde'], ['les', 'Wat we leerden'], ['opgelost', 'Waar het nu is opgelost'], ['principes', 'Verwante principes'], ['datum', 'Datum']] },
   hefboom: { lijst: HEFBOMEN, enkel: 'Hefboom', meervoud: 'Hefbomen', pagina: 'hefbomen.html', statussen: { goed: 'Toegepast', nieuw: 'Deels', beter: 'Nog te doen' },
     titel: 'Werken met het brein', telling: 'Dertien hefbomen',
@@ -644,6 +657,7 @@ const SOORTEN = {
     titel: 'Ontwerpen voor iedereen', telling: 'Vijf groepen, één site',
     intro: 'Een levende democratie is er voor iedereen, ook voor wie de site anders leest, ziet of bedient. Per groep: wie het zijn, wat we concreet doen en waar we vandaag staan. We volgen WCAG 2.2 op niveau AA.',
     slot: 'De Europese toegankelijkheidswet geldt sinds juni 2025 voor bepaalde commerciële diensten, niet voor een partijsite. Wij volgen ze omdat wat hier helpt, iedereen helpt: een duidelijke zin, een groot klikvlak, een rustig scherm.',
+    vouw: ['wie'],
     velden: [['wie', 'Wie'], ['richtlijnen', 'Wat we doen'], ['nu', 'Waar we staan'], ['bron', 'Bron']] },
 };
 /* Welke soort een verwijzing in een veld aanwijst. */

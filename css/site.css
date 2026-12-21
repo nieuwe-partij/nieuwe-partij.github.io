@@ -366,7 +366,7 @@ input{font:1rem Inter,sans-serif;padding:0.75rem 0.875rem;border-radius:0.625rem
 .betaalkaart{container-type:inline-size;display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--kaart);border:1.5px solid var(--lijn);border-radius:var(--r);padding:var(--s3);margin:var(--s3) 0}
 .bedrag{font:700 2.5rem/1 Figtree,sans-serif;color:var(--kleur-tekst)}
 .qr{margin:0;display:grid;justify-items:center;gap:var(--s1);font-size:0.875rem;color:var(--mute)}
-.qr img{width:9rem;height:9rem;border-radius:0.5rem}
+.qr img{width:10rem;height:10rem;border-radius:0.5rem;background:#fff;padding:0.625rem;box-sizing:border-box} /* witte rand: scanners hebben ze nodig */
 .illustratief{margin:0;color:var(--accent-tekst);font-weight:600}
 .rekening{justify-self:stretch;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s2);margin:0;text-align:left;font-size:0.9375rem;border-top:1px solid var(--lijn);padding-top:var(--s2)}
 .rekening dt{color:var(--mute)}.rekening dd{margin:0;font-weight:600}

@@ -211,7 +211,7 @@ wijzeUitAdres();
 /* De symbolische euro komt uit één instelling (TECHNIEK.betaling): rekening en betaalcode.
  * Zolang de code een voorbeeld is, staat de noot erbij. */
 const betaling = TECHNIEK.betaling, code = betaling.code;
-Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? 'Betaalcode voor een symbolische euro' : 'Voorbeeld van een betaalcode, niet werkend' });
+Object.assign($('bQr'), { src: code.beeld, alt: code.echt ? `Betaalcode: € 1 aan ${betaling.naam}, IBAN ${betaling.iban}` : 'Voorbeeld van een betaalcode, niet werkend' });
 alle('#lBijdrage [data-voorbeeld]').forEach(e => { e.hidden = code.echt; });
 $('bIban').textContent = betaling.iban; $('bNaam').textContent = betaling.naam; $('bBank').textContent = betaling.bank;
 /* Kopieer: lukt het klembord niet, dan staat het IBAN geselecteerd en kopieer je het zelf. */

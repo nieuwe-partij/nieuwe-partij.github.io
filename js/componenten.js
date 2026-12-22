@@ -125,6 +125,13 @@ function PrincipleCard(p, gekozen) {
     ${icoon(p.icoon)}<b>${esc(p.naam)}</b></button>`;
 }
 
+/* Een pijler van een samenleving: dezelfde tegel als een principe, als deur naar zijn eigen pagina. */
+const samenlevingspijler = id => SAMENLEVING.find(z => z.id === id);
+const pijlerVanPrincipe = id => SAMENLEVING.find(z => z.principes.includes(id));
+function SocietyTile(z) {
+  return `<a class="principe kort" href="#pijler-${esc(z.id)}">${icoon(z.icoon)}<b>${esc(z.naam)}</b></a>`;
+}
+
 /* Keuzevak: tegels en één detailvak. Alles wordt één keer getekend en gestapeld; het vak neemt
  * de hoogte van het langste detail. Een keuze wisselt alleen klassen, dus het kader beweegt niet.
  * Tegels dragen data-kies. Geeft een functie terug die een keuze toont. */

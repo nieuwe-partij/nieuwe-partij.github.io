@@ -49,7 +49,15 @@ const ICOON_PADEN = {
   trein: '<rect x="6" y="3.5" width="12" height="13" rx="3.5"/><path d="M6 10.5h12M9.5 13.5h.01M14.5 13.5h.01M8.5 20.5l1.5-4M15.5 20.5l-1.5-4"/>',
   /* chaOS: lantaarn = kennis (The Lantern Library), honingraat = samenwerking (Bee Hive) */
   lantaarn: '<path d="M10 3.5h4M12 3.5V5"/><path d="M8.5 7.5h7l-1 1.5v8l1 1.5h-7l1-1.5V9l-1-1.5Z"/><path d="M7.5 7.5h9M7.5 18.5h9"/><path d="M12 11c1 1.2 1.2 2.2.4 3a.6.6 0 0 1-.8 0c-.8-.8-.6-1.8.4-3Z"/><path d="M9 21h6"/>',
-  honingraat: '<path d="M8 4.5l3 1.75v3.5L8 11.5 5 9.75v-3.5L8 4.5Z"/><path d="M16 4.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5L16 4.5Z"/><path d="M12 11.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5l3-1.75Z"/>'
+  honingraat: '<path d="M8 4.5l3 1.75v3.5L8 11.5 5 9.75v-3.5L8 4.5Z"/><path d="M16 4.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5L16 4.5Z"/><path d="M12 11.5l3 1.75v3.5l-3 1.75-3-1.75v-3.5l3-1.75Z"/>',
+  /* De dertien pijlers van een samenleving (config/samenleving.js). */
+  boom: '<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M8.5 21h7M12 17.5l-2.5-2"/>',
+  hamer: '<path d="M13.5 3.5l7 7-4 4-7-7 4-4Z"/><path d="M13 11l-8.5 8.5"/><path d="M13 20.5h8"/>',
+  noot: '<path d="M9 18V6l10-2.5V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  ballon: '<path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-8l-5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5Z"/>',
+  bliksem: '<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12L13 3Z"/>',
+  tandwiel: '<circle cx="12" cy="12" r="2.75"/><circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/>',
 };
 
 /* Geeft een inline SVG; decoratief tenzij er een label is. */

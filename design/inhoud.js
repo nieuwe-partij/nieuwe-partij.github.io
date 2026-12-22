@@ -177,7 +177,7 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Open', 'Inclusief: vijf groepen, elk met zijn regel.'],
       ['Gevouwen', 'Principes, gedragingen, schrijfregels en lessen: een naam en één zin. Uitleg, voorbeeld en verwijzingen klappen open.'],
-      ['Een eigen pagina', 'Componenten en hefbomen: een doorgang in het portaal.'],
+      ['Een eigen pagina', 'Componenten en hefbomen: een doorgang in het portaal. Op de site: de dertien pijlers van een samenleving, dertien tegels zoals de principes, elk een deur naar een eigen pagina.'],
       ['Waarom vijf en dertien', 'Vijf past nog in één blik (hefboom Beperkt werkgeheugen). Dertien gevouwen items vullen een scherm.'],
       ['Vanzelf', 'Het portaal telt zelf en kiest de trap (Trap in design/ontwerp.js). Een lijst die groeit, schuift mee zonder dat iemand iets herschikt.']],
     principes: ['neem-wat-nodig-is', 'ontvouwen-nooit-vervangen', 'elk-onderdeel-een-deur'], onderdelen: ['uitklapper', 'doorgang'] },

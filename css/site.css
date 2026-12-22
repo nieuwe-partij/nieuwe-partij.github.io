@@ -227,6 +227,8 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .afvink a{color:inherit;text-decoration:none}.afvink a:hover{text-decoration:underline}
 /* Detailvak: icoon, naam en definitie staan altijd op dezelfde plek; alleen de tekst wisselt. */
 .principe-detail{background:var(--kaart);border-radius:var(--r);padding:var(--s3) var(--s4);border:1.5px solid var(--lijn);display:flex;flex-direction:column;gap:var(--s3)}
+/* Een pijler van een samenleving (#pijler-<id>): verhaal en voorstel naast elkaar, de principes eronder. */
+.pijlerpagina{margin-block:var(--s4) var(--s3)}.pijlerpagina h3{margin-bottom:var(--s1)}
 .stapel{display:grid;flex:1}.stapel>*{grid-area:1/1}
 /* Wisselen: de oude laag ademt uit, daarna ademt de nieuwe in. Het kader staat stil; alleen de tekst beweegt. */
 .stapel>.laag,.stapel .vlak{visibility:hidden;opacity:0;transition:opacity var(--teug-uit) var(--adem),visibility 0s linear var(--teug-uit)}

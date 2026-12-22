@@ -79,16 +79,40 @@ const gehaald = () => actieveKK().filter(k => telling(k) >= drempel(k)).length;
 const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n) => s + n, 0);
 
 /* ---------- 3. Programma ---------- */
+/* Pijlers van een samenleving: dertien tegels, elk een deur naar een eigen pagina (#pijler-<id>).
+ * Alle pagina's worden één keer getekend; het adres kiest welke zichtbaar is, vóór route() ernaartoe scrolt. */
+const voorstelMetPunt = id => PROGRAMMA.flatMap(pp => pp.voorstellen.map(v => [v, pp])).find(([v]) => v.id === id);
+function SocietyPage(z, nr) {
+  const [v, pp] = (z.voorstel && voorstelMetPunt(z.voorstel)) || [];
+  return `<article class="band" id="pijler-${esc(z.id)}" hidden><div class="wrap">
+    <div class="aanhef"><p class="boven">Pijler ${nr} van ${SAMENLEVING.length}</p><div class="kop-ic">${icoon(z.icoon)}<h2>${esc(z.naam)}</h2></div></div>
+    <div class="twee pijlerpagina">
+      <section><h3>Een menselijk verhaal</h3>${z.verhaal ? `<p>${esc(z.verhaal)}</p>` : '<p class="klein">Verhaal volgt. Het komt van een echt mens; we verzinnen het niet.</p>'}</section>
+      <section><h3>Kernvoorstel</h3>${v ? `<p><b>${esc(v.titel)}</b></p><p>${esc(v.samenvatting)}</p>${Doorgang(`#punt-${pp.id}`, `Naar ${pp.titel.toLowerCase()} in ons programma`, { links: true, stand: 'Ontwerpvoorstel, nog geen standpunt' })}` : '<p class="klein">Voorstel volgt.</p>'}</section>
+    </div>
+    <h3>Principes onder deze pijler</h3>
+    ${z.principes.length ? `<div class="chips">${z.principes.map(PrincipleChip).join('')}</div>` : '<p class="klein">Nog geen van onze principes valt onder deze pijler.</p>'}
+    ${Doorgang('#samenleving', 'Alle dertien pijlers', { links: true })}
+  </div></article>`;
+}
+$('samenlevingRooster').innerHTML = SAMENLEVING.map(SocietyTile).join('');
+$('samenlevingspijlers').innerHTML = SAMENLEVING.map((z, i) => SocietyPage(z, i + 1)).join('');
+const pijlerpaginaUitAdres = () => alle('#samenlevingspijlers>article').forEach(a => { a.hidden = '#' + a.id !== location.hash; });
+addEventListener('hashchange', pijlerpaginaUitAdres);
+pijlerpaginaUitAdres();
+
 /* Principes als keuzevak; daarbinnen wisselt "In de praktijk" met "Verder dan de wet". */
 let gekozenPrincipe = PRINCIPES[0].id;
 function PrincipleDetail(p) {
   const punten = PROGRAMMA.filter(pp => pp.principes.includes(p.id));
   const v = p.verderDanDeWet;
+  const z = pijlerVanPrincipe(p.id);
   return `<div class="kop-ic">${icoon(p.icoon)}<h3>${esc(p.naam)}</h3></div><p class="definitie">${esc(p.betekenis)}</p>
     <div class="vlak" data-vlak="praktijk">
       <p class="bijschrift">Bijvoorbeeld</p><p>${esc(p.praktijk)}</p>
       <h4>In ons programma</h4>
       ${punten.length ? `<ul>${punten.map(pp => `<li><a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a></li>`).join('')}</ul>` : '<p>Een algemeen principe, niet aan één programmapunt gebonden.</p>'}
+      ${z ? `<p class="klein">Onder de pijler <a href="#pijler-${esc(z.id)}">${esc(z.naam)}</a>.</p>` : ''}
     </div>
     <div class="vlak" data-vlak="verder">${v ? `<dl>
       <dt>Wat het beschermt</dt><dd>${esc(v.beschermt)}</dd>

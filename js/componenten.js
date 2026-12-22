@@ -120,9 +120,10 @@ function PrincipleChip(id) {
 }
 
 /* Tegel: icoon en naam in een keuzevak; het detail staat in het vak ernaast. Eén tegel voor principes en pijlers.
- * `prefix` maakt het id (principe-waarheid, samenleving-recht-en-justitie): een adres met dat id kiest de tegel. */
-function Tegel(i, prefix, titel = '') {
-  return `<button type="button" class="principe kort" data-kies="${esc(i.id)}" aria-pressed="false" id="${prefix}-${esc(i.id)}"${titel ? ` title="${esc(titel)}"` : ''}>
+ * `prefix` maakt het id (principe-waarheid, samenleving-recht-en-justitie): een adres met dat id kiest de tegel.
+ * `wacht`: de inhoud volgt nog; de tegel staat gestippeld, zoals een leeg aanbod. */
+function Tegel(i, prefix, titel = '', wacht = false) {
+  return `<button type="button" class="principe kort${wacht ? ' wacht' : ''}" data-kies="${esc(i.id)}" aria-pressed="false" id="${prefix}-${esc(i.id)}"${titel ? ` title="${esc(titel)}"` : ''}>
     ${icoon(i.icoon)}<b>${esc(i.naam)}</b></button>`;
 }
 const PrincipleCard = p => Tegel(p, 'principe', p.betekenis);

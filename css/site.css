@@ -198,6 +198,7 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .principe .pnr{position:absolute;top:0.625rem;right:0.75rem;font:600 0.8125rem Figtree,sans-serif;color:var(--mute)}
 .principe:hover{border-color:var(--kleur-tekst)}
 .principe.gekozen{background:var(--blend);border-color:transparent;color:#fff}.principe.gekozen .ic,.principe.gekozen span{color:#fff}
+.principe.wacht:not(.gekozen){background:none;border-style:dashed;color:var(--mute)}.principe.wacht:not(.gekozen) .ic{color:var(--mute)}
 .principe:focus-visible{outline:0.1875rem solid var(--accent);outline-offset:2px}
 /* Doorgang: de enige vorm voor "verder lezen". Een lichte link met een pijltje, en een korte uitleg bij aanwijzen.
    Standaard rechts, aan het einde van een blok; .links waar ze onder een zin staat. Eerst beproefd in design/.

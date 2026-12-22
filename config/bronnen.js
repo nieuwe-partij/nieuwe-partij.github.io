@@ -45,5 +45,17 @@ const BRONNEN = {
   'richtlijn-nis2': { titel: 'Richtlijn (EU) 2022/2555 betreffende maatregelen voor een hoog gezamenlijk niveau van cyberbeveiliging in de Unie (NIS2-richtlijn)', uitgever: 'Publicatieblad van de Europese Unie (EUR-Lex)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/ALL/?uri=CELEX:32022L2555', geraadpleegd: '2026-12-22' },
   'richtlijn-cer': { titel: 'Richtlijn (EU) 2022/2557 betreffende de weerbaarheid van kritieke entiteiten', uitgever: 'Publicatieblad van de Europese Unie (EUR-Lex)',
-    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022L2557', geraadpleegd: '2026-12-22' }
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022L2557', geraadpleegd: '2026-12-22' },
+  'trends-intensief-beheer': { titel: 'Banken en ondernemers clashen: intensief beheer is een strijd op leven en dood (4 juni 2026)', uitgever: 'Trends (Knack)',
+    url: 'https://trends.knack.be/ondernemen/banken-en-ondernemers-clashen-intensief-beheer-is-een-strijd-op-leven-en-dood/', geraadpleegd: '2026-12-23' },
+  'registratie-loopbaanbegeleiders': { titel: 'Registratie van loopbaanbegeleiders', uitgever: 'Vlaamse overheid',
+    url: 'https://www.vlaanderen.be/registratie-van-loopbaanbegeleiders', geraadpleegd: '2026-12-23' },
+  'loopbaankrediet': { titel: 'Loopbaankrediet voor loopbaanbegeleiders', uitgever: 'Vlaamse overheid',
+    url: 'https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-loopbaanbegeleiders', geraadpleegd: '2026-12-23' },
+  'evc-beleidskader': { titel: 'Beleidskader EVC bij een erkend testcentrum (decreet van 26 april 2019)', uitgever: 'Vlaamse overheid',
+    url: 'https://www.vlaanderen.be/onderwijs-en-vorming/diplomas-getuigschriften-certificaten-kwalificaties/ervaring-bewijzen-via-evc/ervaring-voor-een-beroep-aantonen-bij-een-erkend-evc-testcentrum/beleidskader-evc-bij-een-erkend-testcentrum', geraadpleegd: '2026-12-23' },
+  'wug-46-1': { titel: 'Gecoördineerde wet van 10 mei 2015 betreffende de uitoefening van de gezondheidszorgberoepen, artikel 46/1', uitgever: 'Vlaamse Codex',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?id=1027148', geraadpleegd: '2026-12-23' },
+  'verpleegkundig-specialist': { titel: 'Een erkenning aanvragen als verpleegkundig specialist', uitgever: 'Vlaamse overheid',
+    url: 'https://www.vlaanderen.be/een-erkenning-aanvragen-als-verpleegkundig-specialist', geraadpleegd: '2026-12-23' }
 };

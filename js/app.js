@@ -382,6 +382,7 @@ glijdLinks({
   magGlijden: (doel, a) => { const view = doel.classList.contains('view') ? doel : doel.closest('.view'); return view?.classList.contains('aan') && a.hash !== location.hash; },
   naKlik: () => dispatchEvent(new HashChangeEvent('hashchange'))
 });
+blijfAfwisselen();  // papier en zacht wisselen af per view (js/basis.js), ook na elke nieuwe of verborgen band
 route();
 /* Subnavigatie: toont rustig in welke sectie je bent (Hier in js/beweging.js). Na route(), zodat de meetlijn de subnavigatie meetelt. */
 alle('nav.sub').forEach(nav => Hier(nav.querySelectorAll('a[href^="#"]')));

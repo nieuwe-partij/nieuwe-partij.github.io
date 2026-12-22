@@ -214,7 +214,7 @@ function onepager(s, i) {
       <aside class="sysvannaar"><p class="klein">Verder dan de wet</p><p><b>Van ${esc(s.vannaar[0])} naar ${esc(s.vannaar[1])}.</b> ${esc(s.vannaar[2])}</p>${Doorgang('#ai-ontplooiing', 'Van wettelijke bescherming naar ontplooiing', { links: true })}</aside></div>
   </div></div>
   ${extra}
-  <div class="band zacht"><div class="wrap twee">
+  <div class="band"><div class="wrap twee">
     <div><h2>De spanning die het helpt dragen</h2>${Tension(s.spanning)}</div>
     <div><h2>Primaire verantwoordelijkheid</h2><p class="klein">${esc(s.kern)}.</p>${lijst(s.verantwoordelijk)}</div>
   </div></div>
@@ -222,7 +222,7 @@ function onepager(s, i) {
     <div><h2>Een voorbeeld</h2><article class="sysvoorbeeld"><h3>${esc(s.voorbeeld.titel)}</h3><p>${esc(s.voorbeeld.tekst)}</p></article></div>
     <div><h2>Grenzen die het bewaakt</h2><ul class="sysgrenzen">${s.grenzen.map(g => `<li>${icoon('schild')}<span>${esc(g)}</span></li>`).join('')}</ul></div>
   </div></div>
-  <div class="band zacht"><div class="wrap">
+  <div class="band"><div class="wrap">
     <h2>Samen met de andere vier</h2>
     <ul class="sysrelaties">${C.systemen.filter(o => o.id !== s.id).map(o => `<li style="--sys:${o.kleur}"><a href="${adres(o)}"><span class="sysic">${icoon(o.icoon)}</span><b>${esc(o.naam)}</b><span>${esc(s.relaties[o.id])}</span></a></li>`).join('')}</ul>
   </div></div>

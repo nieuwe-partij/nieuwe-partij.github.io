@@ -52,5 +52,32 @@ function pasIdentiteitToe(P = PARTIJ, titel = P.naam) {
 /* Iconen invullen: een lege <span data-icoon="naam"> krijgt het icoon uit js/iconen.js. */
 const vulIconen = (binnen = document) => binnen.querySelectorAll('[data-icoon]:empty').forEach(e => { e.innerHTML = icoon(e.dataset.icoon); });
 
+/* Afwisselen (gedraging Ademen): opeenvolgende banden van een view wisselen vanzelf tussen papier en zacht,
+ * zodat elke band leest als een eigen sectie. Geen band draagt zelf `zacht`: een band toevoegen, schrappen,
+ * verschuiven of verbergen houdt de afwisseling juist.
+ * Vaste banden houden hun eigen kleur en zetten de telling terug op papier: een hero, een navigatieband, donker, het kantelveld.
+ * Een verborgen band ([hidden]) telt niet mee. */
+const VASTE_BAND = '.hero,.onthaalhero,.labhero,nav,.donker,.kantel';
+function afwisselen(binnen = document) {
+  binnen.querySelectorAll('.view').forEach(view => {
+    let i = 0;
+    for (const band of view.querySelectorAll(':scope>.band')) {
+      if (band.hidden) continue;
+      if (band.matches(VASTE_BAND)) { i = 0; continue; }
+      band.classList.toggle('zacht', i++ % 2 === 1);
+    }
+  });
+}
+/* Blijven afwisselen: opnieuw zodra een band verschijnt, verdwijnt of verschuift. Eén keer per reeks wijzigingen. */
+function blijfAfwisselen(binnen = document.body) {
+  afwisselen(binnen);
+  let gepland = false;
+  new MutationObserver(() => {
+    if (gepland) return;
+    gepland = true;
+    queueMicrotask(() => { gepland = false; afwisselen(binnen); });
+  }).observe(binnen, { subtree: true, childList: true, attributeFilter: ['hidden'] });
+}
+
 /* Voor ES-modules (het labo): een const in een klassiek script staat niet op globalThis, dit object wel. */
-globalThis.basis = { $, esc, fmt, euro, datum, nr, telwoord, Balk, pasIdentiteitToe, vulIconen };
+globalThis.basis = { $, esc, fmt, euro, datum, nr, telwoord, Balk, pasIdentiteitToe, vulIconen, afwisselen, blijfAfwisselen };

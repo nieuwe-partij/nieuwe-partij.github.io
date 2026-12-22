@@ -120,7 +120,8 @@ const GEDRAGINGEN = [
     regel: 'Witruimte volgt één ritme, 8, 13, 21, 34, 55, 89, en elke sectie past op één scherm.',
     verschijnt: [
       ['Het ritme', 'Wat samenhoort, staat dichter bij elkaar dan wat niet samenhoort.'],
-      ['Schermsecties', 'De principes passen op een laptopscherm vanaf ongeveer 720 pixels hoogte.']],
+      ['Schermsecties', 'De principes passen op een laptopscherm vanaf ongeveer 720 pixels hoogte.'],
+      ['Afwisselen', 'Opeenvolgende banden wisselen vanzelf tussen papier en zacht, zodat elke band leest als een eigen sectie. Geen band draagt die kleur zelf: een band toevoegen, schrappen, verschuiven of verbergen houdt de afwisseling juist. Een hero, een navigatieband, een donkere band en het kantelveld houden hun eigen kleur; daarna begint de telling opnieuw bij papier (afwisselen in js/basis.js).']],
     principes: ['neem-wat-nodig-is', 'kader-staat-stil'], onderdelen: ['schermsectie'] },
   { id: 'binnenpiepen', label: 'Binnenpiepen',
     regel: 'Onder de hero staat net de titel van wat volgt, op elk laptopscherm. Uitgerekend, niet toevallig: wat op één scherm vanzelf klopt, klopt op een ander niet.',

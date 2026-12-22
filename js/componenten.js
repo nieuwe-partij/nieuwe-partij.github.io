@@ -119,18 +119,17 @@ function PrincipleChip(id) {
   return p ? `<button type="button" class="chip" data-principe="${esc(p.id)}">${icoon(p.icoon)}${esc(p.naam)}</button>` : '';
 }
 
-/* Icoon en naam; de betekenis staat in het detailpaneel ernaast. */
-function PrincipleCard(p, gekozen) {
-  return `<button type="button" class="principe kort ${gekozen ? 'gekozen' : ''}" data-principe="${esc(p.id)}" data-kies="${esc(p.id)}" aria-pressed="${gekozen}" id="principe-${esc(p.id)}" title="${esc(p.betekenis)}">
-    ${icoon(p.icoon)}<b>${esc(p.naam)}</b></button>`;
+/* Tegel: icoon en naam in een keuzevak; het detail staat in het vak ernaast. Eén tegel voor principes en pijlers.
+ * `prefix` maakt het id (principe-waarheid, samenleving-recht-en-justitie): een adres met dat id kiest de tegel. */
+function Tegel(i, prefix, titel = '') {
+  return `<button type="button" class="principe kort" data-kies="${esc(i.id)}" aria-pressed="false" id="${prefix}-${esc(i.id)}"${titel ? ` title="${esc(titel)}"` : ''}>
+    ${icoon(i.icoon)}<b>${esc(i.naam)}</b></button>`;
 }
+const PrincipleCard = p => Tegel(p, 'principe', p.betekenis);
 
-/* Een pijler van een samenleving: dezelfde tegel als een principe, als deur naar zijn eigen pagina. */
+/* Een pijler van een samenleving (config/samenleving.js). */
 const samenlevingspijler = id => SAMENLEVING.find(z => z.id === id);
 const pijlerVanPrincipe = id => SAMENLEVING.find(z => z.principes.includes(id));
-function SocietyTile(z) {
-  return `<a class="principe kort" href="#pijler-${esc(z.id)}">${icoon(z.icoon)}<b>${esc(z.naam)}</b></a>`;
-}
 
 /* Keuzevak: tegels en één detailvak. Alles wordt één keer getekend en gestapeld; het vak neemt
  * de hoogte van het langste detail. Een keuze wisselt alleen klassen, dus het kader beweegt niet.

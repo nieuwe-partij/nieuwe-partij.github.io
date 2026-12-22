@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=b1a19e2c">
+<link rel="stylesheet" href="css/site.css?v=b123b680">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -169,8 +169,14 @@
 
   <div class="band" id="samenleving"><div class="wrap">
     <div class="kop-ic"><span data-icoon="zuil"></span><h2>Op welke pijlers rust een samenleving?</h2></div>
-    <p>Dertien pijlers dragen een samenleving. Elk van onze principes krijgt een plaats onder één ervan. Elke pijler opent een eigen pagina, met een menselijk verhaal, een kernvoorstel en de principes die hem dragen.</p>
-    <nav class="principes" id="samenlevingRooster" aria-label="De dertien pijlers van een samenleving"></nav>
+    <p>Dertien pijlers dragen een samenleving. Elk van onze principes krijgt een plaats onder één ervan. Kies een pijler om zijn verhaal en zijn kernvoorstel te zien.</p>
+    <div class="principes-wrap">
+      <div class="principes" id="samenlevingRooster" role="group" aria-label="De dertien pijlers van een samenleving"></div>
+      <aside class="principe-detail" aria-live="polite">
+        <div class="stapel" id="samenlevingStapel"></div>
+        <div class="seg klein-seg" id="samenlevingLagen" role="group" aria-label="Wat wil je zien?"><button type="button" data-laag="verhaal" aria-pressed="true">Een menselijk verhaal</button><button type="button" data-laag="voorstel" aria-pressed="false">Kernvoorstel</button></div>
+      </aside>
+    </div>
   </div></div>
 
   <div class="band scherm" id="principes"><div class="wrap">
@@ -782,13 +788,13 @@
 
 <script src="config.js?v=524c5901"></script>
 <script src="config/principes.js?v=67595adf"></script>
-<script src="config/samenleving.js?v=1a6fe3bc"></script>
+<script src="config/samenleving.js?v=9afb39c1"></script>
 <script src="config/chaos.js?v=6419f88c"></script>
 <script src="config/systemen.js?v=6ca218c8"></script>
 <script src="config/programma.js?v=17e50da3"></script>
 <script src="config/onderzoek.js?v=23c0c786"></script>
 <script src="config/verkiezingen.js?v=ce58cac5"></script>
-<script src="config/bronnen.js?v=f0ae64c6"></script>
+<script src="config/bronnen.js?v=d131a247"></script>
 <script src="config/collectief.js?v=e111dfa5"></script>
 <script src="config/governance.js?v=87c1966f"></script>
 <script src="config/beleidsdomeinen.js?v=a5cd796f"></script>
@@ -800,7 +806,7 @@
 <script src="data/fictief-bijdragen.js?v=55397567"></script>
 <script src="js/basis.js?v=8dcda0b5"></script>
 <script src="js/iconen.js?v=fd96ff68"></script>
-<script src="js/componenten.js?v=7bc6fa1c"></script>
+<script src="js/componenten.js?v=1d4371e6"></script>
 <script src="js/betaalcode.js?v=0f7cc69a"></script>
 <script src="js/experimenten/collectief.js?v=21e161de"></script>
 <script src="js/experimenten/geldstromen.js?v=8c0e905b"></script>
@@ -811,7 +817,7 @@
 <script src="js/ai/chaos.js?v=05181091"></script>
 <script src="js/onthaal.js?v=0ad1fc3d"></script>
 <script src="js/beweging.js?v=f5f9694c"></script>
-<script src="js/app.js?v=5e6753f5"></script>
+<script src="js/app.js?v=d52c79d9"></script>
 <script src="js/weergave.js?v=2997535a"></script>
 </body>
 </html>

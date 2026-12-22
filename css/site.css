@@ -232,6 +232,11 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 .principe-detail{background:var(--kaart);border-radius:var(--r);padding:var(--s3) var(--s4);border:1.5px solid var(--lijn);display:flex;flex-direction:column;gap:var(--s3)}
 /* Een pijler van een samenleving (#pijler-<id>): verhaal en voorstel naast elkaar, de principes eronder. */
 .pijlerpagina{margin-block:var(--s4) var(--s3)}.pijlerpagina h3{margin-bottom:var(--s1)}
+.pijlervoorstellen{gap:var(--s4)}
+.pijlervoorstel{display:grid;gap:var(--s1);align-content:start;border-top:3px solid var(--kleur-tekst);padding-top:var(--s2)}
+.pijlervoorstel p{margin:0}.pijlervoorstel .status{justify-self:start}.pijlervoorstel h4{font-size:1.25rem;margin:0}
+.pijlerdomeinen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--s2) var(--s3);margin-block:var(--s2)}
+.pijlerdomeinen dt{font-weight:700}.pijlerdomeinen dd{margin:0}
 .stapel{display:grid;flex:1}.stapel>*{grid-area:1/1}
 /* Wisselen: de oude laag ademt uit, daarna ademt de nieuwe in. Het kader staat stil; alleen de tekst beweegt. */
 .stapel>.laag,.stapel .vlak{visibility:hidden;opacity:0;transition:opacity var(--teug-uit) var(--adem),visibility 0s linear var(--teug-uit)}

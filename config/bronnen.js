@@ -28,5 +28,22 @@ const BRONNEN = {
   'uitslag-kamer-2024-antwerpen': { titel: 'Resultaat verkiezingen Kamer van volksvertegenwoordigers, 9 juni 2024: kieskring Antwerpen (1.191.187 geldige stemmen)', uitgever: 'FOD Binnenlandse Zaken',
     url: 'https://verkiezingsresultaten.belgium.be/nl/election-results/kamer-van-volksvertegenwoordigers/2024/kieskring/250987', geraadpleegd: '2026-12-22' },
   'vl-kandidaat': { titel: 'Hoe kandidaat stellen (lokale verkiezingen)', uitgever: 'Vlaamse overheid',
-    url: 'https://www.vlaanderen.be/vlaanderen-kiest/kandidaatstelling/hoe-kandidaat-stellen', geraadpleegd: '2026-12-19' }
+    url: 'https://www.vlaanderen.be/vlaanderen-kiest/kandidaatstelling/hoe-kandidaat-stellen', geraadpleegd: '2026-12-19' },
+  /* Pijler Recht en justitie (config/samenleving.js). */
+  'grondwet': { titel: 'De gecoördineerde Grondwet van 17 februari 1994 (herziening: art. 195; Grondwettelijk Hof: art. 142)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994021730&table_name=wet', geraadpleegd: '2026-12-22' },
+  'bijzondere-wet-gh': { titel: 'Bijzondere wet van 6 januari 1989 op het Grondwettelijk Hof (beroep tot vernietiging: art. 1-4; prejudiciële vraag: art. 26)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1989010630&table_name=wet', geraadpleegd: '2026-12-22' },
+  'scheepvaartwetboek': { titel: 'Belgisch Scheepvaartwetboek, wet van 8 mei 2019 (berging: art. 2.7.5.1-2.7.5.27; bergloon: art. 2.7.5.13)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2019050815&table_name=wet', geraadpleegd: '2026-12-22' },
+  'bw-boek5': { titel: 'Wet van 28 april 2022 houdende boek 5 "Verbintenissen" van het Burgerlijk Wetboek (zaakwaarneming: art. 5.128-5.132)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/04/28/2022032058/justel', geraadpleegd: '2026-12-22' },
+  'wet-melders-2022': { titel: 'Wet van 28 november 2022 betreffende de bescherming van melders (art. 49-50: een wettelijk kader voor wie een kwetsbaarheid meldt, sinds 15 februari 2023)', uitgever: 'Belgisch Staatsblad (Justel)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2022112802&table_name=wet', geraadpleegd: '2026-12-22' },
+  'nis2-wet': { titel: 'NIS2-wet van 26 april 2024, art. 22-23: melden van kwetsbaarheden (tekst aangenomen door de commissie, DOC 55 3862/003)', uitgever: 'Kamer van volksvertegenwoordigers',
+    url: 'https://www.dekamer.be/FLWB/PDF/55/3862/55K3862003.pdf', geraadpleegd: '2026-12-22' },
+  'richtlijn-nis2': { titel: 'Richtlijn (EU) 2022/2555 betreffende maatregelen voor een hoog gezamenlijk niveau van cyberbeveiliging in de Unie (NIS2-richtlijn)', uitgever: 'Publicatieblad van de Europese Unie (EUR-Lex)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/ALL/?uri=CELEX:32022L2555', geraadpleegd: '2026-12-22' },
+  'richtlijn-cer': { titel: 'Richtlijn (EU) 2022/2557 betreffende de weerbaarheid van kritieke entiteiten', uitgever: 'Publicatieblad van de Europese Unie (EUR-Lex)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022L2557', geraadpleegd: '2026-12-22' }
 };

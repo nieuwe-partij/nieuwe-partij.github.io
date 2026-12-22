@@ -178,7 +178,7 @@ const GEDRAGINGEN = [
     verschijnt: [
       ['Open', 'Inclusief: vijf groepen, elk met zijn regel.'],
       ['Gevouwen', 'Principes, gedragingen, schrijfregels en lessen: een naam en één zin. Uitleg, voorbeeld en verwijzingen klappen open.'],
-      ['Een eigen pagina', 'Componenten en hefbomen: een doorgang in het portaal. Op de site: de dertien pijlers van een samenleving, dertien tegels zoals de principes, elk een deur naar een eigen pagina.'],
+      ['Een eigen pagina', 'Componenten en hefbomen: een doorgang in het portaal. Op de site: elke pijler van een samenleving krijgt, naast zijn plaats in het keuzevak, een eigen pagina met zijn voorstellen; de verdieping staat daar in een uitklapper.'],
       ['Waarom vijf en dertien', 'Vijf past nog in één blik (hefboom Beperkt werkgeheugen). Dertien gevouwen items vullen een scherm.'],
       ['Vanzelf', 'Het portaal telt zelf en kiest de trap (Trap in design/ontwerp.js). Een lijst die groeit, schuift mee zonder dat iemand iets herschikt.']],
     principes: ['neem-wat-nodig-is', 'ontvouwen-nooit-vervangen', 'elk-onderdeel-een-deur'], onderdelen: ['uitklapper', 'doorgang'] },
@@ -188,9 +188,9 @@ const GEDRAGINGEN = [
 const COMPONENTEN = [
   { id: 'keuzevak', label: 'Keuzevak', status: 'nieuw',
     wat: 'Tegels en één detailvak. Alle details liggen gestapeld in hetzelfde vak, dat de hoogte van het langste neemt.',
-    wanneer: 'Kiezen uit een vaste reeks, zoals de dertien principes of de dertien statutenartikels.',
+    wanneer: 'Kiezen uit een vaste reeks, zoals de dertien principes, de dertien pijlers van een samenleving of de dertien statutenartikels. Eén component, twee inhouden: de pijlers tonen een menselijk verhaal en een kernvoorstel waar de principes de praktijk en Verder dan de wet tonen, en hun vak eindigt met een doorgang naar de eigen pagina.',
     beweging: 'Geen. Alleen de gekozen tegel kleurt, en de tekst in het vak wisselt.',
-    waar: 'Programma › principes en pijlers; Opvolging › statuten.',
+    waar: 'Programma › samenleving, principes en pijlers; Opvolging › statuten. Tegel(item, prefix) in js/componenten.js is de tegel van elk keuzevak met icoon en naam.',
     beter: 'Ook gebruiken voor de programmapunten in het laboratorium, die nu nog een segmentknop zijn.' },
   { id: 'handtekenvak', label: 'Handtekenvak', status: 'nieuw',
     wat: 'Een vak met een stippellijn waarin je tekent met muis, pen of vinger, boven een lijn zoals op papier. Een knop Wissen ernaast.',

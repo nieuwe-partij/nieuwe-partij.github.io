@@ -79,23 +79,59 @@ const gehaald = () => actieveKK().filter(k => telling(k) >= drempel(k)).length;
 const totaalGeverifieerd = () => Object.values(GEVERIFIEERD.stand).reduce((s, n) => s + n, 0);
 
 /* ---------- 3. Programma ---------- */
-/* Pijlers van een samenleving: dertien tegels, elk een deur naar een eigen pagina (#pijler-<id>).
+/* Pijlers van een samenleving: een keuzevak zoals de principes, en voor elke pijler een eigen pagina (#pijler-<id>).
  * Alle pagina's worden één keer getekend; het adres kiest welke zichtbaar is, vóór route() ernaartoe scrolt. */
+const verhaalVolgt = z => z.verhaalVolgt || 'Verhaal volgt. Het komt van een echt mens; we verzinnen het niet.';
 const voorstelMetPunt = id => PROGRAMMA.flatMap(pp => pp.voorstellen.map(v => [v, pp])).find(([v]) => v.id === id);
+/* Een eigen voorstel van een pijler: tekst, hoe het vandaag werkt, en de bronnen. */
+function PillarProposal(v) {
+  return `<section class="pijlervoorstel">${StatusIndicator('ontwerp', 'stand', 'Ontwerpvoorstel')}<h4>${esc(v.titel)}</h4>
+    ${v.tekst.map(t => `<p>${esc(t)}</p>`).join('')}
+    ${v.vandaag ? `<p class="klein"><b>Vandaag.</b> ${esc(v.vandaag)}</p>` : ''}
+    ${(v.bronnen || []).map(id => EvidenceReference(id)).join('')}</section>`;
+}
+/* Verdieping: een uitklapper onder de voorstellen (groeiladder: de kern open, de verdieping gevouwen). */
+function PillarDeepening(d) {
+  return `<details class="verder"><summary>${esc(d.titel)}</summary>
+    ${d.tekst.map(t => `<p>${esc(t)}</p>`).join('')}
+    <dl class="pijlerdomeinen">${d.lijst.map(([kop, wat]) => `<div><dt>${esc(kop)}</dt><dd>${esc(wat)}</dd></div>`).join('')}</dl>
+    ${d.slot ? `<p>${esc(d.slot)}</p>` : ''}${(d.bronnen || []).map(id => EvidenceReference(id)).join('')}</details>`;
+}
 function SocietyPage(z, nr) {
   const [v, pp] = (z.voorstel && voorstelMetPunt(z.voorstel)) || [];
+  const verhaal = z.verhaal ? `<p>${esc(z.verhaal)}</p>` : `<p class="klein">${esc(verhaalVolgt(z))}</p>`;
+  const kern = v ? `<p><b>${esc(v.titel)}</b></p><p>${esc(v.samenvatting)}</p>${Doorgang(`#punt-${pp.id}`, `Naar ${pp.titel.toLowerCase()} in ons programma`, { links: true, stand: 'Ontwerpvoorstel, nog geen standpunt' })}` : '<p class="klein">Voorstel volgt.</p>';
+  const inhoud = z.voorstellen
+    ? `<div class="pijlerpagina"><section><h3>Een menselijk verhaal</h3>${verhaal}</section>
+       <h3>Voorstellen</h3><div class="twee pijlervoorstellen">${z.voorstellen.map(PillarProposal).join('')}</div>
+       ${z.verdieping ? PillarDeepening(z.verdieping) : ''}</div>`
+    : `<div class="twee pijlerpagina"><section><h3>Een menselijk verhaal</h3>${verhaal}</section><section><h3>Kernvoorstel</h3>${kern}</section></div>`;
   return `<article class="band" id="pijler-${esc(z.id)}" hidden><div class="wrap">
     <div class="aanhef"><p class="boven">Pijler ${nr} van ${SAMENLEVING.length}</p><div class="kop-ic">${icoon(z.icoon)}<h2>${esc(z.naam)}</h2></div></div>
-    <div class="twee pijlerpagina">
-      <section><h3>Een menselijk verhaal</h3>${z.verhaal ? `<p>${esc(z.verhaal)}</p>` : '<p class="klein">Verhaal volgt. Het komt van een echt mens; we verzinnen het niet.</p>'}</section>
-      <section><h3>Kernvoorstel</h3>${v ? `<p><b>${esc(v.titel)}</b></p><p>${esc(v.samenvatting)}</p>${Doorgang(`#punt-${pp.id}`, `Naar ${pp.titel.toLowerCase()} in ons programma`, { links: true, stand: 'Ontwerpvoorstel, nog geen standpunt' })}` : '<p class="klein">Voorstel volgt.</p>'}</section>
-    </div>
+    ${inhoud}
     <h3>Principes onder deze pijler</h3>
     ${z.principes.length ? `<div class="chips">${z.principes.map(PrincipleChip).join('')}</div>` : '<p class="klein">Nog geen van onze principes valt onder deze pijler.</p>'}
     ${Doorgang('#samenleving', 'Alle dertien pijlers', { links: true })}
   </div></article>`;
 }
-$('samenlevingRooster').innerHTML = SAMENLEVING.map(SocietyTile).join('');
+/* Het pijlerblok: hetzelfde keuzevak als de principes. Twee vlakken: een menselijk verhaal en het kernvoorstel. */
+function PillarDetail(z) {
+  const [v, pp] = (z.voorstel && voorstelMetPunt(z.voorstel)) || [];
+  const kern = z.kern ? `<p>${esc(z.kern)}</p>`
+    : v ? `<p><b>${esc(v.titel)}</b></p><p>${esc(v.samenvatting)}</p><p class="klein">Een ontwerpvoorstel uit <a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a>, nog geen standpunt.</p>`
+    : '<p class="klein">Voorstel volgt.</p>';
+  return `<div class="kop-ic">${icoon(z.icoon)}<h3>${esc(z.naam)}</h3></div>
+    ${z.principes.length ? `<div class="chips" aria-label="Principes onder deze pijler">${z.principes.map(PrincipleChip).join('')}</div>` : '<p class="definitie">Nog geen van onze principes valt onder deze pijler.</p>'}
+    <div class="vlak" data-vlak="verhaal">${z.verhaal ? `<p>${esc(z.verhaal)}</p>` : `<p class="klein">${esc(verhaalVolgt(z))}</p>`}</div>
+    <div class="vlak" data-vlak="voorstel">${kern}</div>
+    ${Doorgang(`#pijler-${z.id}`, 'Naar de eigen pagina', { links: true })}`;
+}
+const toonSamenleving = Keuzevak($('samenlevingRooster'), $('samenlevingStapel'), SAMENLEVING, z => z.id, z => Tegel(z, 'samenleving'), PillarDetail, id => toonSamenleving(id));
+Vlakken($('samenlevingStapel'), $('samenlevingLagen'), 'verhaal');
+/* Een adres als #samenleving-recht-en-justitie kiest die pijler, zoals #punt-… een programmapunt. */
+const samenlevingUitAdres = () => { const m = location.hash.match(/^#samenleving-(.+)$/); toonSamenleving(m && samenlevingspijler(m[1]) ? m[1] : SAMENLEVING[0].id); };
+addEventListener('hashchange', samenlevingUitAdres);
+samenlevingUitAdres();
 $('samenlevingspijlers').innerHTML = SAMENLEVING.map((z, i) => SocietyPage(z, i + 1)).join('');
 const pijlerpaginaUitAdres = () => alle('#samenlevingspijlers>article').forEach(a => { a.hidden = '#' + a.id !== location.hash; });
 addEventListener('hashchange', pijlerpaginaUitAdres);
@@ -112,7 +148,7 @@ function PrincipleDetail(p) {
       <p class="bijschrift">Bijvoorbeeld</p><p>${esc(p.praktijk)}</p>
       <h4>In ons programma</h4>
       ${punten.length ? `<ul>${punten.map(pp => `<li><a href="#punt-${esc(pp.id)}">${esc(pp.titel)}</a></li>`).join('')}</ul>` : '<p>Een algemeen principe, niet aan één programmapunt gebonden.</p>'}
-      ${z ? `<p class="klein">Onder de pijler <a href="#pijler-${esc(z.id)}">${esc(z.naam)}</a>.</p>` : ''}
+      ${z ? `<p class="klein">Onder de pijler <a href="#samenleving-${esc(z.id)}">${esc(z.naam)}</a>.</p>` : ''}
     </div>
     <div class="vlak" data-vlak="verder">${v ? `<dl>
       <dt>Wat het beschermt</dt><dd>${esc(v.beschermt)}</dd>

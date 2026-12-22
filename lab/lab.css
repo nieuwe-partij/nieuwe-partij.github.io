@@ -244,7 +244,7 @@
 .grammatica li{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;padding:12px;background:var(--kaart);border-radius:12px}
 .grammatica .ic{grid-row:span 2;width:28px;height:28px;color:var(--lab-tekst)}.grammatica span{font-size:14px;color:var(--mute)}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Minder beweging: de ene schakelaar in css/site.css geldt ook hier (het labo zet geen data-schaal, dus volgt de systeeminstelling). */
 
 /* ---------- Kleine correcties ---------- */
 :root:has(body.labo){scroll-padding-top:124px}

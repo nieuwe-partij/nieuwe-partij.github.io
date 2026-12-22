@@ -353,15 +353,6 @@ new ResizeObserver(() => {
   if (sub.offsetHeight) document.documentElement.style.setProperty('--subnav', sub.offsetHeight + 'px');
 }).observe(document.body);
 
-/* Subnavigatie: toont rustig in welke sectie je bent. De meetlijn ligt net onder kop en subnavigatie. */
-alle('nav.sub').forEach(nav => {
-  const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(a => [a.hash.slice(1), a]));
-  const waarnemer = new IntersectionObserver(items => items.forEach(i => {
-    if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
-  }), { rootMargin: `-${Math.round(8.75 * parseFloat(getComputedStyle(document.documentElement).fontSize))}px 0px -70% 0px` }); // 8.75rem, in pixels: volgt de gekozen grootte
-  links.forEach((a, id) => { const doel = $(id); if (doel) waarnemer.observe(doel); });
-});
-
 /* ---------- 7. Routing ----------
  * Een hash is een pijler (#teken) of een anker binnen een pijler (#principes, #lijn-open-bestuur).
  * Zonder hash opent het onthaal (#welkom).
@@ -385,16 +376,13 @@ function route() {
   else if (doel === view) scrollTo(0, 0); else doel.scrollIntoView();
 }
 addEventListener('hashchange', route);
-/* Een link naar een plek op de pagina die al open is: de browser springt niet, de site glijdt.
+/* Een link naar een plek op de pagina die al open is: glijden (glijdLinks in js/beweging.js).
  * Het adres verandert wel, en het hashchange-signaal laat route, pijlers en artikels meekiezen. */
-document.addEventListener('click', e => {
-  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const a = e.target.closest('a[href^="#"]'), doel = a && $(decodeURIComponent(a.hash.slice(1)));
-  const view = doel && (doel.classList.contains('view') ? doel : doel.closest('.view'));
-  if (!view || !view.classList.contains('aan') || a.hash === location.hash) return;
-  e.preventDefault();
-  history.pushState(null, '', a.hash);
-  dispatchEvent(new HashChangeEvent('hashchange'));
+glijdLinks({
+  magGlijden: (doel, a) => { const view = doel.classList.contains('view') ? doel : doel.closest('.view'); return view?.classList.contains('aan') && a.hash !== location.hash; },
+  naKlik: () => dispatchEvent(new HashChangeEvent('hashchange'))
 });
 route();
+/* Subnavigatie: toont rustig in welke sectie je bent (Hier in js/beweging.js). Na route(), zodat de meetlijn de subnavigatie meetelt. */
+alle('nav.sub').forEach(nav => Hier(nav.querySelectorAll('a[href^="#"]')));
 }

@@ -98,24 +98,12 @@ function Portaal() {
   inhoud.innerHTML = kopblok(kop.dataset.boven, kop.dataset.titel, kop.textContent.trim()) + `<div class="band"><div class="wrap o-portaal"><nav class="o-inhoud" aria-label="Inhoud"><p class="boven">Inhoud</p><ol>${secties.map((s, i) => `<li><a href="#${s.id}"><span class="o-nr">${nr(i, 0)}</span>${esc(s.dataset.sectie)}</a></li>`).join('')}</ol></nav>
     <div>${secties.map((s, i) => `<section class="o-sectie" id="${s.id}"><h2><span class="o-nr">${nr(i, 0)}</span>${esc(s.dataset.sectie)}</h2>${s.innerHTML}</section>`).join('')}</div></div></div>`;
   inhoud.querySelectorAll('[data-deuren]').forEach(e => { e.outerHTML = Trap(e.dataset.deuren); });
-  /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert, ook tijdens het glijden.
-   * De meetlijn ligt net onder de kop, waar een sectie aankomt (scroll-margin 5.5625rem). */
-  const links = new Map([...inhoud.querySelectorAll('.o-inhoud a')].map(a => [a.hash.slice(1), a]));
-  const waarnemer = new IntersectionObserver(items => items.forEach(i => {
-    if (i.isIntersecting) links.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
-  }), { rootMargin: `-${Math.round(5.5625 * parseFloat(getComputedStyle(document.documentElement).fontSize))}px 0px -80% 0px` }); // 5.5625rem (89px), in pixels: volgt de gekozen grootte
-  inhoud.querySelectorAll('.o-sectie').forEach(s => waarnemer.observe(s));
+  /* Onderweg: de inhoudskolom toont rustig welke sectie je passeert (Hier in js/beweging.js). */
+  Hier(inhoud.querySelectorAll('.o-inhoud a'), { onder: '-80%' });
 }
 
 /* Glijden: Rit() en glijd() staan sinds stap 5 in js/beweging.js, gedeeld met de site. */
-document.addEventListener('click', e => {
-  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // een nieuw tabblad blijft een nieuw tabblad
-  const a = e.target.closest('a[href^="#"]'), doel = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
-  if (!doel || pagina === 'deur') return;
-  e.preventDefault();
-  history.pushState(null, '', a.hash);
-  glijd(doel);
-});
+glijdLinks({ magGlijden: () => pagina !== 'deur' });  // een deur leest #soort/id zelf
 
 /* Slot: zoals op de site wordt elke pagina naar het einde toe donkerder. Eerst een donkere slotband
  * met drie wegen verder, dan een nog donkerdere voet (gedraging Afronden, component Slot). */

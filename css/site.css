@@ -24,7 +24,7 @@
   /* --kruis: de kruissnelheid van het glijden, in schermhoogtes per seconde (js/beweging.js). */
   --kruis:1.4;
   /* Een rustige teug, in dezelfde verhouding (2 : 3): wanneer inhoud wisselt, ademt de oude uit en de nieuwe in. */
-  --teug-in:1s;--teug-uit:1.5s}
+  --teug-in:1s;--teug-uit:1.5s;--teug-vlug:.6s;--verschijn:.9s}
 *{box-sizing:border-box;min-width:0}
 /* Weergave (js/weergave-start.js zet de keuzes op html, js/weergave.js toont ze achter het oogje in de kop).
    Grootte: overzicht, gewoon of groot. De grondmaat schaalt letters, ruimte en breekpunten samen, zonder zoom.
@@ -38,8 +38,12 @@ html[data-contrast=hoog]{--ink:light-dark(#000,#fff);--mute:light-dark(#1b2523,#
   --kleur-tekst:light-dark(#0f3d37,#b5ecdf);--lab-tekst:light-dark(#0e3560,#c4e0f7);--blauw-tekst:light-dark(#0d4a75,#bfe0f8);--accent-tekst:light-dark(#8a3a17,#ffc6a8)}
 html[data-contrast=hoog] a:not(.btn):not(.logo){text-decoration:underline;text-underline-offset:.18em}
 html[data-contrast=hoog] :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-/* Minder beweging: niets schuift, vervaagt of glijdt (js/beweging.js springt dan meteen). */
+/* Minder beweging: niets schuift, vervaagt of glijdt (js/beweging.js springt dan meteen). Eén schakelaar voor alle beweging:
+   js/weergave-start.js zet data-beweging=rustig uit de keuze achter het oogje, of uit de systeeminstelling zolang er geen keuze is.
+   Geen eigen @media(prefers-reduced-motion) per component: die zou de keuze van de bezoeker overschrijven.
+   Waar weergave-start.js niet loopt (zonder JavaScript, het labo: html zonder data-schaal) geldt de systeeminstelling. */
 html[data-beweging=rustig] *,html[data-beweging=rustig] *::before,html[data-beweging=rustig] *::after,html[data-beweging=rustig] details::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){html:not([data-schaal]) *,html:not([data-schaal]) *::before,html:not([data-schaal]) *::after,html:not([data-schaal]) details::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Ruimer lezen: meer ruimte tussen letters, woorden en regels, kortere regels, geen cursief (helpt onder meer bij dyslexie). */
 html[data-lezen=ruim] body{letter-spacing:.05em;word-spacing:.14em;line-height:1.9}
 html[data-lezen=ruim] p,html[data-lezen=ruim] li{max-width:60ch}
@@ -127,12 +131,12 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Subnavigatie: blijft onder de kop hangen zodra je ze voorbijscrolt; de sectie waar je bent, kleurt (.hier). */
 .sub{padding-block:0;border-bottom:1px solid var(--lijn);position:sticky;top:var(--kop);z-index:9;background:var(--bg)}
 .sub .rij{flex-wrap:nowrap;gap:0.25rem}.sub a{flex:none;text-decoration:none;padding:0.875rem 0.75rem;font-weight:500;color:var(--mute);transition:color var(--uitademen) var(--adem),box-shadow var(--uitademen) var(--adem)}.sub a:hover{color:var(--ink)}
-.sub a.hier{color:var(--kleur-tekst);box-shadow:inset 0 -2px 0 var(--kleur-tekst);transition-duration:.6s}
-@media(prefers-reduced-motion:reduce){.sub a{transition:none}}
+.sub a.hier{color:var(--kleur-tekst);box-shadow:inset 0 -2px 0 var(--kleur-tekst);transition-duration:var(--teug-vlug)}
 .kop-ic{display:flex;gap:0.75rem;align-items:center;margin-bottom:.4em}.kop-ic h1,.kop-ic h2,.kop-ic h3,.kop-ic p{margin:0}.kop-ic .ic{width:1.875rem;height:1.875rem;color:var(--mute)}
 .view{display:none}.view.aan{display:block}
 /* Een andere pagina verschijnt zacht; binnen een pagina glijdt een link naar zijn doel (js/beweging.js). */
-@media(prefers-reduced-motion:no-preference){.view.aan{animation:verschijn .9s var(--adem) both}}
+/* Verschijnen: één keyframe voor alles wat zacht in beeld komt (een pagina, een uitklapper zonder ::details-content). */
+.view.aan{animation:verschijn var(--verschijn) var(--adem) both}
 @keyframes verschijn{from{opacity:0}to{opacity:1}}
 
 /* hero */
@@ -202,17 +206,16 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
    (0,6 s in, 1,5 s uit). */
 .doorgang{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--s1) var(--s2);margin:var(--s3) 0 0;max-width:none}
 .doorgang.links{justify-content:flex-start;margin-top:var(--s1)}
-.doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:62.4375rem;transition:background 1.5s var(--adem)}
+.doorgang a{position:relative;display:inline-flex;align-items:center;gap:var(--s1);font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);text-decoration:none;padding:var(--s1) var(--s2);border-radius:62.4375rem;transition:background var(--teug-uit) var(--adem)}
 .doorgang.links a{margin-left:calc(-1 * var(--s2))}
-.doorgang a:hover,.doorgang a:focus-visible{background:var(--zacht);transition-duration:.6s}
+.doorgang a:hover,.doorgang a:focus-visible{background:var(--zacht);transition-duration:var(--teug-vlug)}
 .hero .doorgang a,.donker .doorgang a{color:#fff}.hero .doorgang a:hover,.donker .doorgang a:hover{background:rgb(255 255 255/.12)}
-.doorgang .ic{width:0.9375rem;height:0.9375rem;transform:rotate(-45deg);transition:transform 1.5s var(--adem)}
-.doorgang a:hover .ic,.doorgang a:focus-visible .ic{transform:rotate(-45deg) translateX(0.1875rem);transition-duration:.6s}
+.doorgang .ic{width:0.9375rem;height:0.9375rem;transform:rotate(-45deg);transition:transform var(--teug-uit) var(--adem)}
+.doorgang a:hover .ic,.doorgang a:focus-visible .ic{transform:rotate(-45deg) translateX(0.1875rem);transition-duration:var(--teug-vlug)}
 .doorgang a[data-tip]::after{content:attr(data-tip);position:absolute;right:calc(100% + var(--s1));top:50%;transform:translateY(-50%);width:max-content;max-width:21.25rem;font:400 0.8125rem/1.45 Inter,sans-serif;color:#fff;background:var(--kleur);padding:0.375rem 0.6875rem;border-radius:0.625rem;opacity:0;pointer-events:none;z-index:2;transition:opacity var(--uitademen) var(--adem)}
 .doorgang.links a[data-tip]::after{right:auto;left:calc(100% + var(--s1))}
 .doorgang a:hover::after,.doorgang a:focus-visible::after{opacity:1;transition:opacity var(--inademen) var(--adem) 1.2s}
 .doorgang .stand{font-size:0.875rem;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.doorgang a,.doorgang .ic,.doorgang a[data-tip]::after{transition:none}}
 
 /* Bovenschrift: een klein woord boven een titel, met de abrikozen kern als punt. Eerst beproefd in design/. */
 .boven{display:flex;align-items:center;gap:var(--s1);font:600 0.75rem Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--kleur-tekst);margin:0 0 var(--s2)}
@@ -233,7 +236,6 @@ nav[aria-label=Hoofdmenu] a.lab[aria-current]{color:var(--lab-tekst)}
 /* Wisselen: de oude laag ademt uit, daarna ademt de nieuwe in. Het kader staat stil; alleen de tekst beweegt. */
 .stapel>.laag,.stapel .vlak{visibility:hidden;opacity:0;transition:opacity var(--teug-uit) var(--adem),visibility 0s linear var(--teug-uit)}
 .stapel>.laag.aan,.stapel>.laag.aan>.vlak.aan{visibility:visible;opacity:1;transition:opacity var(--teug-in) var(--adem) var(--teug-uit),visibility 0s}
-@media(prefers-reduced-motion:reduce){.stapel>.laag,.stapel .vlak,.stapel>.laag.aan,.stapel>.laag.aan>.vlak.aan{transition:none}}
 #principeStapel>.laag{display:grid;grid-template-rows:auto auto 1fr}
 #principeStapel .vlak{grid-area:3/1}
 .principe-detail .ic{width:2.5rem;height:2.5rem;color:var(--kleur-tekst)}
@@ -369,7 +371,6 @@ input{font:1rem Inter,sans-serif;padding:0.75rem 0.875rem;border-radius:0.625rem
 .handtekenvak .lijn{position:absolute;left:var(--s3);right:var(--s3);bottom:1.75rem;border-bottom:1.5px solid var(--lijn);color:var(--mute);line-height:1.4;pointer-events:none}
 .handteken-voet{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
 .handteken-voet .tekstknop{font-size:0.875rem;min-height:2.75rem}
-@media(prefers-reduced-motion:reduce){.handtekenvak .leeg{transition:none}}
 .contactreden{margin:0}
 /* Wat we bewust niet doen, blijft zichtbaar: een rood kruis over het tabblad. De tekst zelf blijft leesbaar (Wel en niet, design/inhoud.js). */
 .subtabs .doorgehaald{--rood:light-dark(#c0392b,#ff8a7a);color:var(--mute);
@@ -499,7 +500,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .voet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13.125rem,100%),1fr));gap:1.5rem}
 .voet b{display:block;margin-bottom:0.375rem;color:#fff}.voet>div>a,.voet>div>span{display:block;padding:0.1875rem 0}.voet .klein{color:#b4c4bf}
 .voet .logo{color:#fff}
-@media(prefers-reduced-motion:no-preference){.balk i{transition:width .5s}}
+.balk i{transition:width .5s}
 
 /* collectieve intelligentie */
 .badge.labbadge{background:var(--lab);border-color:var(--lab);color:#fff}
@@ -646,7 +647,7 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .kamers a:hover{border-color:var(--lab-tekst)}
 .kamers a>span:first-child{grid-row:span 2}.kamers .ic{width:1.625rem;height:1.625rem;color:var(--lab-tekst);margin-top:2px}
 .kamers b{font-family:Figtree,sans-serif}.kamers a>span:last-child{font-size:0.875rem;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.portaal{transition:none}.portaal:hover{transform:none}}
+html[data-beweging=rustig] .portaal:hover{transform:none}
 
 /* ---------- Programma: ontwerpvoorstellen en ondersteunende systemen ---------- */
 .pijler-detail .voorstel{display:grid;gap:0.5rem;margin-top:0.5rem}.pijler-detail .voorstel p{margin:0}
@@ -681,7 +682,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .systemen{list-style:none;padding:0;margin:0;display:grid;gap:0.625rem}
 .systemen li{display:grid;gap:0.375rem;justify-items:start;border-top:1px solid var(--lijn);padding:0.8125rem 0}
 .systemen li>span:last-child{font-size:0.9375rem}
-@media(prefers-reduced-motion:reduce){.cel{transition:none}}
 .chip.stil{cursor:default}
 
 /* ---------- Programma › AI-visie: portaal en de vijf systemen van chaOS ----------
@@ -748,7 +748,6 @@ footer{background:light-dark(#14302c,#08100e);color:#dbe5e2}
 .sysrelaties a:hover{border-color:var(--sys)}.sysrelaties b{font-family:Figtree,sans-serif}.sysrelaties a>span:last-child{font-size:0.9062rem;color:var(--mute)}
 .syslinks{margin:0 0 0.875rem;padding-left:1.1em;display:grid;gap:0.375rem}
 .chaossysteem .donker .klein{max-width:62ch}.chaossysteem .donker a:not(.btn){color:#fff}
-@media(prefers-reduced-motion:reduce){.constellatie .knoop circle{transition:none}}
 
 /* ---------- AI-visie: van wettelijke bescherming naar menselijke ontplooiing ---------- */
 .ontplooiing{margin:1.125rem 0 1.625rem;align-items:start}
@@ -777,15 +776,12 @@ details>summary{display:block;list-style:none;cursor:pointer;padding-left:1.125r
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"";display:inline-block;width:0.4375rem;height:0.4375rem;margin:0 0.5625rem 0 0.125rem;vertical-align:0.1em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform var(--teug-uit) var(--adem)}
 details[open]>summary::before{transform:rotate(45deg) translate(-0.125rem,-0.125rem);transition-duration:var(--teug-in)}
-@media(prefers-reduced-motion:no-preference){
-  @supports selector(::details-content){
-    details{interpolate-size:allow-keywords}
-    details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size var(--teug-uit) var(--adem),opacity var(--teug-uit) var(--adem),content-visibility var(--teug-uit) allow-discrete}
-    details[open]::details-content{block-size:auto;opacity:1;transition-duration:var(--teug-in)}
-  }
-  @supports not selector(::details-content){details[open]>:not(summary){animation:adem-in var(--teug-in) var(--adem) both}}
+@supports selector(::details-content){
+  details{interpolate-size:allow-keywords}
+  details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size var(--teug-uit) var(--adem),opacity var(--teug-uit) var(--adem),content-visibility var(--teug-uit) allow-discrete}
+  details[open]::details-content{block-size:auto;opacity:1;transition-duration:var(--teug-in)}
 }
-@keyframes adem-in{from{opacity:0}to{opacity:1}}
+@supports not selector(::details-content){details[open]>:not(summary){animation:verschijn var(--teug-in) var(--adem) both}}
 /* Uitklapper: ruimte volgens het ritme, erboven en eronder, zodat ze niet tegen wat volgt aan plakt. */
 details.verder{margin:var(--s4) 0 var(--s3);border:1.5px solid var(--lijn);border-radius:0.75rem;padding:0 var(--s3);background:var(--kaart)}
 details.verder~.klein{margin-bottom:var(--s2)}
@@ -834,9 +830,8 @@ details.verder[open]{padding-bottom:var(--s3)}
 .eenmens circle{fill:none;stroke:var(--kleur-tekst);stroke-width:1;transform-origin:center;transform-box:fill-box}
 .eenmens .kring1{opacity:.35}.eenmens .kring2{opacity:.2}.eenmens .kring3{opacity:.1}
 .eenmens .stip{fill:var(--accent);stroke:none}
-@media(prefers-reduced-motion:no-preference){
-  .eenmens .kring1,.eenmens .kring2,.eenmens .kring3{animation:luister calc(var(--inademen) + var(--uitademen)) var(--adem) infinite}
-  .eenmens .kring2{animation-delay:.6s}.eenmens .kring3{animation-delay:1.2s}}
+.eenmens .kring1,.eenmens .kring2,.eenmens .kring3{animation:luister calc(var(--inademen) + var(--uitademen)) var(--adem) infinite}
+.eenmens .kring2{animation-delay:var(--teug-vlug)}.eenmens .kring3{animation-delay:calc(2 * var(--teug-vlug))}
 @keyframes luister{0%,100%{scale:1}40%{scale:1.06}}
 @container pagina (max-width:53.75rem){.onthaal-held{grid-template-columns:minmax(0,1fr)}.eenmens{display:none}}
 
@@ -944,7 +939,7 @@ details.verder[open]{padding-bottom:var(--s3)}
 .constellatie.samenhang .chaosnaam{fill:var(--kleur-tekst);font-size:1.5rem}
 .constellatie.samenhang .naam{font-size:1.25rem}.constellatie.samenhang .kern{font-size:0.9375rem}
 @container pagina (max-width:40rem){.constellatie.samenhang{display:block}}
-@media(prefers-reduced-motion:no-preference){.constellatie.samenhang .verbindingen line{animation:samenhang 12s linear infinite}}
+.constellatie.samenhang .verbindingen line{animation:samenhang 12s linear infinite}
 @keyframes samenhang{to{stroke-dashoffset:-90}}
 /* Trekken (Trekbaar in js/constellatie.js): alleen de knopen vangen de aanraking, de pagina blijft scrollen.
    Het onderschrift staat stil onder het beeld; de knop Beginstand houdt zijn plaats en ademt in zodra er iets verschoven is. */
@@ -973,7 +968,6 @@ details.verder[open]{padding-bottom:var(--s3)}
 .shots .mijn p{font-size:1rem;line-height:1.6;margin:0;max-width:none}
 .shots .mijn p+p{margin-top:var(--s1)}
 @container pagina (max-width:40rem){.shots.carousel{--kolom:82%}.shots .shot{min-height:10rem;padding:var(--s3)}}
-@media(prefers-reduced-motion:reduce){.shots.carousel{scroll-behavior:auto}}
 /* Het kantelpunt (Terugkeren naar mezelf): een bredere kolom (1,3 ×, gezet door js/onthaal.js), en binnenin meer lucht:
    ruimere marges, regels en alinea's. Geen kader en geen andere kleur: het moment valt op door stilte. */
 .shots li.kantelpunt .shot{padding-inline:var(--s5)}
@@ -985,17 +979,16 @@ details.verder[open]{padding-bottom:var(--s3)}
 .shots .mijn .slotzin,.verhaaldialoog .slotzin{font:600 1.375rem/1.35 Figtree,sans-serif;color:var(--kleur-tekst);margin-top:var(--s4)}
 .shots .mijn .doorgang{margin:var(--s1) 0 0}
 /* Lees verder: een uitnodiging zoals de doorgang, met een chevron die naar rechts wijst. Opent het hele moment. */
-.leesverder{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s1);margin:var(--s1) 0 0 calc(-1 * var(--s2));padding:var(--s1) var(--s2);border:0;border-radius:62.4375rem;background:none;font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);cursor:pointer;transition:background 1.5s var(--adem)}
-.leesverder:hover,.leesverder:focus-visible{background:var(--zacht);transition-duration:.6s}
-.leesverder .chevron{width:0.4375rem;height:0.4375rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform 1.5s var(--adem)}
-.leesverder:hover .chevron,.leesverder:focus-visible .chevron{transform:rotate(-45deg) translate(0.125rem,0.125rem);transition-duration:.6s}
+.leesverder{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s1);margin:var(--s1) 0 0 calc(-1 * var(--s2));padding:var(--s1) var(--s2);border:0;border-radius:62.4375rem;background:none;font:600 0.9375rem Figtree,sans-serif;color:var(--kleur-tekst);cursor:pointer;transition:background var(--teug-uit) var(--adem)}
+.leesverder:hover,.leesverder:focus-visible{background:var(--zacht);transition-duration:var(--teug-vlug)}
+.leesverder .chevron{width:0.4375rem;height:0.4375rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--teug-uit) var(--adem)}
+.leesverder:hover .chevron,.leesverder:focus-visible .chevron{transform:rotate(-45deg) translate(0.125rem,0.125rem);transition-duration:var(--teug-vlug)}
 .verhaaldialoog{max-width:min(38rem,calc(100% - 2rem));max-height:calc(100svh - 4rem)}
 .verhaaldialoog>div{gap:var(--s2)}
 .verhaaldialoog .vraag{color:var(--ink);font-size:1.1875rem;margin-bottom:var(--s2)}
 .verhaaldialoog .mijnlabel{color:var(--kleur-tekst);border-top:2px solid var(--kleur-tekst);padding-top:var(--s2)}
 .verhaaldialoog h2{font-size:1.5rem}
 .verhaaldialoog p{line-height:1.6}
-@media(prefers-reduced-motion:reduce){.leesverder,.leesverder .chevron{transition:none}}
 
 /* 8. Twee duidelijke wegen onder de uitnodiging. */
 .uitnodiging{margin-top:var(--s4)}
@@ -1014,17 +1007,15 @@ details.verder[open]{padding-bottom:var(--s3)}
 .kantel-spiraal path{fill:none;stroke:#fff;stroke-width:1.2}
 .poorten{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
 .poorten a{display:flex;flex-direction:column;gap:0.25rem;height:100%;background:rgb(255 255 255/.1);border-radius:var(--r);padding:var(--s3);color:#fff;text-decoration:none;transition:background var(--uitademen) var(--adem)}
-.poorten a:hover,.poorten a:focus-visible{background:rgb(255 255 255/.18);transition-duration:.6s}
+.poorten a:hover,.poorten a:focus-visible{background:rgb(255 255 255/.18);transition-duration:var(--teug-vlug)}
 .poorten .ic{width:1.875rem;height:1.875rem;color:var(--accent);margin-bottom:var(--s1)}
 .poorten b{font:700 1.1875rem Figtree,sans-serif}.poorten span{font-size:0.9375rem;color:rgb(255 255 255/.8)}
 @container pagina (max-width:56.25rem){.poorten{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container pagina (max-width:26rem){.poorten{grid-template-columns:minmax(0,1fr)}}
 @supports (animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
-    .kantel::before{animation:kantel-veld linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
-    .kantel-spiraal{animation:kantel-spiraal linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
-    .kantel>.wrap{animation:kantel-in linear both;animation-timeline:view();animation-range:cover 42% cover 54%}
-  }
+  .kantel::before{animation:kantel-veld linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  .kantel-spiraal{animation:kantel-spiraal linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+  .kantel>.wrap{animation:kantel-in linear both;animation-timeline:view();animation-range:cover 42% cover 54%}
 }
 @keyframes kantel-veld{
   from{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}

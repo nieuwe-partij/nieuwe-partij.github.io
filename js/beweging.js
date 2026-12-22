@@ -29,8 +29,7 @@ function Rit(afstand) {
 }
 let rit = 0;
 function glijd(doel) {
-  const marge = parseFloat(getComputedStyle(doel).scrollMarginTop) || parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - marge, document.documentElement.scrollHeight - innerHeight);
+  const van = scrollY, naar = Math.min(doel.getBoundingClientRect().top + scrollY - aankomst(doel), document.documentElement.scrollHeight - innerHeight);
   if (document.documentElement.dataset.beweging === 'rustig' || naar === van) { scrollTo(0, naar); return; }
   const r = Rit(Math.abs(naar - van)), richting = Math.sign(naar - van), start = performance.now(), deze = ++rit;
   const stap = nu => {
@@ -42,7 +41,37 @@ function glijd(doel) {
   requestAnimationFrame(stap);
 }
 ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => rit++, { passive: true }));
-window.glijd = glijd;
+
+/* Waar een sectie aankomt: haar eigen scroll-margin, anders de scroll-padding van de pagina (onder kop en subnavigatie). */
+const aankomst = doel => parseFloat(getComputedStyle(doel).scrollMarginTop) || parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+
+/* Een link naar een plek op de pagina: de browser springt niet, de site glijdt. Eén klikwachter voor site en portaal.
+ *   magGlijden(doel, a)  of deze pagina de klik overneemt (standaard altijd)
+ *   naKlik(a, doel)      wat er daarna gebeurt (standaard: glijden naar het doel)
+ * Een klik met Cmd, Ctrl, Shift, Alt of de middelste knop blijft van de browser: een nieuw tabblad blijft een nieuw tabblad. */
+function glijdLinks({ magGlijden = () => true, naKlik = (a, doel) => glijd(doel) } = {}) {
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]'), doel = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!doel || !magGlijden(doel, a)) return;
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    naKlik(a, doel);
+  });
+}
+
+/* Waar ben je: een rij links kleurt rustig mee (.hier) met de sectie die je passeert, ook tijdens het glijden.
+ * De meetlijn ligt waar een sectie aankomt (aankomst), dus nergens een overgetikte maat. onder: hoe ver boven de onderrand. */
+function Hier(links, { onder = '-70%' } = {}) {
+  const per = new Map([...links].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+  const secties = [...per.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  if (!secties.length) return;
+  const waarnemer = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) per.forEach((a, id) => a.classList.toggle('hier', id === i.target.id));
+  }), { rootMargin: `-${Math.round(aankomst(secties[0]))}px 0px ${onder} 0px` });
+  secties.forEach(s => waarnemer.observe(s));
+}
+Object.assign(window, { glijd, glijdLinks, Hier });
 }
 
 /* Ademen: één gedrag voor elke wissel, waarop componenten steunen in plaats van elk hun eigen overgang.
